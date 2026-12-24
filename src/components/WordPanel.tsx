@@ -67,15 +67,15 @@ export default function WordPanel({
     <aside className="word-panel">
       <button className="panel-close icon-btn" onClick={onClose} aria-label="Close"><CloseIcon size={18} /></button>
       {cover ? <img className="cover-thumb" src={mediaUrl(cover)} alt="" /> : null}
-      <div className="word-hero han">{word}</div>
+      <div className="word-hero han notranslate" translate="no">{word}</div>
       <div className="word-meta meaning">
-        <b className="py">{entry?.py}</b>
+        <b className="py notranslate" translate="no">{entry?.py}</b>
         <button className="icon-btn" onClick={hearWord} aria-label={copy.hearWord}><VolumeIcon size={18} /></button>
       </div>
       <p className="meaning">{meaning}</p>
       {example ? (
         <div className="example">
-          <p className="han">{example.zh}</p>
+          <p className="han notranslate" translate="no">{example.zh}</p>
           <p>{store.lang === "en" ? example.en : example.vi}</p>
           {example.audio ? (
             <button className="icon-btn" onClick={hearExample} aria-label={copy.hearWord}><VolumeIcon size={18} /></button>

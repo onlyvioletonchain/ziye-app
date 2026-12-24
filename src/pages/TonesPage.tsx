@@ -66,8 +66,8 @@ export default function TonesPage() {
       <div className="tone-grid">
         {TONES.map((tone, index) => (
           <div key={tone.py} className="tone-line" data-on={active === index ? "true" : "false"}>
-            <b className="han">{tone.han}</b>
-            <span className="py">{tone.py}</span>
+            <b className="han notranslate" translate="no">{tone.han}</b>
+            <span className="py notranslate" translate="no">{tone.py}</span>
             <svg viewBox="0 0 48 32" aria-hidden="true">
               <path d={tone.path} strokeWidth={tone.stroke} />
             </svg>
@@ -83,8 +83,8 @@ export default function TonesPage() {
         ))}
       </div>
       <section className="note-card">
-        <b className="han">你好</b>
-        <p className="py">nǐ hǎo → ní hǎo</p>
+        <b className="han notranslate" translate="no">你好</b>
+        <p className="py notranslate" translate="no">nǐ hǎo → ní hǎo</p>
         <p>{copy.toneNote}</p>
       </section>
     </main>

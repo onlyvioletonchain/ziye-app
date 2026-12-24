@@ -61,10 +61,10 @@ export default function ReviewPage() {
         <button className="text-btn" onClick={() => setSession(null)}><ChevronLeftIcon /> {copy.review}</button>
         <p className="muted">{store.lang === "en" ? `Card ${cursor + 1} / ${session.length}` : `Thẻ ${cursor + 1} / ${session.length}`}</p>
         <button className={`flashcard ${flipped ? "flipped" : ""}`} onClick={() => setFlipped(true)}>
-          {!flipped ? <span className="han">{current}</span> : (
+          {!flipped ? <span className="han notranslate" translate="no">{current}</span> : (
             <>
-              <span className="han">{current}</span>
-              <span className="py">{entry?.py}</span>
+              <span className="han notranslate" translate="no">{current}</span>
+              <span className="py notranslate" translate="no">{entry?.py}</span>
               <span>{store.lang === "en" ? entry?.en : entry?.vi}</span>
             </>
           )}

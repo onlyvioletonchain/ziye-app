@@ -45,7 +45,7 @@ export default function StoryPage() {
             <span>{store.lang === "en" ? meta.kindEn : meta.kind}</span>
           </div>
           <h1>{store.lang === "en" ? meta.titleEn : meta.title}</h1>
-          <p className="han story-zh subtitle">{meta.zh}</p>
+          <p className="han story-zh subtitle notranslate" translate="no">{meta.zh}</p>
           <div className="hero-actions actions">
             <button className="primary hot" onClick={() => navigate(`/read/${storyId}/${target.id}`)}>
               <BookOpenIcon size={22} /> {action}
@@ -93,7 +93,7 @@ export default function StoryPage() {
             <li key={chapter.id}>
               <Link to={`/read/${storyId}/${chapter.id}`}>
                 <b className="number">{String(index + 1).padStart(2, "0")}</b>
-                <span className="han">{chapter.title}</span>
+                <span className="han notranslate" translate="no">{chapter.title}</span>
                 <span>{store.lang === "en" ? chapter.nameEn : chapter.name}</span>
               </Link>
               {complete ? <em>✓</em> : heard ? <em>{Math.min(heard + 1, chapter.lines.length)}/{chapter.lines.length}</em> : <em />}
