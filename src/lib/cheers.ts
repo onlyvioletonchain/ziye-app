@@ -16,6 +16,7 @@ export const CHEERS: Record<CheerTier, CheerLine[]> = {
     { vi: "Aura +1000, đọc hiểu như người bản xứ!", en: "+1000 aura. Reading like a native.", emoji: "✨" },
     { vi: "Ngầu xỉu, tiếng Trung không làm khó được bạn!", en: "No cap, Chinese is scared of you now.", emoji: "😎" },
     { vi: "Xuất sắc! Lưu ngay vào hồ sơ huyền thoại.", en: "Legendary run. Screenshot this.", emoji: "🏆" },
+    { vi: "Cơ địa sinh ra làm thủ khoa tiếng Trung!", en: "Pro. Making 7 figs with Chinese soon.", emoji: "💸" },
   ],
   good: [
     { vi: "Gần chạm đỉnh rồi, cố thêm xíu nữa thôi!", en: "So close to peak, lock in!", emoji: "💪" },
@@ -26,9 +27,10 @@ export const CHEERS: Record<CheerTier, CheerLine[]> = {
     { vi: "Có tiến bộ thật sự, aura đang tăng dần!", en: "Real progress, your aura is loading.", emoji: "📈" },
     { vi: "Bình tĩnh, tự tin, lần sau full điểm!", en: "Stay calm, stay locked in, full marks next.", emoji: "🧘" },
     { vi: "Ok ok, đang vào guồng rồi đó!", en: "Okay okay, you're in your bag now!", emoji: "🎒" },
+    { vi: "Cố tí nữa là HSK 9 rồi, tôi tin em!", en: "Kinda mid, try harder.", emoji: "💪" },
   ],
   low: [
-    { vi: "Ủa alo? Chữ Hán đang cà khịa bạn đó!", en: "Bro got cooked by the characters.", emoji: "💀" },
+    { vi: "Ủa alo? Chữ Hán đang cà khịa bạn đó!", en: "The characters said: not today, bestie.", emoji: "💀" },
     { vi: "Hơi khê rồi nha, đọc lại chương này đi!", en: "Kinda cooked. Re-read this chapter, bestie.", emoji: "🫠" },
     { vi: "Cạn lời... nhưng không sao, làm lại liền!", en: "Speechless... but it's fine, run it back.", emoji: "😶" },
     { vi: "Ét o ét! Sổ từ vựng đang gọi tên bạn.", en: "SOS! Your vocab list is calling you.", emoji: "🆘" },
@@ -36,6 +38,7 @@ export const CHEERS: Record<CheerTier, CheerLine[]> = {
     { vi: "Điểm này hơi mid nha, nhưng chưa phải cuối phim!", en: "Kinda mid, but this isn't the final episode.", emoji: "🎬" },
     { vi: "Ủ tê rồi hả? Thử lại đi, bạn làm được mà!", en: "Feeling numb? Try again, you got this.", emoji: "🙃" },
     { vi: "U là trời, -100 aura! Gỡ lại ngay thôi.", en: "-100 aura. Let's farm it back.", emoji: "😵" },
+    { vi: "Học thế này thì xoá app đi, chịu đấy.", en: "Bro got cooked by the characters, gg.", emoji: "🪦" },
   ],
 };
 
