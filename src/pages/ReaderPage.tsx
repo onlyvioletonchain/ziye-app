@@ -319,7 +319,7 @@ export default function ReaderPage() {
             <span>{index + 1} / {chapter.lines.length}</span>
             <input type="range" min={0} max={chapter.lines.length - 1} value={index} onChange={(event) => { pausePlayback(); setIndex(Number(event.target.value)); }} />
           </label>
-          <button className="icon-btn" onClick={() => { pausePlayback(); setIndex((value) => Math.max(0, value - 1)); }} aria-label="Previous"><SkipBackIcon size={18} /></button>
+          <button className="icon-btn skip-prev" onClick={() => { pausePlayback(); setIndex((value) => Math.max(0, value - 1)); }} aria-label="Previous"><SkipBackIcon size={18} /></button>
           <button
             className="play-main play"
             onClick={() => {
@@ -329,7 +329,7 @@ export default function ReaderPage() {
           >
             {playing ? <PauseIcon size={22} /> : <PlayIcon size={22} />}
           </button>
-          <button className="icon-btn" onClick={() => { pausePlayback(); setIndex((value) => Math.min(chapter.lines.length - 1, value + 1)); }} aria-label="Next"><SkipForwardIcon size={18} /></button>
+          <button className="icon-btn skip-next" onClick={() => { pausePlayback(); setIndex((value) => Math.min(chapter.lines.length - 1, value + 1)); }} aria-label="Next"><SkipForwardIcon size={18} /></button>
         </div>
         <div className="opts">
           <button className={loop ? "chip on" : "chip"} onClick={() => setLoop((value) => !value)} aria-label={copy.repeat} title={copy.repeat}>
