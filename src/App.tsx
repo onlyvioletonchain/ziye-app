@@ -49,7 +49,7 @@ export default function App() {
               {store.theme === "dark" ? <SunIcon /> : <MoonIcon />}
             </button>
             <button className="avatar" onClick={() => setProfile(true)} aria-label={store.user.name}>
-              {store.user.name.slice(0, 1).toUpperCase()}
+              {store.user.avatar ? <img src={store.user.avatar} alt="" /> : store.user.name.slice(0, 1).toUpperCase()}
             </button>
           </div>
         </header>

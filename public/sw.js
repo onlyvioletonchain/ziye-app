@@ -1,4 +1,4 @@
-const SHELL = "ziye-shell-v8";
+const SHELL = "ziye-shell-v9";
 const MEDIA = "ziye-media-v5";
 const CURRENT = new Set([SHELL, MEDIA]);
 

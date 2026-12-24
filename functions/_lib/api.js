@@ -160,6 +160,22 @@ async function verifyPassword(password, salt, expectedHash) {
   return secretsEqual(computed, expectedHash);
 }
 
+const AVATAR_MAX_CHARS = 65536;
+const AVATAR_PREFIXES = ["data:image/webp;base64,", "data:image/jpeg;base64,", "data:image/png;base64,"];
+
+function publicUser(user) {
+  return {
+    id: user.email || user.id || "",
+    name: user.name,
+    email: user.email || "",
+    avatar: user.avatar || "",
+  };
+}
+
+function validAvatarDataUrl(value) {
+  return AVATAR_PREFIXES.some((prefix) => value.startsWith(prefix));
+}
+
 async function issueSession(secret, user, secure) {
   const token = await signSession(secret, {
     sub: user.email,
@@ -167,9 +183,15 @@ async function issueSession(secret, user, secure) {
     email: user.email,
     exp: Date.now() + SESSION_DAYS * 86400000,
   });
-  return json({ user: { id: user.email, name: user.name, email: user.email } }, 200, {
+  return json({ user: publicUser(user) }, 200, {
     "set-cookie": cookieHeader(token, secure),
   });
+}
+
+async function readUserAvatar(db, email) {
+  if (!email) return "";
+  const row = await db.prepare("SELECT avatar FROM users WHERE email = ?").bind(email).first();
+  return row?.avatar || "";
 }
 
 async function verifyGoogleToken(credential, clientId) {
@@ -225,8 +247,26 @@ async function ensureSchema(db) {
     password_hash TEXT NOT NULL,
     salt TEXT NOT NULL,
     created_at INTEGER NOT NULL,
-    updated_at INTEGER NOT NULL
+    updated_at INTEGER NOT NULL,
+    avatar TEXT NOT NULL DEFAULT ''
   )`).run();
+  await ensureAvatarColumn(db);
+}
+
+async function ensureAvatarColumn(db) {
+  try {
+    const info = await db.prepare("PRAGMA table_info(users)").all();
+    const columns = info.results || [];
+    if (columns.some((column) => column.name === "avatar")) return;
+  } catch {
+    // Fall through to ALTER TABLE for engines that cannot inspect columns first.
+  }
+  try {
+    await db.prepare("ALTER TABLE users ADD COLUMN avatar TEXT NOT NULL DEFAULT ''").run();
+  } catch (error) {
+    const message = String(error?.message || error || "");
+    if (!/duplicate column/i.test(message)) throw error;
+  }
 }
 
 async function nextRev(db, userId) {
@@ -250,8 +290,21 @@ export async function handleApi(request, env) {
 
   if (path === "/api/me" && request.method === "GET") {
     const user = await currentUser(request, env);
+    if (!user) {
+      return json({
+        user: null,
+        ...publicConfig(env),
+      });
+    }
+    await ensureSchema(env.DB);
+    const email = user.email || "";
     return json({
-      user: user ? { id: user.sub, name: user.name, email: user.email || "" } : null,
+      user: publicUser({
+        id: user.sub,
+        name: user.name,
+        email,
+        avatar: await readUserAvatar(env.DB, email),
+      }),
       ...publicConfig(env),
     });
   }
@@ -271,7 +324,7 @@ export async function handleApi(request, env) {
       email: "",
       exp: Date.now() + SESSION_DAYS * 86400000,
     });
-    return json({ user: { id: `local:${name.toLowerCase()}`, name, email: "" } }, 200, {
+    return json({ user: publicUser({ id: `local:${name.toLowerCase()}`, name, email: "", avatar: "" }) }, 200, {
       "set-cookie": cookieHeader(token, secure),
     });
   }
@@ -303,7 +356,7 @@ export async function handleApi(request, env) {
     } catch {
       return json({ error: "account already exists" }, 409);
     }
-    return issueSession(secret, { email, name }, secure);
+    return issueSession(secret, { email, name, avatar: "" }, secure);
   }
 
   if (path === "/api/auth/login" && request.method === "POST") {
@@ -314,13 +367,13 @@ export async function handleApi(request, env) {
     const email = normalizeEmail(body.email);
     const password = String(body.password || "");
     if (!emailInvited(env, email)) return json({ error: "email not invited" }, 403);
-    const row = await env.DB.prepare("SELECT email, name, password_hash, salt FROM users WHERE email = ?").bind(email).first();
+    const row = await env.DB.prepare("SELECT email, name, password_hash, salt, avatar FROM users WHERE email = ?").bind(email).first();
     const dummySalt = "AAAAAAAAAAAAAAAAAAAAAA";
     const ok = row
       ? await verifyPassword(password, row.salt, row.password_hash)
       : await verifyPassword(password, dummySalt, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
     if (!row || !ok) return json({ error: "invalid email or password" }, 401);
-    return issueSession(secret, { email: row.email, name: row.name }, secure);
+    return issueSession(secret, { email: row.email, name: row.name, avatar: row.avatar || "" }, secure);
   }
 
   if (path === "/api/auth/google" && request.method === "POST") {
@@ -344,8 +397,40 @@ export async function handleApi(request, env) {
       email,
       exp: Date.now() + SESSION_DAYS * 86400000,
     });
-    return json({ user: { id: email, name: payload.name || email, email } }, 200, {
+    await ensureSchema(env.DB);
+    return json({
+      user: publicUser({
+        id: email,
+        name: payload.name || email,
+        email,
+        avatar: await readUserAvatar(env.DB, email),
+      }),
+    }, 200, {
       "set-cookie": cookieHeader(token, secure),
+    });
+  }
+
+  if (path === "/api/profile/avatar" && request.method === "POST") {
+    const user = await currentUser(request, env);
+    if (!user) return json({ error: "sign in required" }, 401);
+    const email = normalizeEmail(user.email || "");
+    if (!email) return json({ error: "sign in required" }, 401);
+    await ensureSchema(env.DB);
+    const body = await request.json().catch(() => ({}));
+    if (typeof body.avatar !== "string") return json({ error: "invalid avatar" }, 400);
+    const avatar = body.avatar;
+    if (avatar !== "") {
+      if (!validAvatarDataUrl(avatar) || avatar.length > AVATAR_MAX_CHARS) {
+        return json({ error: "invalid avatar" }, 400);
+      }
+    }
+    const existing = await env.DB.prepare("SELECT email, name FROM users WHERE email = ?").bind(email).first();
+    if (!existing) return json({ error: "account not found" }, 404);
+    const now = Date.now();
+    await env.DB.prepare("UPDATE users SET avatar = ?, updated_at = ? WHERE email = ?").bind(avatar, now, email).run();
+    return json({
+      ok: true,
+      user: publicUser({ id: existing.email, name: existing.name, email: existing.email, avatar }),
     });
   }
 

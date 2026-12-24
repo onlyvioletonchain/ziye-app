@@ -26,6 +26,7 @@ interface Store {
   loginGoogle: (credential: string) => Promise<void>;
   logout: () => Promise<void>;
   refreshSync: () => Promise<void>;
+  updateAvatar: (dataUrl: string) => Promise<void>;
 }
 
 const Ctx = createContext<Store | null>(null);
@@ -223,6 +224,25 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     },
     refreshSync: async () => {
       if (userRef.current) await pullAndPush(userRef.current);
+    },
+    updateAvatar: async (dataUrl: string) => {
+      const active = userRef.current;
+      if (!active) throw new Error("sign in required");
+      const previous = active.avatar || "";
+      setUser({ ...active, avatar: dataUrl });
+      const response = await fetch("/api/profile/avatar", {
+        method: "POST",
+        credentials: "include",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ avatar: dataUrl }),
+      });
+      if (!response.ok) {
+        setUser((prev) => (prev ? { ...prev, avatar: previous } : prev));
+        const data = await response.json().catch(() => ({})) as { error?: string };
+        throw new Error(data.error || "avatar failed");
+      }
+      const data = await response.json() as { user: User };
+      setUser((prev) => (prev ? { ...prev, ...data.user, avatar: data.user.avatar || "" } : data.user));
     },
   }), [user, ready, devAuth, googleClientId, values, sync]);
 

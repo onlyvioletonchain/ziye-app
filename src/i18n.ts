@@ -124,6 +124,11 @@ const vi = {
   correct: "Đúng",
   wrong: "Chưa đúng",
   loading: "Đang mở trang sách…",
+  changePhoto: "Đổi ảnh",
+  removePhoto: "Xóa ảnh",
+  savingPhoto: "Đang lưu…",
+  avatarInvalid: "Không đọc được ảnh này. Hãy chọn một file ảnh khác. / Could not read that image. Please choose another photo.",
+  avatarFailed: "Chưa lưu được ảnh. Hãy thử lại. / Could not save the photo. Please try again.",
 };
 
 const en: typeof vi = {
@@ -249,6 +254,11 @@ const en: typeof vi = {
   correct: "Correct",
   wrong: "Not yet",
   loading: "Opening the page…",
+  changePhoto: "Change photo",
+  removePhoto: "Remove",
+  savingPhoto: "Saving…",
+  avatarInvalid: "Could not read that image. Please choose another photo. / Không đọc được ảnh này. Hãy chọn một file ảnh khác.",
+  avatarFailed: "Could not save the photo. Please try again. / Chưa lưu được ảnh. Hãy thử lại.",
 };
 
 export function t(lang: Lang) {
