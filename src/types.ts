@@ -32,6 +32,7 @@ export interface Line {
   words: string[];
   py: string;
   audio: string | null;
+  br?: boolean;
 }
 
 export interface Question {
@@ -47,6 +48,7 @@ export interface Question {
   whyEn: string;
   py: string;
   optionPy: string[];
+  tokens?: string[];
 }
 
 export interface Chapter {
@@ -67,6 +69,7 @@ export interface Chapter {
   newWords: string[];
   lines: Line[];
   questions: Question[];
+  quizVocab?: Record<string, LexEntry>;
 }
 
 export interface StoryPack {
@@ -79,6 +82,7 @@ export interface LexEntry {
   vi: string;
   en: string;
   clip: string | null;
+  version?: string;
 }
 
 export interface VocabIndex {

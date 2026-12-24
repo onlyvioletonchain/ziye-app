@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { computeStreak, localDateKey, monthCells } from "../../shared/streak.mjs";
-import { ChevronLeftIcon, ChevronRightIcon, CloseIcon, CloudIcon, StampIcon } from "./Icons";
+import { ChevronLeftIcon, ChevronRightIcon, CloseIcon, CloudIcon, PawPrintIcon } from "./Icons";
 import { t } from "../i18n";
 import { loadCatalog } from "../lib/library";
 import { knownWords, savedWords, useStore } from "../state";
@@ -27,6 +27,8 @@ export default function ProfileModal({ onClose }: { onClose: () => void }) {
   const streak = computeStreak(checkins, today);
   const studied = new Set(checkins);
   const cells = monthCells(cursor.year, cursor.month);
+  const now = new Date();
+  const viewingCurrentMonth = cursor.year === now.getFullYear() && cursor.month === now.getMonth() + 1;
 
   const stats = useMemo(() => {
     const chaptersRead = Object.keys(store.values).filter((key) => key.startsWith("done:") && store.values[key] === "1").length;
@@ -74,13 +76,13 @@ export default function ProfileModal({ onClose }: { onClose: () => void }) {
           <div className="cal-nav month">
             <button className="icon-btn" onClick={() => shift(-1)} aria-label="Previous month"><ChevronLeftIcon /></button>
             <strong>{copy.monthNames[cursor.month - 1]} {cursor.year}</strong>
-            <button className="icon-btn" onClick={() => shift(1)} aria-label="Next month"><ChevronRightIcon /></button>
+            <button className="icon-btn" onClick={() => shift(1)} aria-label="Next month" disabled={viewingCurrentMonth}><ChevronRightIcon /></button>
           </div>
           <div className="cal-grid week">{copy.weekdays.map((day) => <span key={day}>{day}</span>)}</div>
           <div className="cal-grid dates">
             {cells.map((day, index) => (
               <span key={index} className={`${day === today ? "today" : ""} ${day && studied.has(day) ? "studied" : ""}`}>
-                {day && studied.has(day) ? <span className="stamp"><StampIcon size={18} /></span> : day ? Number(day.slice(-2)) : ""}
+                {day && studied.has(day) ? <span className="stamp paw" aria-label={`${day} ${store.lang === "en" ? "studied" : "đã học"}`}><PawPrintIcon size={19} /></span> : day ? Number(day.slice(-2)) : ""}
               </span>
             ))}
           </div>

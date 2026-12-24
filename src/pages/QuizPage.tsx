@@ -5,12 +5,13 @@ import { ChevronLeftIcon } from "../components/Icons";
 import { t } from "../i18n";
 import { loadLex, loadStory } from "../lib/library";
 import { mediaUrl } from "../lib/media";
-import { playUrl, unlockAudio } from "../lib/speech";
+import { playUrl, playWordAudio, unlockAudio } from "../lib/speech";
 import { isHan } from "../lib/text";
 import { useStore } from "../state";
 import type { Chapter, LexEntry, Question } from "../types";
 
 function tokensFor(question: Question, lex: Record<string, LexEntry>) {
+  if (question.tokens?.length) return question.tokens;
   const keys = Object.keys(lex).sort((a, b) => b.length - a.length);
   const text = question.zh;
   const words: string[] = [];
@@ -141,9 +142,21 @@ export default function QuizPage() {
         </div>
         {showPy ? <p className="py">{question.py}</p> : null}
         <h1 className="han">
-          {tokensFor(question, lex).map((token, index) => (
-            isHan(token) ? <button key={index} className="token" onClick={() => setWord(token)}>{token}</button> : <span key={index}>{token}</span>
-          ))}
+          {tokensFor(question, lex).map((token, index) => {
+            const entry = chapter.quizVocab?.[token] || lex[token];
+            return isHan(token) && entry ? (
+              <button
+                key={index}
+                className="token qToken"
+                onClick={() => {
+                  playWordAudio(token, entry);
+                  setWord(token);
+                }}
+              >
+                {token}
+              </button>
+            ) : <span key={index}>{token}</span>;
+          })}
         </h1>
         {showTr ? <p>{store.lang === "en" ? question.en : question.vi}</p> : null}
         <div className="options">
@@ -159,22 +172,7 @@ export default function QuizPage() {
               }}
             >
               <b>{String.fromCharCode(65 + index)}</b>
-              <span className="han">
-                {tokensFor({ ...question, zh: option }, lex).map((token, tokenIndex) => (
-                  isHan(token) ? (
-                    <button
-                      key={tokenIndex}
-                      className="token"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        setWord(token);
-                      }}
-                    >
-                      {token}
-                    </button>
-                  ) : <span key={tokenIndex}>{token}</span>
-                ))}
-              </span>
+              <span className="han">{option}</span>
               {showPy && question.optionPy[index] ? <small className="py">{question.optionPy[index]}</small> : null}
               {showTr ? <small>{store.lang === "en" ? question.optionsEn[index] : question.optionsVi[index]}</small> : null}
             </div>
@@ -194,7 +192,7 @@ export default function QuizPage() {
           </div>
         ) : null}
       </section>
-      {word ? <WordPanel word={word} storyId={storyId} onClose={() => setWord(null)} /> : null}
+      {word ? <WordPanel word={word} storyId={storyId} chapterId={chapter.id} onClose={() => setWord(null)} /> : null}
     </main>
   );
 }

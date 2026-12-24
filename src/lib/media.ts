@@ -7,6 +7,7 @@ export function setMediaBase(url: string) {
 export function mediaUrl(rel: string | null | undefined) {
   if (!rel) return "";
   if (/^https?:\/\//.test(rel)) return rel;
+  if (rel.startsWith("/")) return rel;
   return `${mediaBase}/${rel.replace(/^\//, "")}`;
 }
 

@@ -3,11 +3,21 @@ import { BookmarkIcon, CloseIcon, VolumeIcon } from "./Icons";
 import { t } from "../i18n";
 import { loadCatalog, loadLex, loadVocab } from "../lib/library";
 import { mediaUrl } from "../lib/media";
-import { playUrl, speakChinese, unlockAudio } from "../lib/speech";
+import { playUrl, playWordAudio, unlockAudio } from "../lib/speech";
 import { useStore } from "../state";
 import type { LexEntry } from "../types";
 
-export default function WordPanel({ word, storyId, onClose }: { word: string; storyId?: string; onClose: () => void }) {
+export default function WordPanel({
+  word,
+  storyId,
+  chapterId,
+  onClose,
+}: {
+  word: string;
+  storyId?: string;
+  chapterId?: number;
+  onClose: () => void;
+}) {
   const store = useStore();
   const copy = t(store.lang);
   const [entry, setEntry] = useState<LexEntry | null>(null);
@@ -23,7 +33,6 @@ export default function WordPanel({ word, storyId, onClose }: { word: string; st
       const meta = catalog?.stories.find((item) => item.id === storyId);
       setCover(meta?.cover || "");
     });
-    speakChinese(word);
     return () => {
       live = false;
     };
@@ -33,12 +42,7 @@ export default function WordPanel({ word, storyId, onClose }: { word: string; st
   const meaning = store.lang === "en" ? entry?.en || entry?.vi : entry?.vi;
 
   const hearWord = () => {
-    if (entry?.clip) {
-      unlockAudio();
-      playUrl(mediaUrl(entry.clip), 1).catch(() => undefined);
-      return;
-    }
-    speakChinese(word);
+    playWordAudio(word, entry);
   };
 
   const hearExample = () => {
@@ -46,6 +50,17 @@ export default function WordPanel({ word, storyId, onClose }: { word: string; st
       unlockAudio();
       playUrl(mediaUrl(example.audio), store.speed).catch(() => undefined);
     }
+  };
+
+  const toggleSave = () => {
+    if (saved) {
+      store.setValue(`save:${word}`, "0");
+      store.setValue(`origin:${word}`, "0");
+      return;
+    }
+    store.setValue(`save:${word}`, "1");
+    store.setValue(`origin:${word}`, chapterId == null ? "0" : String(chapterId + 1));
+    store.setValue(`know:${word}`, "0");
   };
 
   return (
@@ -67,15 +82,18 @@ export default function WordPanel({ word, storyId, onClose }: { word: string; st
           ) : null}
         </div>
       ) : null}
-      <button
-        className="primary wide"
-        onClick={() => {
-          store.setValue(`save:${word}`, saved ? "0" : storyId || "1");
-        }}
-      >
+      <button className="primary wide" onClick={toggleSave}>
         <BookmarkIcon size={18} filled={Boolean(saved)} />
         {saved ? copy.saved : copy.saveWord}
       </button>
+      {saved ? (
+        <button
+          className="ghost wide"
+          onClick={() => store.setValue(`know:${word}`, store.values[`know:${word}`] === "1" ? "0" : "1")}
+        >
+          {store.values[`know:${word}`] === "1" ? copy.markAgain : copy.markKnown}
+        </button>
+      ) : null}
     </aside>
   );
 }

@@ -21,9 +21,9 @@ import { t } from "../i18n";
 import { loadCatalog, loadLex, loadStory } from "../lib/library";
 import type { LexEntry } from "../types";
 import { mediaUrl } from "../lib/media";
-import { playUrl, speakChinese, stopAudio, unlockAudio } from "../lib/speech";
+import { playUrl, playWordAudio, stopAudio, unlockAudio } from "../lib/speech";
 import { pinyin } from "pinyin-pro";
-import { isHan } from "../lib/text";
+import { displayPinyin, groupWordUnits } from "../lib/text";
 import { useStore } from "../state";
 import type { CatalogStory, Chapter, StoryPack } from "../types";
 
@@ -240,7 +240,14 @@ export default function ReaderPage() {
               <p>{store.lang === "en" ? chapter.tipEn || chapter.tip : chapter.tip}</p>
               <p className="han">{chapter.example}</p>
             </div>
-            <button className="primary wide" onClick={() => { setSwitcher(false); setWord(chapter.newWords?.[0] || null); }}>{copy.newWords}</button>
+            <button className="primary wide" onClick={() => {
+              const next = chapter.focus?.[0] || chapter.newWords?.[0] || null;
+              setSwitcher(false);
+              if (next) {
+                playWordAudio(next, lex[next]);
+                setWord(next);
+              }
+            }}>{copy.newWords}</button>
           </section>
         </div>
       ) : null}
@@ -250,7 +257,7 @@ export default function ReaderPage() {
             <article
               key={lineIndex}
               ref={(node) => { lineRefs.current[lineIndex] = node; }}
-              className={`line ${lineIndex === index ? "active" : ""}`}
+              className={`line ${lineIndex === index ? "active" : ""} ${item.br && lineIndex > 0 ? "para" : ""}`}
             >
               <button
                 className="play-mini cue"
@@ -264,21 +271,27 @@ export default function ReaderPage() {
               <div>
                 {!blind ? (
                   <p className="han sentence" style={{ fontSize: store.fontSize }}>
-                    {store.showPy ? (
-                      <span className="ruby-line">
-                        {item.words.map((token, tokenIndex) => (
-                          isHan(token) ? (
+                    {groupWordUnits(item.words, lex).map((group, groupIndex) => (
+                      <span className="unit" key={groupIndex}>
+                        {group.map((tokenIndex) => {
+                          const token = item.words[tokenIndex];
+                          const clickable = Boolean(lex[token]);
+                          const openWord = () => {
+                            playWordAudio(token, lex[token]);
+                            setIndex(lineIndex);
+                            setWord(token);
+                          };
+                          if (!clickable) {
+                            return <span className="cn punctuation" key={tokenIndex}>{token}</span>;
+                          }
+                          return (
                             <span className="ruby" key={tokenIndex}>
-                              <small>{lex[token]?.py || pinyin(token, { toneType: "symbol" })}</small>
-                              <button className={`token ${word === token ? "highlight" : ""}`} onClick={() => { setWord(token); speakChinese(token); }}>{token}</button>
+                              {store.showPy ? <small>{displayPinyin(item.words, tokenIndex, lex) || lex[token]?.py || pinyin(token, { toneType: "symbol" })}</small> : null}
+                              <button className={`token ${word === token ? "highlight" : ""}`} onClick={openWord}>{token}</button>
                             </span>
-                          ) : <span key={tokenIndex}>{token}</span>
-                        ))}
+                          );
+                        })}
                       </span>
-                    ) : item.words.map((token, tokenIndex) => (
-                      isHan(token) ? (
-                        <button key={tokenIndex} className={`token ${word === token ? "highlight" : ""}`} onClick={() => { setWord(token); speakChinese(token); }}>{token}</button>
-                      ) : <span key={tokenIndex}>{token}</span>
                     ))}
                   </p>
                 ) : <p className="hidden-line">••••••</p>}
@@ -292,7 +305,7 @@ export default function ReaderPage() {
             </button>
           </div>
         </div>
-        {word ? <WordPanel word={word} storyId={storyId} onClose={() => setWord(null)} /> : null}
+        {word ? <WordPanel word={word} storyId={storyId} chapterId={chapter.id} onClose={() => setWord(null)} /> : null}
       </div>
       <footer className="player">
         <button

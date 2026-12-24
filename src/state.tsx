@@ -160,7 +160,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     fontSize: Number(values.fontSize || 32),
     showPy: values.py !== "0",
     showTr: values.tr !== "0",
-    speed: Number(values.speed || 0.85),
+    speed: Number(values.speed || 0.9),
     setValue,
     removeValue: (key) => setValue(key, ""),
     checkIn: () => {

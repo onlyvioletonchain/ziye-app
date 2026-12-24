@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { BookOpenIcon, ChevronLeftIcon, LayersIcon, VolumeIcon } from "../components/Icons";
 import { t } from "../i18n";
-import { speakChinese } from "../lib/speech";
+import { playWordAudio } from "../lib/speech";
 import { loadCatalog, loadLex, loadStory } from "../lib/library";
 import { mediaUrl } from "../lib/media";
 import { hskNumber } from "../lib/text";
@@ -69,7 +69,7 @@ export default function ReviewPage() {
             </>
           )}
           {!flipped ? <small>{copy.flip}</small> : null}
-          <span className="icon-btn" onClick={(event) => { event.stopPropagation(); speakChinese(current); }}><VolumeIcon size={18} /></span>
+          <span className="icon-btn" onClick={(event) => { event.stopPropagation(); playWordAudio(current, entry); }}><VolumeIcon size={18} /></span>
         </button>
         {flipped ? (
           <div className="hero-actions">
@@ -122,9 +122,9 @@ export default function ReviewPage() {
                 <h3>{store.lang === "en" ? chapter.nameEn : chapter.name}</h3>
                 <p>{store.lang === "en" ? chapter.themeEn || chapter.theme : chapter.theme}</p>
               </div>
-              <span className="chip"><LayersIcon size={16} /> {(chapter.newWords || []).length} {store.lang === "en" ? "new words" : "từ mới"}</span>
+              <span className="chip"><LayersIcon size={16} /> {(chapter.focus || chapter.newWords || []).length} {store.lang === "en" ? "new words" : "từ mới"}</span>
               <Link className="primary" to={`/quiz/${storyId}/${chapter.id}`}>
-                <BookOpenIcon size={16} /> {score ? `${copy.quiz} ${score.score}/${score.total}` : copy.quiz}
+                <BookOpenIcon size={16} /> {score ? `${copy.quiz} ${Math.min(score.score, chapter.questions.length)}/${chapter.questions.length}` : copy.quiz}
               </Link>
             </article>
           );
