@@ -102,7 +102,7 @@ export default function ProfileModal({ onClose }: { onClose: () => void }) {
           <CloudIcon size={18} />
           {store.sync === "synced" ? copy.synced : store.sync === "syncing" ? copy.syncing : copy.syncError}
         </button>
-        <button className="text-btn" onClick={() => store.logout()}>{copy.logout}</button>
+        <button className="text-btn" onClick={() => { onClose(); void store.logout(); }}>{copy.logout}</button>
       </section>
     </div>
   );

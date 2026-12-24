@@ -62,9 +62,10 @@ Thêm biến môi trường / secrets:
 
 | Tên | Giá trị |
 | --- | --- |
-| `GOOGLE_CLIENT_ID` | Client ID của Google |
 | `SESSION_SECRET` | chuỗi ngẫu nhiên dài, ví dụ kết quả của `openssl rand -hex 32` |
+| `INVITE_CODE` | mã mời bí mật, lưu dạng secret |
 | `ALLOWED_EMAILS` | `violet@example.com,ban@example.com` |
+| `GOOGLE_CLIENT_ID` | Client ID của Google, nếu dùng đăng nhập Google |
 | `MEDIA_BASE_URL` | `/library` |
 | `DEV_AUTH_BYPASS` | `false` |
 
@@ -80,7 +81,8 @@ npx wrangler pages deploy dist --project-name ziye-app
 ### 6. Kiểm tra
 
 - Mở `https://ziye-app.pages.dev`.
-- Đăng nhập bằng email nằm trong `ALLOWED_EMAILS`.
+- Lần đầu: email trong `ALLOWED_EMAILS` + mã mời `INVITE_CODE` + mật khẩu.
+- Lần sau: đăng nhập bằng email + mật khẩu.
 - Email ngoài danh sách bị từ chối.
 - Đọc một chương trên điện thoại, rồi mở lại trên máy tính: tiến độ phải còn.
 - Nút hồ sơ hiện **Đã đồng bộ**.
@@ -150,21 +152,22 @@ In the Pages project settings, bind D1 as `DB` and set:
 
 | Name | Value |
 | --- | --- |
-| `GOOGLE_CLIENT_ID` | Google client ID |
 | `SESSION_SECRET` | long random string |
+| `INVITE_CODE` | secret invite code |
 | `ALLOWED_EMAILS` | comma-separated invited emails |
+| `GOOGLE_CLIENT_ID` | Google client ID, if Google sign-in is enabled |
 | `MEDIA_BASE_URL` | `/library` |
 | `DEV_AUTH_BYPASS` | `false` |
 
 Redeploy after the binding and variables are saved.
 
-### 5. Local preview without Google
+### 5. Local preview
 
 ```bash
 npm run dev
 ```
 
-When `GOOGLE_CLIENT_ID` is unset, or `DEV_AUTH_BYPASS=true`, Ziye uses a local profile name and a local SQLite file. That mode is for development only.
+Local preview uses invited email + password against `.data/ziye.sqlite`. Set `ALLOWED_EMAILS`, `INVITE_CODE`, and `SESSION_SECRET` in `.dev.vars`. `DEV_AUTH_BYPASS` stays `false` unless you explicitly turn the demo bypass on.
 
 ### 6. Move media to R2
 
