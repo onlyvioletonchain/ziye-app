@@ -5,7 +5,7 @@ import { t } from "../i18n";
 import { downloadStoryOffline, loadCatalog, loadStory } from "../lib/library";
 import { mediaUrl } from "../lib/media";
 import { unlockAudio } from "../lib/speech";
-import { useStore } from "../state";
+import { scoreOf, useStore } from "../state";
 import type { CatalogStory, StoryPack } from "../types";
 
 export default function StoryPage() {
@@ -89,6 +89,9 @@ export default function StoryPage() {
         {story.chapters.map((chapter, index) => {
           const heard = Number(store.values[`pos:${chapter.id}`] || 0);
           const complete = store.values[`done:${chapter.id}`] === "1";
+          const best = complete ? scoreOf(store.values, chapter.id) : null;
+          const scoreLabel = best ? `${best.score}/${best.total}` : "";
+          const perfect = Boolean(best && best.score === best.total);
           return (
             <li key={chapter.id}>
               <Link to={`/read/${storyId}/${chapter.id}`}>
@@ -96,7 +99,15 @@ export default function StoryPage() {
                 <span className="han notranslate" translate="no">{chapter.title}</span>
                 <span>{store.lang === "en" ? chapter.nameEn : chapter.name}</span>
               </Link>
-              {complete ? <em>✓</em> : heard ? <em>{Math.min(heard + 1, chapter.lines.length)}/{chapter.lines.length}</em> : <em />}
+              {complete ? (
+                <em
+                  className={perfect ? "quiz-perfect" : undefined}
+                  aria-label={best ? copy.quizScoreAria.replace("{score}", scoreLabel) : undefined}
+                >
+                  {best ? <span className="quiz-best">{scoreLabel}</span> : null}
+                  ✓
+                </em>
+              ) : heard ? <em>{Math.min(heard + 1, chapter.lines.length)}/{chapter.lines.length}</em> : <em />}
               <button
                 className="ear"
                 aria-label={copy.listenStory}
