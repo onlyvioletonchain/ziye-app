@@ -13,7 +13,7 @@
     "import-kit": "node scripts/import-ziye-kit.mjs",
     "recover-base": "node scripts/recover-base-stories.mjs",
     "prepare-library": "node scripts/recover-base-stories.mjs && node scripts/import-ziye-kit.mjs --bootstrap",
-    "pages:dev": "npm run build && wrangler pages dev dist --d1 DB=ziye --local --binding DEV_AUTH_BYPASS=true --binding SESSION_SECRET=ziye-local-dev-session-secret --binding MEDIA_BASE_URL=/library"
+    "pages:dev": "npm run build && wrangler pages dev dist --d1 DB=ziye --local --binding DEV_AUTH_BYPASS=false --binding SESSION_SECRET=ziye-local-dev-session-secret --binding MEDIA_BASE_URL=/library"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.3.1",

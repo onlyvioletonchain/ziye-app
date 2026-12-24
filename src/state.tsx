@@ -21,7 +21,8 @@ interface Store {
   setValue: (key: string, value: string) => void;
   removeValue: (key: string) => void;
   checkIn: () => void;
-  loginDev: (name: string) => Promise<void>;
+  loginPassword: (email: string, password: string) => Promise<void>;
+  registerPassword: (input: { email: string; password: string; inviteCode: string; name?: string }) => Promise<void>;
   loginGoogle: (credential: string) => Promise<void>;
   logout: () => Promise<void>;
   refreshSync: () => Promise<void>;
@@ -55,6 +56,26 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
   const persist = (userId: string, next: Record<string, string>, rev: number) => {
     localStorage.setItem(storageKey(userId), JSON.stringify({ rev, values: next }));
+  };
+
+  const resetProgressMemory = () => {
+    dirty.current.clear();
+    revRef.current = 0;
+    setValues({});
+  };
+
+  const adoptUser = async (next: User) => {
+    resetProgressMemory();
+    setUser(next);
+    const local = readLocal(next.id);
+    setValues(local.values || {});
+    revRef.current = local.rev || 0;
+    await pullAndPush(next);
+  };
+
+  const readAuthError = async (response: Response) => {
+    const data = await response.json().catch(() => ({})) as { error?: string };
+    throw new Error(data.error || "auth failed");
   };
 
   const pullAndPush = async (active: User) => {
@@ -102,24 +123,19 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       }
       const me = await fetch("/api/me", { credentials: "include" }).then((res) => res.json()).catch(() => ({ user: null }));
       if (me.user) {
-        setUser(me.user);
-        const local = readLocal(me.user.id);
-        setValues(local.values || {});
-        revRef.current = local.rev || 0;
-        await pullAndPush(me.user);
-      } else if (config?.devAuth) {
-        // Stay on the local profile gate until the learner picks a name.
+        await adoptUser(me.user);
       }
       setReady(true);
     })();
   }, []);
 
   useEffect(() => {
+    if (!user) return;
     const light = values.theme === "light";
     document.documentElement.classList.toggle("dark", !light);
     document.documentElement.dataset.theme = light ? "light" : "dark";
     document.documentElement.lang = values.lang === "en" ? "en" : "vi";
-  }, [values.theme, values.lang]);
+  }, [user, values.theme, values.lang]);
 
   const setValue = (key: string, value: string) => {
     const active = userRef.current;
@@ -167,19 +183,27 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       const key = `checkin:${localDateKey(new Date())}`;
       if (values[key] !== "1") setValue(key, "1");
     },
-    loginDev: async (name) => {
-      const response = await fetch("/api/auth/dev", {
+    loginPassword: async (email, password) => {
+      const response = await fetch("/api/auth/login", {
         method: "POST",
         credentials: "include",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name }),
+        body: JSON.stringify({ email, password }),
       });
-      if (!response.ok) throw new Error("login");
+      if (!response.ok) await readAuthError(response);
       const data = await response.json() as { user: User };
-      setUser(data.user);
-      const local = readLocal(data.user.id);
-      setValues(local.values || {});
-      await pullAndPush(data.user);
+      await adoptUser(data.user);
+    },
+    registerPassword: async ({ email, password, inviteCode, name }) => {
+      const response = await fetch("/api/auth/register", {
+        method: "POST",
+        credentials: "include",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email, password, inviteCode, name }),
+      });
+      if (!response.ok) await readAuthError(response);
+      const data = await response.json() as { user: User };
+      await adoptUser(data.user);
     },
     loginGoogle: async (credential) => {
       const response = await fetch("/api/auth/google", {
@@ -188,15 +212,14 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ credential }),
       });
-      if (!response.ok) throw new Error("google");
+      if (!response.ok) await readAuthError(response);
       const data = await response.json() as { user: User };
-      setUser(data.user);
-      await pullAndPush(data.user);
+      await adoptUser(data.user);
     },
     logout: async () => {
       await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
       setUser(null);
-      setValues({});
+      resetProgressMemory();
     },
     refreshSync: async () => {
       if (userRef.current) await pullAndPush(userRef.current);

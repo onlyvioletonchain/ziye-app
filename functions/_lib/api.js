@@ -2,6 +2,8 @@ import { isProgressKey, isProgressValue } from "../../shared/progress-keys.mjs";
 
 const COOKIE = "ziye_session";
 const SESSION_DAYS = 30;
+const PBKDF2_ITERATIONS = 100000;
+const encoder = new TextEncoder();
 
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
@@ -18,7 +20,7 @@ function b64url(bytes) {
 }
 
 function b64urlJson(value) {
-  return b64url(new TextEncoder().encode(JSON.stringify(value)));
+  return b64url(encoder.encode(JSON.stringify(value)));
 }
 
 function fromB64url(text) {
@@ -29,15 +31,35 @@ function fromB64url(text) {
   return bytes;
 }
 
+function timingSafeEqualBytes(left, right) {
+  const a = left instanceof Uint8Array ? left : new Uint8Array(left);
+  const b = right instanceof Uint8Array ? right : new Uint8Array(right);
+  if (a.byteLength !== b.byteLength) return false;
+  if (typeof crypto.subtle.timingSafeEqual === "function") {
+    return crypto.subtle.timingSafeEqual(a, b);
+  }
+  let diff = 0;
+  for (let i = 0; i < a.byteLength; i += 1) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+
+async function secretsEqual(provided, expected) {
+  const [left, right] = await Promise.all([
+    crypto.subtle.digest("SHA-256", encoder.encode(String(provided))),
+    crypto.subtle.digest("SHA-256", encoder.encode(String(expected))),
+  ]);
+  return timingSafeEqualBytes(left, right);
+}
+
 async function hmac(secret, data) {
   const key = await crypto.subtle.importKey(
     "raw",
-    new TextEncoder().encode(secret),
+    encoder.encode(secret),
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign", "verify"],
   );
-  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(data));
+  const sig = await crypto.subtle.sign("HMAC", key, encoder.encode(data));
   return b64url(sig);
 }
 
@@ -51,7 +73,7 @@ async function readSession(secret, token) {
   if (!token || !token.includes(".")) return null;
   const [body, sig] = token.split(".");
   const expected = await hmac(secret, body);
-  if (sig !== expected) return null;
+  if (!(await secretsEqual(sig, expected))) return null;
   try {
     const payload = JSON.parse(new TextDecoder().decode(fromB64url(body)));
     if (!payload?.sub || !payload.exp || payload.exp < Date.now()) return null;
@@ -88,6 +110,10 @@ function readCookie(request, name) {
   return "";
 }
 
+function normalizeEmail(value) {
+  return String(value || "").trim().toLowerCase();
+}
+
 function allowedEmails(env) {
   return String(env.ALLOWED_EMAILS || "")
     .split(",")
@@ -95,16 +121,55 @@ function allowedEmails(env) {
     .filter(Boolean);
 }
 
+function emailInvited(env, email) {
+  const allow = allowedEmails(env);
+  return allow.length > 0 && allow.includes(email);
+}
+
 function devBypass(env) {
-  if (String(env.DEV_AUTH_BYPASS || "") === "true") return true;
-  if (String(env.DEV_AUTH_BYPASS || "") === "false") return false;
-  return !env.GOOGLE_CLIENT_ID;
+  return String(env.DEV_AUTH_BYPASS || "") === "true";
 }
 
 function sessionSecret(env) {
   if (env.SESSION_SECRET) return env.SESSION_SECRET;
   if (devBypass(env)) return "ziye-local-dev-session-secret";
   return "";
+}
+
+function publicConfig(env) {
+  return {
+    googleClientId: env.GOOGLE_CLIENT_ID || "",
+    passwordAuth: true,
+    devAuth: devBypass(env),
+    mediaBaseUrl: env.MEDIA_BASE_URL || env.VITE_MEDIA_BASE_URL || "/library",
+  };
+}
+
+async function hashPassword(password, saltBytes) {
+  const key = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", hash: "SHA-256", salt: saltBytes, iterations: PBKDF2_ITERATIONS },
+    key,
+    256,
+  );
+  return b64url(bits);
+}
+
+async function verifyPassword(password, salt, expectedHash) {
+  const computed = await hashPassword(password, fromB64url(salt));
+  return secretsEqual(computed, expectedHash);
+}
+
+async function issueSession(secret, user, secure) {
+  const token = await signSession(secret, {
+    sub: user.email,
+    name: user.name,
+    email: user.email,
+    exp: Date.now() + SESSION_DAYS * 86400000,
+  });
+  return json({ user: { id: user.email, name: user.name, email: user.email } }, 200, {
+    "set-cookie": cookieHeader(token, secure),
+  });
 }
 
 async function verifyGoogleToken(credential, clientId) {
@@ -126,7 +191,7 @@ async function verifyGoogleToken(credential, clientId) {
     "RSASSA-PKCS1-v1_5",
     key,
     fromB64url(parts[2]),
-    new TextEncoder().encode(`${parts[0]}.${parts[1]}`),
+    encoder.encode(`${parts[0]}.${parts[1]}`),
   );
   if (!ok) throw new Error("bad signature");
   const issuerOk = payload.iss === "https://accounts.google.com" || payload.iss === "accounts.google.com";
@@ -154,6 +219,14 @@ async function ensureSchema(db) {
     user_id TEXT PRIMARY KEY,
     rev INTEGER NOT NULL
   )`).run();
+  await db.prepare(`CREATE TABLE IF NOT EXISTS users (
+    email TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    password_hash TEXT NOT NULL,
+    salt TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+  )`).run();
 }
 
 async function nextRev(db, userId) {
@@ -172,19 +245,14 @@ export async function handleApi(request, env) {
   if (!env.DB) return json({ error: "D1 binding DB is missing" }, 500);
 
   if (path === "/api/config" && request.method === "GET") {
-    return json({
-      googleClientId: env.GOOGLE_CLIENT_ID || "",
-      devAuth: devBypass(env),
-      mediaBaseUrl: env.MEDIA_BASE_URL || env.VITE_MEDIA_BASE_URL || "/library",
-    });
+    return json(publicConfig(env));
   }
 
   if (path === "/api/me" && request.method === "GET") {
     const user = await currentUser(request, env);
     return json({
       user: user ? { id: user.sub, name: user.name, email: user.email || "" } : null,
-      devAuth: devBypass(env),
-      googleClientId: env.GOOGLE_CLIENT_ID || "",
+      ...publicConfig(env),
     });
   }
 
@@ -206,6 +274,53 @@ export async function handleApi(request, env) {
     return json({ user: { id: `local:${name.toLowerCase()}`, name, email: "" } }, 200, {
       "set-cookie": cookieHeader(token, secure),
     });
+  }
+
+  if (path === "/api/auth/register" && request.method === "POST") {
+    const secret = sessionSecret(env);
+    const invite = String(env.INVITE_CODE || "").trim();
+    if (!secret) return json({ error: "SESSION_SECRET is not configured" }, 500);
+    if (!invite) return json({ error: "INVITE_CODE is not configured" }, 500);
+    await ensureSchema(env.DB);
+    const body = await request.json().catch(() => ({}));
+    const email = normalizeEmail(body.email);
+    const password = String(body.password || "");
+    const inviteCode = String(body.inviteCode || "").trim();
+    const name = String(body.name || "").trim().slice(0, 40) || email.split("@")[0] || email;
+    if (!emailInvited(env, email)) return json({ error: "email not invited" }, 403);
+    if (!(await secretsEqual(inviteCode, invite))) return json({ error: "invalid invite code" }, 403);
+    if (password.length < 8 || password.length > 128) return json({ error: "password must be 8 to 128 characters" }, 400);
+    const existing = await env.DB.prepare("SELECT email FROM users WHERE email = ?").bind(email).first();
+    if (existing) return json({ error: "account already exists" }, 409);
+    const saltBytes = crypto.getRandomValues(new Uint8Array(16));
+    const salt = b64url(saltBytes);
+    const passwordHash = await hashPassword(password, saltBytes);
+    const now = Date.now();
+    try {
+      await env.DB.prepare(
+        "INSERT INTO users (email, name, password_hash, salt, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)",
+      ).bind(email, name, passwordHash, salt, now, now).run();
+    } catch {
+      return json({ error: "account already exists" }, 409);
+    }
+    return issueSession(secret, { email, name }, secure);
+  }
+
+  if (path === "/api/auth/login" && request.method === "POST") {
+    const secret = sessionSecret(env);
+    if (!secret) return json({ error: "SESSION_SECRET is not configured" }, 500);
+    await ensureSchema(env.DB);
+    const body = await request.json().catch(() => ({}));
+    const email = normalizeEmail(body.email);
+    const password = String(body.password || "");
+    if (!emailInvited(env, email)) return json({ error: "email not invited" }, 403);
+    const row = await env.DB.prepare("SELECT email, name, password_hash, salt FROM users WHERE email = ?").bind(email).first();
+    const dummySalt = "AAAAAAAAAAAAAAAAAAAAAA";
+    const ok = row
+      ? await verifyPassword(password, row.salt, row.password_hash)
+      : await verifyPassword(password, dummySalt, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
+    if (!row || !ok) return json({ error: "invalid email or password" }, 401);
+    return issueSession(secret, { email: row.email, name: row.name }, secure);
   }
 
   if (path === "/api/auth/google" && request.method === "POST") {

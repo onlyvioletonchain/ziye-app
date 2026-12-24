@@ -6,16 +6,34 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { handleApi } from "../functions/_lib/api.js";
 import { openSqliteD1 } from "../server/sqlite-d1.mjs";
+import { loadMigrations } from "../server/migrations.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const migration = fs.readFileSync(path.join(root, "migrations/0001_init.sql"), "utf8");
-const db = openSqliteD1(path.join(root, ".data/ziye.sqlite"), migration);
+
+function loadDevVars() {
+  const file = path.join(root, ".dev.vars");
+  if (!fs.existsSync(file)) return;
+  for (const line of fs.readFileSync(file, "utf8").split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const index = trimmed.indexOf("=");
+    if (index < 1) continue;
+    const key = trimmed.slice(0, index).trim();
+    const value = trimmed.slice(index + 1).trim().replace(/^['"]|['"]$/g, "");
+    if (!(key in process.env)) process.env[key] = value;
+  }
+}
+
+loadDevVars();
+
+const db = openSqliteD1(path.join(root, ".data/ziye.sqlite"), loadMigrations(root));
 
 const env = {
   DB: db,
-  DEV_AUTH_BYPASS: process.env.DEV_AUTH_BYPASS || "true",
+  DEV_AUTH_BYPASS: process.env.DEV_AUTH_BYPASS || "false",
   GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID || "",
   ALLOWED_EMAILS: process.env.ALLOWED_EMAILS || "",
+  INVITE_CODE: process.env.INVITE_CODE || "",
   SESSION_SECRET: process.env.SESSION_SECRET || "ziye-local-dev-session-secret",
   MEDIA_BASE_URL: process.env.MEDIA_BASE_URL || "/library",
 };
