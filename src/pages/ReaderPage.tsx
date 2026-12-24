@@ -109,7 +109,6 @@ export default function ReaderPage() {
       setPlaying(false);
       playingRef.current = false;
       if (finishedChapter) {
-        store.setValue(`done:${chapter.id}`, "1");
         store.checkIn();
       }
     }
@@ -310,7 +309,7 @@ export default function ReaderPage() {
             </article>
           ))}
           <div className="chapter-end">
-            <button className="primary" onClick={() => { store.setValue(`done:${chapter.id}`, "1"); store.checkIn(); navigate(`/quiz/${storyId}/${chapter.id}`); }}>
+            <button className="primary" onClick={() => { store.checkIn(); navigate(`/quiz/${storyId}/${chapter.id}`); }}>
               <BookOpenIcon size={18} /> {copy.quiz}
             </button>
           </div>
