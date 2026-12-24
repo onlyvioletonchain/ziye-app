@@ -5,7 +5,12 @@ import { DatabaseSync } from "node:sqlite";
 export function openSqliteD1(file, migrationSql) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const db = new DatabaseSync(file);
-  db.exec(migrationSql);
+  try {
+    db.exec(migrationSql);
+  } catch (error) {
+    const message = String(error?.message || error || "");
+    if (!/duplicate column name/i.test(message)) throw error;
+  }
   return {
     prepare(sql) {
       const statement = db.prepare(sql);
