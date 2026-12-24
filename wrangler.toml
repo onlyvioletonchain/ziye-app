@@ -10,4 +10,4 @@ migrations_dir = "migrations"
 
 [vars]
 MEDIA_BASE_URL = "/library"
-DEV_AUTH_BYPASS = "false"
+DEV_AUTH_BYPASS = "true"
