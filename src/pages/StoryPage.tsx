@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { BookOpenIcon, ChevronLeftIcon, DownloadIcon, HeadphonesIcon } from "../components/Icons";
 import { t } from "../i18n";
 import { downloadStoryOffline, loadCatalog, loadStory } from "../lib/library";
 import { mediaUrl } from "../lib/media";
+import { unlockAudio } from "../lib/speech";
 import { useStore } from "../state";
 import type { CatalogStory, StoryPack } from "../types";
 
@@ -32,19 +34,31 @@ export default function StoryPage() {
 
   return (
     <main className="page story-page">
-      <Link to="/" className="back-link">‹ {copy.back}</Link>
-      <section className="story-hero">
-        <img src={mediaUrl(meta.cover)} alt={store.lang === "en" ? meta.altEn : meta.alt} />
-        <div>
-          <div className="chips">
+      <Link to="/" className="back-link back"><ChevronLeftIcon /> {copy.back}</Link>
+      <section className="story-hero hero">
+        <div className="cover">
+          <img src={mediaUrl(meta.cover)} alt={store.lang === "en" ? meta.altEn : meta.alt} />
+        </div>
+        <div className="summary">
+          <div className="meta-row meta">
             <span className="chip on">{meta.level}</span>
-            <span className="chip">{store.lang === "en" ? meta.kindEn : meta.kind}</span>
+            <span>{store.lang === "en" ? meta.kindEn : meta.kind}</span>
           </div>
           <h1>{store.lang === "en" ? meta.titleEn : meta.title}</h1>
-          <p className="han story-zh">{meta.zh}</p>
-          <div className="hero-actions">
-            <button className="primary" onClick={() => navigate(`/read/${storyId}/${target.id}`)}>{action}</button>
-            <button className="ghost" onClick={() => navigate(`/read/${storyId}/${story.chapters[0].id}?listen=1`)}>{copy.listenStory}</button>
+          <p className="han story-zh subtitle">{meta.zh}</p>
+          <div className="hero-actions actions">
+            <button className="primary hot" onClick={() => navigate(`/read/${storyId}/${target.id}`)}>
+              <BookOpenIcon size={22} /> {action}
+            </button>
+            <button
+              className="ghost"
+              onClick={() => {
+                unlockAudio();
+                navigate(`/read/${storyId}/${story.chapters[0].id}?listen=1`);
+              }}
+            >
+              <HeadphonesIcon size={22} /> {copy.listenStory}
+            </button>
           </div>
           <button
             className="text-btn"
@@ -56,29 +70,46 @@ export default function StoryPage() {
               setBusy(false);
             }}
           >
-            {busy ? copy.offlineBusy : offline ? copy.offlineReady : copy.offline}
+            <DownloadIcon size={16} /> {busy ? copy.offlineBusy : offline ? copy.offlineReady : copy.offline}
           </button>
         </div>
       </section>
-      <div className="chapter-head">
+      <div className="chapter-head listhead">
         <h2>{copy.chapterList}</h2>
-        <span className="read-meter">
-          <span className="progress"><i style={{ width: `${(done / story.chapters.length) * 100}%` }} /></span>
+        <span className="read-meter finished">
+          <span className="dots">
+            {story.chapters.map((chapter) => (
+              <i key={chapter.id} className={store.values[`done:${chapter.id}`] === "1" ? "done" : ""} />
+            ))}
+          </span>
           {done}/{story.chapters.length} {copy.readCount}
         </span>
       </div>
       <ol className="chapter-list">
-        {story.chapters.map((chapter, index) => (
-          <li key={chapter.id}>
-            <Link to={`/read/${storyId}/${chapter.id}`}>
-              <b>{String(index + 1).padStart(2, "0")}</b>
-              <span className="han">{chapter.title}</span>
-              <span>{store.lang === "en" ? chapter.nameEn : chapter.name}</span>
-            </Link>
-            {store.values[`done:${chapter.id}`] === "1" ? <em>✓</em> : <em />}
-            <button aria-label={copy.listenStory} onClick={() => navigate(`/read/${storyId}/${chapter.id}?listen=1`)}>🎧</button>
-          </li>
-        ))}
+        {story.chapters.map((chapter, index) => {
+          const heard = Number(store.values[`pos:${chapter.id}`] || 0);
+          const complete = store.values[`done:${chapter.id}`] === "1";
+          return (
+            <li key={chapter.id}>
+              <Link to={`/read/${storyId}/${chapter.id}`}>
+                <b className="number">{String(index + 1).padStart(2, "0")}</b>
+                <span className="han">{chapter.title}</span>
+                <span>{store.lang === "en" ? chapter.nameEn : chapter.name}</span>
+              </Link>
+              {complete ? <em>✓</em> : heard ? <em>{Math.min(heard + 1, chapter.lines.length)}/{chapter.lines.length}</em> : <em />}
+              <button
+                className="ear"
+                aria-label={copy.listenStory}
+                onClick={() => {
+                  unlockAudio();
+                  navigate(`/read/${storyId}/${chapter.id}?listen=1`);
+                }}
+              >
+                <HeadphonesIcon size={18} />
+              </button>
+            </li>
+          );
+        })}
       </ol>
     </main>
   );

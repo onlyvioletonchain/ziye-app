@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { BookOpenIcon, ChevronLeftIcon, LayersIcon, VolumeIcon } from "../components/Icons";
 import { t } from "../i18n";
+import { speakChinese } from "../lib/speech";
 import { loadCatalog, loadLex, loadStory } from "../lib/library";
 import { mediaUrl } from "../lib/media";
 import { hskNumber } from "../lib/text";
@@ -56,7 +58,8 @@ export default function ReviewPage() {
     const entry = lex[current];
     return (
       <main className="page review-page">
-        <button className="text-btn" onClick={() => setSession(null)}>‹ {copy.review}</button>
+        <button className="text-btn" onClick={() => setSession(null)}><ChevronLeftIcon /> {copy.review}</button>
+        <p className="muted">{store.lang === "en" ? `Card ${cursor + 1} / ${session.length}` : `Thẻ ${cursor + 1} / ${session.length}`}</p>
         <button className={`flashcard ${flipped ? "flipped" : ""}`} onClick={() => setFlipped(true)}>
           {!flipped ? <span className="han">{current}</span> : (
             <>
@@ -66,6 +69,7 @@ export default function ReviewPage() {
             </>
           )}
           {!flipped ? <small>{copy.flip}</small> : null}
+          <span className="icon-btn" onClick={(event) => { event.stopPropagation(); speakChinese(current); }}><VolumeIcon size={18} /></span>
         </button>
         {flipped ? (
           <div className="hero-actions">
@@ -83,7 +87,7 @@ export default function ReviewPage() {
       <section className="review-hero">
         <div>
           <h2>{copy.myCards}</h2>
-          <p>{due.length} {copy.due} · {savedWords(store.values).filter((word) => knownWords(store.values).has(word)).length} {copy.knownTab}</p>
+          <p>{due.length} {copy.due} · {savedWords(store.values).filter((word) => knownWords(store.values).has(word)).length} {copy.knownTab} ›</p>
           <div className="hero-actions">
             <button className="primary" disabled={!due.length} onClick={() => { setSession(due); setCursor(0); setFlipped(false); }}>
               {copy.reviewN} {due.length} {store.lang === "en" ? (due.length === 1 ? "word" : "words") : "từ"}
@@ -91,6 +95,7 @@ export default function ReviewPage() {
             <Link className="ghost" to="/review/tones">{copy.tones}</Link>
           </div>
         </div>
+        <span className="layers"><LayersIcon size={28} /></span>
       </section>
       <div className="chips">
         <button className={hsk === "all" ? "chip on" : "chip"} onClick={() => setHsk("all")}>{copy.all}</button>
@@ -100,8 +105,10 @@ export default function ReviewPage() {
         {visibleStories.map((story) => (
           <button key={story.id} className={storyId === story.id ? "pick on" : "pick"} onClick={() => setStoryId(story.id)}>
             <img src={mediaUrl(story.thumb)} alt="" />
-            <span>{store.lang === "en" ? story.titleEn : story.title}</span>
-            <small>{story.level} · {story.chapterCount} {copy.chapters}</small>
+            <span className="pick-copy">
+              <strong>{store.lang === "en" ? story.titleEn : story.title}</strong>
+              <small>{story.level} · {story.chapterCount} {copy.chapters}</small>
+            </span>
           </button>
         ))}
       </div>
@@ -115,9 +122,9 @@ export default function ReviewPage() {
                 <h3>{store.lang === "en" ? chapter.nameEn : chapter.name}</h3>
                 <p>{store.lang === "en" ? chapter.themeEn || chapter.theme : chapter.theme}</p>
               </div>
-              <span className="chip">{(chapter.newWords || []).length} {store.lang === "en" ? "new words" : "từ mới"}</span>
+              <span className="chip"><LayersIcon size={16} /> {(chapter.newWords || []).length} {store.lang === "en" ? "new words" : "từ mới"}</span>
               <Link className="primary" to={`/quiz/${storyId}/${chapter.id}`}>
-                {score ? `${copy.quiz} ${score.score}/${score.total}` : copy.quiz}
+                <BookOpenIcon size={16} /> {score ? `${copy.quiz} ${score.score}/${score.total}` : copy.quiz}
               </Link>
             </article>
           );

@@ -115,7 +115,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = values.theme === "light" ? "light" : "dark";
+    const light = values.theme === "light";
+    document.documentElement.classList.toggle("dark", !light);
+    document.documentElement.dataset.theme = light ? "light" : "dark";
     document.documentElement.lang = values.lang === "en" ? "en" : "vi";
   }, [values.theme, values.lang]);
 

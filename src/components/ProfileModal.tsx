@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { computeStreak, localDateKey, monthCells } from "../../shared/streak.mjs";
+import { ChevronLeftIcon, ChevronRightIcon, CloseIcon, CloudIcon, StampIcon } from "./Icons";
 import { t } from "../i18n";
 import { loadCatalog } from "../lib/library";
 import { knownWords, savedWords, useStore } from "../state";
@@ -58,45 +59,45 @@ export default function ProfileModal({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <section className="profile-modal" onClick={(event) => event.stopPropagation()}>
-        <button className="panel-close" onClick={onClose}>×</button>
+      <section className="profile-modal dialog-card" onClick={(event) => event.stopPropagation()}>
+        <button className="panel-close icon-btn" onClick={onClose} aria-label="Close"><CloseIcon size={18} /></button>
         <div className="profile-head">
           <span className="avatar large">{store.user?.name.slice(0, 1).toUpperCase()}</span>
           <strong>{store.user?.name}</strong>
         </div>
-        <div className="stat-row">
+        <div className="stat-row runs">
           <div><b>{streak.current}</b><span>{copy.currentStreak}</span></div>
           <div><b>{streak.best}</b><span>{copy.bestStreak}</span></div>
           <div><b>{streak.studied}</b><span>{copy.daysStudied}</span></div>
         </div>
         <div className="calendar">
-          <div className="cal-nav">
-            <button onClick={() => shift(-1)}>‹</button>
+          <div className="cal-nav month">
+            <button className="icon-btn" onClick={() => shift(-1)} aria-label="Previous month"><ChevronLeftIcon /></button>
             <strong>{copy.monthNames[cursor.month - 1]} {cursor.year}</strong>
-            <button onClick={() => shift(1)}>›</button>
+            <button className="icon-btn" onClick={() => shift(1)} aria-label="Next month"><ChevronRightIcon /></button>
           </div>
           <div className="cal-grid week">{copy.weekdays.map((day) => <span key={day}>{day}</span>)}</div>
-          <div className="cal-grid">
+          <div className="cal-grid dates">
             {cells.map((day, index) => (
               <span key={index} className={`${day === today ? "today" : ""} ${day && studied.has(day) ? "studied" : ""}`}>
-                {day ? Number(day.slice(-2)) : ""}
-                {day && studied.has(day) ? <i>🐾</i> : null}
+                {day && studied.has(day) ? <span className="stamp"><StampIcon size={18} /></span> : day ? Number(day.slice(-2)) : ""}
               </span>
             ))}
           </div>
           <p className="muted">{copy.checkinNote}</p>
         </div>
-        <ul className="totals">
-          <li>{stats.storiesDone} {copy.storiesDone}</li>
-          <li>{stats.chaptersRead} {copy.chaptersRead}</li>
-          <li>{stats.saved} {copy.wordsSaved}</li>
-          <li>{stats.known} {copy.wordsKnown}</li>
-        </ul>
+        <div className="totals">
+          <span><b>{stats.storiesDone}</b> {copy.storiesDone}</span>
+          <span><b>{stats.chaptersRead}</b> {copy.chaptersRead}</span>
+          <span><b>{stats.saved}</b> {copy.wordsSaved}</span>
+          <span><b>{stats.known}</b> {copy.wordsKnown}</span>
+        </div>
         <Link to="/results" className="results-link" onClick={onClose}>
           <span>{copy.quizResults}</span>
           <b>{stats.accuracy}%</b>
         </Link>
         <button className="sync-btn" onClick={() => store.refreshSync()}>
+          <CloudIcon size={18} />
           {store.sync === "synced" ? copy.synced : store.sync === "syncing" ? copy.syncing : copy.syncError}
         </button>
         <button className="text-btn" onClick={() => store.logout()}>{copy.logout}</button>

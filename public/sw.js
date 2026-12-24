@@ -1,5 +1,5 @@
-const SHELL = "ziye-shell-v2";
-const MEDIA = "ziye-media-v1";
+const SHELL = "ziye-shell-v3";
+const MEDIA = "ziye-media-v2";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { BookmarkIcon, LayersIcon, SearchIcon, VolumeIcon } from "../components/Icons";
 import { t } from "../i18n";
 import { loadCatalog, loadLex, loadVocab } from "../lib/library";
 import { mediaUrl } from "../lib/media";
@@ -63,11 +64,11 @@ export default function VocabPage() {
     <main className="page vocab-page">
       <div className="page-head">
         <h1>{copy.vocab}</h1>
-        <Link className="primary" to="/review">{copy.reviewN} {due.length} {store.lang === "en" ? (due.length === 1 ? "word" : "words") : "từ"}</Link>
+        <Link className="primary" to="/review"><LayersIcon size={18} /> {copy.reviewN} {due.length} {store.lang === "en" ? (due.length === 1 ? "word" : "words") : "từ"}</Link>
       </div>
-      <div className="segment">
-        <button className={tab === "mine" ? "on" : ""} onClick={() => { setTab("mine"); setFilter("saved"); }}>{copy.myWords}</button>
-        <button className={tab === "story" ? "on" : ""} onClick={() => { setTab("story"); setFilter("all"); }}>{copy.byStory}</button>
+      <div className="segment wordModes">
+        <button className={tab === "mine" ? "on" : ""} onClick={() => { setTab("mine"); setFilter("saved"); }}><BookmarkIcon size={16} /> {copy.myWords}</button>
+        <button className={tab === "story" ? "on" : ""} onClick={() => { setTab("story"); setFilter("all"); }}><LayersIcon size={16} /> {copy.byStory}</button>
       </div>
       {tab === "story" ? (
         <>
@@ -79,14 +80,19 @@ export default function VocabPage() {
             {storyChoices.map((story) => (
               <button key={story.id} className={storyId === story.id ? "pick on" : "pick"} onClick={() => setStoryId(story.id)}>
                 <img src={mediaUrl(story.thumb)} alt="" />
-                <span>{store.lang === "en" ? story.titleEn : story.title}</span>
-                <small>{story.level}</small>
+                <span className="pick-copy">
+                  <strong>{store.lang === "en" ? story.titleEn : story.title}</strong>
+                  <small>{story.level}</small>
+                </span>
               </button>
             ))}
           </div>
         </>
       ) : null}
-      <input className="search" value={query} placeholder={copy.searchWords} onChange={(event) => setQuery(event.target.value)} />
+      <label className="search findbox">
+        <SearchIcon size={18} />
+        <input value={query} placeholder={copy.searchWords} onChange={(event) => setQuery(event.target.value)} />
+      </label>
       <div className="chips">
         {(tab === "story" ? [["all", copy.allWords], ["review", copy.reviewTab], ["known", copy.knownTab], ["saved", copy.savedTab]] : [["saved", `${copy.savedTab} (${saved.length})`], ["review", `${copy.reviewTab} (${due.length})`], ["known", `${copy.knownTab} (${saved.filter((word) => known.has(word)).length})`]]).map(([id, label]) => (
           <button key={id} className={filter === id ? "chip on" : "chip"} onClick={() => setFilter(id as typeof filter)}>{label}</button>
@@ -100,15 +106,13 @@ export default function VocabPage() {
               <span className="py">{lex[word]?.py}</span>
               <span>{store.lang === "en" ? lex[word]?.en : lex[word]?.vi}</span>
             </button>
-            <button className="icon-btn" onClick={() => speakChinese(word)} aria-label={copy.hearWord}>♪</button>
+            <button className="icon-btn" onClick={() => speakChinese(word)} aria-label={copy.hearWord}><VolumeIcon size={18} /></button>
             <button
               className={`save-mark ${saved.includes(word) ? "on" : ""}`}
               aria-label={copy.saveWord}
               onClick={() => store.setValue(`save:${word}`, saved.includes(word) ? "0" : storyId || "1")}
             >
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <path d="M7 4h10a1 1 0 0 1 1 1v15l-6-3.5L6 20V5a1 1 0 0 1 1-1z" fill={saved.includes(word) ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" />
-              </svg>
+              <BookmarkIcon size={18} filled={saved.includes(word)} />
             </button>
           </li>
         ))}

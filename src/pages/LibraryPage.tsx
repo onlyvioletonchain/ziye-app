@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { HeartIcon, SearchIcon, SlidersIcon } from "../components/Icons";
 import { t } from "../i18n";
 import { loadCatalog, loadSearch } from "../lib/library";
 import { mediaUrl } from "../lib/media";
@@ -27,7 +28,7 @@ export default function LibraryPage() {
   const [filterOpen, setFilterOpen] = useState(false);
   const [hsk, setHsk] = useState("all");
   const [status, setStatus] = useState<Status>("all");
-  const [visible, setVisible] = useState(12);
+  const [visible, setVisible] = useState(30);
 
   useEffect(() => {
     loadCatalog().then((catalog) => setStories(catalog.stories));
@@ -55,61 +56,67 @@ export default function LibraryPage() {
 
   return (
     <main className="page library-page">
-      <div className="page-head">
+      <div className="page-head findbar">
         <h1>{copy.library}</h1>
         <div className="head-tools">
-          <button className={`icon-btn ${searchOpen ? "on" : ""}`} onClick={() => setSearchOpen((open) => !open)} aria-label="Search">⌕</button>
-          <button className={`icon-btn ${filterOpen ? "on" : ""}`} onClick={() => setFilterOpen((open) => !open)} aria-label="Filter">☰</button>
+          <button className={`icon-btn ${searchOpen ? "on" : ""}`} onClick={() => setSearchOpen((open) => !open)} aria-label={copy.search} title={copy.search}>
+            <SearchIcon />
+          </button>
+          <button className={`icon-btn ${filterOpen ? "on" : ""}`} onClick={() => setFilterOpen((open) => !open)} aria-label={copy.filter} title={copy.filter}>
+            <SlidersIcon />
+          </button>
         </div>
       </div>
       {searchOpen ? (
-        <input
-          className="search"
-          value={query}
-          placeholder={copy.search}
-          onChange={(event) => setQuery(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Enter") setDebounced(query);
-          }}
-        />
+        <label className="search findbox">
+          <SearchIcon size={18} />
+          <input
+            value={query}
+            placeholder={copy.search}
+            onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") setDebounced(query);
+            }}
+          />
+        </label>
       ) : null}
-      <div className="chips">
+      <div className="chips pills levels">
         <button className={hsk === "all" ? "chip on" : "chip"} onClick={() => setHsk("all")}>{copy.all}</button>
         {levels.map((level) => (
           <button key={level} className={hsk === level ? "chip on" : "chip"} onClick={() => setHsk(level)}>{level}</button>
         ))}
       </div>
       {filterOpen ? (
-        <div className="chips">
+        <div className="chips pills statuses">
           {([
             ["all", copy.allStories],
             ["unread", copy.unread],
             ["reading", copy.reading],
             ["done", copy.done],
-            ["fav", copy.favorites],
+            ["fav", `♥ ${copy.favorites}`],
           ] as const).map(([id, label]) => (
             <button key={id} className={status === id ? "chip on" : "chip"} onClick={() => setStatus(id)}>{label}</button>
           ))}
         </div>
       ) : null}
-      <div className="story-grid">
+      <div className="story-grid covers">
         {filtered.slice(0, visible).map((story) => {
           const done = story.chapterIds.filter((id) => store.values[`done:${id}`] === "1").length;
           const fav = store.values[`fav:${story.id}`] === "1";
           return (
             <article key={story.id} className="story-card">
-              <Link to={`/story/${story.id}`}>
-                <img src={mediaUrl(story.thumb || story.cover)} alt={store.lang === "en" ? story.altEn : story.alt} loading="lazy" />
+              <Link to={`/story/${story.id}`} className="openBook">
+                <img src={mediaUrl(story.cover)} alt={store.lang === "en" ? story.altEn : story.alt} loading="lazy" />
                 <h2>{store.lang === "en" ? story.titleEn : story.title}</h2>
                 <p>{story.level} · {done}/{story.chapterCount} {copy.chapters}</p>
                 <span className="progress"><i style={{ width: `${(done / story.chapterCount) * 100}%` }} /></span>
               </Link>
               <button
-                className={`heart ${fav ? "on" : ""}`}
+                className={`heart like ${fav ? "on" : ""}`}
                 aria-label={copy.favorites}
                 onClick={() => store.setValue(`fav:${story.id}`, fav ? "0" : "1")}
               >
-                ♡
+                <HeartIcon filled={fav} size={20} />
               </button>
             </article>
           );

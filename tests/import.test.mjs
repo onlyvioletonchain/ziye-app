@@ -28,18 +28,22 @@ test("library ships 23 stories and keeps stable chapter IDs", () => {
   );
 });
 
-test("kit stories include sentence audio and every line has both translations", () => {
+test("every story has a sharp cover and Lin sentence audio for every line", () => {
   for (const story of catalog.stories) {
+    assert.equal(story.hasAudio, true, `${story.id} should have Lin audio`);
     const pack = JSON.parse(fs.readFileSync(new URL(`stories/${story.id}.json`, root)));
     for (const chapter of pack.chapters) {
       for (const line of chapter.lines) {
         assert.ok(line.zh && line.vi && line.en, `${story.id} missing translation`);
-        if (story.hasAudio) {
-          assert.ok(line.audio, `${story.id} missing audio`);
-          assert.ok(fs.existsSync(path.join(root.pathname, line.audio)));
-        }
+        assert.ok(line.audio, `${story.id} missing audio`);
+        const file = path.join(root.pathname, line.audio);
+        assert.ok(fs.existsSync(file), `${story.id} missing file ${line.audio}`);
+        assert.ok(fs.statSync(file).size > 0, `${story.id} empty audio ${line.audio}`);
       }
     }
     assert.ok(fs.existsSync(path.join(root.pathname, story.cover)));
+    assert.ok(fs.existsSync(path.join(root.pathname, story.thumb)));
   }
+  const v17 = fs.readdirSync(path.join(root.pathname, "audio/v17")).filter((name) => name.endsWith(".mp3"));
+  assert.equal(v17.length, 509);
 });

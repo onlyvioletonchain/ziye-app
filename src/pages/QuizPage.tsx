@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import WordPanel from "../components/WordPanel";
+import { ChevronLeftIcon } from "../components/Icons";
 import { t } from "../i18n";
 import { loadLex, loadStory } from "../lib/library";
 import { mediaUrl } from "../lib/media";
-import { playUrl, speakChinese } from "../lib/speech";
+import { playUrl, unlockAudio } from "../lib/speech";
 import { isHan } from "../lib/text";
 import { useStore } from "../state";
 import type { Chapter, LexEntry, Question } from "../types";
@@ -83,7 +84,7 @@ export default function QuizPage() {
   if (done) {
     return (
       <main className="page quiz-page">
-        <Link to={`/story/${storyId}`}>‹ {storyTitle}</Link>
+        <Link to={`/story/${storyId}`} className="back-link"><ChevronLeftIcon /> {storyTitle}</Link>
         <section className="quiz-card">
           <h1>{retryMode ? copy.retryScore : copy.score}</h1>
           <p className="score-big">{retryMode ? store.values[`retry:${chapter.id}`] : `${correct}/${retryMode ? queue.length : chapter.questions.length}`}</p>
@@ -128,7 +129,7 @@ export default function QuizPage() {
   return (
     <main className="page quiz-page">
       <div className="quiz-top">
-        <Link to={`/read/${storyId}/${chapter.id}`}>‹ {store.lang === "en" ? chapter.nameEn : chapter.name}</Link>
+        <Link to={`/read/${storyId}/${chapter.id}`} className="back-link"><ChevronLeftIcon /> {store.lang === "en" ? chapter.nameEn : chapter.name}</Link>
         <div>
           <button className={showPy ? "chip on" : "chip"} onClick={() => setShowPy((value) => !value)}>{copy.pinyin}</button>
           <button className={showTr ? "chip on" : "chip"} onClick={() => setShowTr((value) => !value)}>{copy.translate}</button>
@@ -184,7 +185,7 @@ export default function QuizPage() {
             <strong>{picked === question.answer ? copy.correct : copy.wrong}</strong>
             <p>{store.lang === "en" ? question.whyEn : question.whyVi}</p>
             {evidence ? (
-              <button className="evidence" onClick={() => (evidence.audio ? playUrl(mediaUrl(evidence.audio), store.speed) : speakChinese(evidence.zh))}>
+              <button className="evidence" onClick={() => { if (evidence.audio) { unlockAudio(); playUrl(mediaUrl(evidence.audio), store.speed).catch(() => undefined); } }}>
                 <span>{copy.evidence}</span>
                 <span className="han">{evidence.zh}</span>
               </button>

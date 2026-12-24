@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, Route, Routes, useLocation } from "react-router-dom";
+import { BookOpenIcon, MoonIcon, SunIcon } from "./components/Icons";
 import { t } from "./i18n";
 import { useStore } from "./state";
 import LibraryPage from "./pages/LibraryPage";
@@ -46,7 +47,7 @@ function LoginGate() {
   return (
     <main className="gate">
       <div className="brand-lockup">
-        <span className="logo-mark" aria-hidden="true" />
+        <BookOpenIcon size={42} />
         <div>
           <strong>Ziye</strong> <span className="han">紫页</span>
         </div>
@@ -88,7 +89,7 @@ export default function App() {
       {!immersive && (
         <header className="topbar">
           <NavLink to="/" className="brand-lockup">
-            <span className="logo-mark" aria-hidden="true" />
+            <BookOpenIcon size={42} />
             <strong>Ziye</strong> <span className="han">紫页</span>
           </NavLink>
           <nav>
@@ -97,11 +98,11 @@ export default function App() {
             <NavLink to="/review">{copy.review}</NavLink>
           </nav>
           <div className="top-actions">
-            <button className="chip" onClick={() => store.setValue("lang", store.lang === "vi" ? "en" : "vi")}>
+            <button className="lang-switch" onClick={() => store.setValue("lang", store.lang === "vi" ? "en" : "vi")}>
               {store.lang === "vi" ? "English" : "Tiếng Việt"}
             </button>
             <button className="icon-btn" aria-label={copy.theme} onClick={() => store.setValue("theme", store.theme === "dark" ? "light" : "dark")}>
-              {store.theme === "dark" ? "☀" : "☾"}
+              {store.theme === "dark" ? <SunIcon /> : <MoonIcon />}
             </button>
             <button className="avatar" onClick={() => setProfile(true)} aria-label={store.user.name}>
               {store.user.name.slice(0, 1).toUpperCase()}
