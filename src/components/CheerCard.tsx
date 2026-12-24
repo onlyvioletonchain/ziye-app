@@ -37,7 +37,6 @@ export default function CheerCard({
   const cheer = pickCheer(tier);
   const [artFailed, setArtFailed] = useState(false);
   const main = lang === "en" ? cheer.en : cheer.vi;
-  const sub = lang === "en" ? cheer.vi : cheer.en;
   const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
   const artSrc = mediaUrl(`cheers/${tier}.webp`);
 
@@ -66,7 +65,6 @@ export default function CheerCard({
       <span className="cheer-score">{correct}/{total || 0} · {pct}%</span>
       <span className="cheer-meter" aria-hidden="true"><i style={{ width: `${Math.max(0, Math.min(100, pct))}%` }} /></span>
       <p className="cheer-main">{main}</p>
-      <p className="cheer-sub">{sub}</p>
     </div>
   );
 }
