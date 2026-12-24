@@ -219,8 +219,11 @@ p { line-height: 1.55; }
 }
 .chapter-list a { display: contents; }
 .chapter-list b, .number { color: var(--rose); font: 700 clamp(1.5rem, 2.5vw, 2.05rem) var(--display); letter-spacing: -.045em; }
-.chapter-list em { color: var(--dim); font-style: normal; font-weight: 700; }
-.chapter-list .han { font-size: clamp(1.2rem, 1.9vw, 1.55rem); }
+.chapter-list em { color: var(--dim); font-style: normal; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chapter-list em.quiz-perfect { color: var(--rose); }
+.chapter-list .quiz-best { font-variant-numeric: tabular-nums; margin-right: .35em; }
+.chapter-list .han { font-size: clamp(1.2rem, 1.9vw, 1.55rem); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chapter-list a span:last-of-type { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chapter-list button, .ear {
   width: 42px; height: 42px; border: 1.4px solid var(--ink); border-radius: 50%;
   background: transparent; cursor: pointer;
@@ -711,8 +714,8 @@ p { line-height: 1.55; }
     min-height: 68px;
   }
   .chapter-list .number { grid-area: num; align-self: center; font-size: 1.45rem; }
-  .chapter-list .han { grid-area: han; font-size: 1.18rem; }
-  .chapter-list a span:last-of-type { grid-area: name; grid-column: auto; color: var(--dim); }
+  .chapter-list .han { grid-area: han; font-size: 1.18rem; min-width: 0; }
+  .chapter-list a span:last-of-type { grid-area: name; grid-column: auto; color: var(--dim); min-width: 0; }
   .chapter-list em { grid-area: prog; align-self: center; }
   .chapter-list .ear, .chapter-list button { grid-area: ear; align-self: center; }
   .reader { padding-bottom: calc(176px + env(safe-area-inset-bottom)); }
