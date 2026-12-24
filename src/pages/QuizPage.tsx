@@ -172,9 +172,11 @@ export default function QuizPage() {
               }}
             >
               <b>{String.fromCharCode(65 + index)}</b>
-              <span className="han">{option}</span>
-              {showPy && question.optionPy[index] ? <small className="py">{question.optionPy[index]}</small> : null}
-              {showTr ? <small>{store.lang === "en" ? question.optionsEn[index] : question.optionsVi[index]}</small> : null}
+              <span className="option-copy">
+                <span className="han">{option}</span>
+                {showPy && question.optionPy[index] ? <small className="py">{question.optionPy[index]}</small> : null}
+                {showTr ? <small>{store.lang === "en" ? question.optionsEn[index] : question.optionsVi[index]}</small> : null}
+              </span>
             </div>
           ))}
         </div>
