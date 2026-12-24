@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import CheerCard from "../components/CheerCard";
 import WordPanel from "../components/WordPanel";
 import { ChevronLeftIcon } from "../components/Icons";
 import { t } from "../i18n";
@@ -83,12 +84,15 @@ export default function QuizPage() {
   };
 
   if (done) {
+    const shown = retryMode ? store.values[`retry:${chapter.id}`] || `${correct}/${queue.length}` : `${correct}/${chapter.questions.length}`;
+    const [got, all] = shown.split("/").map(Number);
     return (
       <main className="page quiz-page">
         <Link to={`/story/${storyId}`} className="back-link"><ChevronLeftIcon /> {storyTitle}</Link>
         <section className="quiz-card">
           <h1>{retryMode ? copy.retryScore : copy.score}</h1>
-          <p className="score-big">{retryMode ? store.values[`retry:${chapter.id}`] : `${correct}/${retryMode ? queue.length : chapter.questions.length}`}</p>
+          <p className="score-big">{shown}</p>
+          <CheerCard correct={got || 0} total={all || 0} lang={store.lang} />
           {wrong.length ? (
             <button
               className="primary"

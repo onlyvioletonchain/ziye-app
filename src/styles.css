@@ -360,6 +360,52 @@ p { line-height: 1.55; }
 .explain { margin-top: 16px; display: grid; gap: 8px; }
 .evidence { text-align: left; border: 0; background: var(--paper); border-radius: 12px; padding: 10px; cursor: pointer; }
 .score-big { font-family: var(--display); font-size: 3rem; }
+.cheer-card {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  margin: 14px 0 4px;
+  padding: 14px 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  animation: cheer-pop .45s ease-out both;
+}
+.cheer-card.compact {
+  margin: 4px 0 8px;
+  padding: 10px 8px;
+  gap: 4px;
+}
+.cheer-label {
+  color: var(--dim);
+  font: 700 .78rem/1.2 var(--sans);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.cheer-emoji { font-size: 3rem; line-height: 1; }
+.cheer-card.compact .cheer-emoji { font-size: 2.1rem; }
+.cheer-main {
+  margin: 0;
+  max-width: 100%;
+  font-weight: 700;
+  font-size: 1.12rem;
+  line-height: 1.4;
+}
+.cheer-card.compact .cheer-main { font-size: 1rem; }
+.cheer-sub {
+  margin: 0;
+  max-width: 100%;
+  color: var(--dim);
+  font-size: .9rem;
+  line-height: 1.4;
+}
+.cheer-card.compact .cheer-sub { font-size: .82rem; }
+@keyframes cheer-pop {
+  from { opacity: 0; transform: scale(.86) translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
 
 .segment, .wordModes { display: flex; background: var(--tint); border-radius: 16px; padding: 4px; gap: 4px; margin: 16px 0; }
 .segment button, .wordModes button { flex: 1; min-height: 44px; border-radius: 13px; color: var(--dim); font-weight: 700; }
@@ -387,6 +433,7 @@ p { line-height: 1.55; }
   padding: 18px 0; border-bottom: 1px solid var(--rule);
 }
 .review-chapters article > div { min-width: 0; }
+.review-chapters .cheer-card { grid-column: 1 / -1; }
 .review-chapters small { color: var(--pink); font-weight: 700; }
 .flashcard {
   width: min(520px, 100%); min-height: 240px; margin: 24px auto; display: grid; place-items: center;
@@ -427,6 +474,9 @@ p { line-height: 1.55; }
 .sync-btn { color: var(--pink); justify-content: center; gap: 8px; }
 .result-story { border-top: 1px solid var(--rule); }
 .result-head, .result-row { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 12px 0; border: 0; background: transparent; cursor: pointer; }
+.result-head strong, .result-row span { min-width: 0; overflow-wrap: anywhere; }
+.result-chapter { padding-bottom: 8px; }
+.result-story .cheer-card { margin-top: 0; }
 
 .gate {
   min-height: 100dvh;
@@ -651,6 +701,9 @@ p { line-height: 1.55; }
   .review-chapters article { grid-template-columns: 1fr; gap: 10px; }
   .review-chapters .hero-actions, .review-chapters article { justify-items: start; }
   .review-chapters .primary { width: 100%; }
+  .review-chapters .cheer-card { justify-self: stretch; }
+  .cheer-emoji { font-size: 2.6rem; }
+  .cheer-main { font-size: 1.05rem; }
   .flashcard { min-height: 220px; padding: 24px 18px; margin: 16px auto; }
   .flashcard .han { font-size: 3rem; }
   .profile-modal {
@@ -681,4 +734,5 @@ p { line-height: 1.55; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
+  .cheer-card { animation: none; }
 }
