@@ -34,7 +34,7 @@ export default function CheerCard({
 }) {
   const copy = t(lang);
   const tier = cheerTier(correct, total);
-  const [cheer, setCheer] = useState(() => pickCheer(tier));
+  const cheer = pickCheer(tier);
   const [artFailed, setArtFailed] = useState(false);
   const main = lang === "en" ? cheer.en : cheer.vi;
   const sub = lang === "en" ? cheer.vi : cheer.en;
@@ -43,14 +43,6 @@ export default function CheerCard({
 
   return (
     <div className={compact ? "cheer-card compact" : "cheer-card"} data-tier={tier} role="status">
-      <button
-        type="button"
-        className="cheer-shuffle"
-        aria-label={copy.cheerShuffle}
-        onClick={() => setCheer(pickCheer(tier))}
-      >
-        🔄
-      </button>
       <span className="cheer-pill">{pillFor(tier, copy)}</span>
       <span className={artFailed ? "cheer-badge" : "cheer-art-wrap"}>
         {tier === "perfect" ? (

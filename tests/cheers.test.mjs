@@ -11,29 +11,37 @@ test("cheerTier maps score boundaries", () => {
   assert.equal(cheerTier(10, 10), "perfect");
 });
 
-test("every tier has at least 8 bilingual lines with emoji", () => {
+test("every tier has exactly 1 bilingual line with emoji", () => {
   for (const tier of ["perfect", "good", "low"]) {
     const lines = CHEERS[tier];
-    assert.equal(lines.length >= 8, true, `${tier} line count`);
-    for (const [index, line] of lines.entries()) {
-      assert.equal(Boolean(String(line.vi || "").trim()), true, `${tier}[${index}] vi`);
-      assert.equal(Boolean(String(line.en || "").trim()), true, `${tier}[${index}] en`);
-      assert.equal(Boolean(String(line.emoji || "").trim()), true, `${tier}[${index}] emoji`);
-    }
+    assert.equal(lines.length, 1, `${tier} line count`);
+    const line = lines[0];
+    assert.equal(Boolean(String(line.vi || "").trim()), true, `${tier} vi`);
+    assert.equal(Boolean(String(line.en || "").trim()), true, `${tier} en`);
+    assert.equal(Boolean(String(line.emoji || "").trim()), true, `${tier} emoji`);
   }
 });
 
-test("added cheer lines and the de-duplicated low English are present", () => {
-  assert.equal(CHEERS.perfect.some((line) => line.vi === "Cơ địa sinh ra làm thủ khoa tiếng Trung!" && line.en === "Pro. Making 7 figs with Chinese soon." && line.emoji === "💸"), true);
-  assert.equal(CHEERS.good.some((line) => line.vi === "Cố tí nữa là HSK 9 rồi, tôi tin em!" && line.en === "Kinda mid, try harder." && line.emoji === "💪"), true);
-  assert.equal(CHEERS.low.some((line) => line.vi === "Học thế này thì xoá app đi, chịu đấy." && line.en === "Bro got cooked by the characters, gg." && line.emoji === "🪦"), true);
-  assert.equal(CHEERS.low.some((line) => line.vi === "Ủa alo? Chữ Hán đang cà khịa bạn đó!" && line.en === "The characters said: not today, bestie."), true);
-  assert.equal(CHEERS.low.some((line) => line.en === "Bro got cooked by the characters."), false);
+test("each tier keeps only Violet's line", () => {
+  assert.deepEqual(CHEERS.perfect[0], {
+    vi: "Cơ địa sinh ra làm thủ khoa tiếng Trung!",
+    en: "Pro, make 7 figs with Chinese soon.",
+    emoji: "💸",
+  });
+  assert.deepEqual(CHEERS.good[0], {
+    vi: "Cố tí nữa là HSK 9 rồi, tôi tin em!",
+    en: "Kinda mid, try harder.",
+    emoji: "💪",
+  });
+  assert.deepEqual(CHEERS.low[0], {
+    vi: "Học thế này thì xoá app đi, chịu đấy.",
+    en: "Bro got cooked by the characters, gg.",
+    emoji: "🪦",
+  });
 });
 
-test("pickCheer returns a line from the requested tier", () => {
+test("pickCheer returns the single line for the requested tier", () => {
   for (const tier of ["perfect", "good", "low"]) {
-    const line = pickCheer(tier, 0);
-    assert.equal(CHEERS[tier].some((item) => item.vi === line.vi && item.en === line.en && item.emoji === line.emoji), true);
+    assert.deepEqual(pickCheer(tier), CHEERS[tier][0]);
   }
 });
