@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import CheerCard from "../components/CheerCard";
 import { t } from "../i18n";
 import { loadCatalog } from "../lib/library";
 import { fold, hskNumber } from "../lib/text";
@@ -46,14 +47,18 @@ export default function ResultsPage() {
               <strong>{store.lang === "en" ? story.titleEn : story.title}</strong>
               <span>{got}/{total}</span>
             </button>
+            <CheerCard correct={got} total={total} lang={store.lang} />
             {open === story.id ? story.chapterIds.map((id, index) => {
               const score = scoreOf(store.values, id);
               if (!score) return null;
               return (
-                <div key={id} className="result-row">
-                  <span>{store.lang === "en" ? `Chapter ${index + 1}` : `Chương ${index + 1}`}</span>
-                  <b>{score.score}/{score.total}</b>
-                  <Link to={`/quiz/${story.id}/${id}`}>{copy.retry}</Link>
+                <div key={id} className="result-chapter">
+                  <div className="result-row">
+                    <span>{store.lang === "en" ? `Chapter ${index + 1}` : `Chương ${index + 1}`}</span>
+                    <b>{score.score}/{score.total}</b>
+                    <Link to={`/quiz/${story.id}/${id}`}>{copy.retry}</Link>
+                  </div>
+                  <CheerCard correct={score.score} total={score.total} lang={store.lang} compact />
                 </div>
               );
             }) : null}

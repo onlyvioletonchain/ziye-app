@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import CheerCard from "../components/CheerCard";
 import { BookOpenIcon, ChevronLeftIcon, LayersIcon, VolumeIcon } from "../components/Icons";
 import { t } from "../i18n";
 import { playWordAudio } from "../lib/speech";
@@ -126,6 +127,7 @@ export default function ReviewPage() {
               <Link className="primary" to={`/quiz/${storyId}/${chapter.id}`}>
                 <BookOpenIcon size={16} /> {score ? `${copy.quiz} ${Math.min(score.score, chapter.questions.length)}/${chapter.questions.length}` : copy.quiz}
               </Link>
+              {score ? <CheerCard correct={score.score} total={score.total} lang={store.lang} compact /> : null}
             </article>
           );
         })}
