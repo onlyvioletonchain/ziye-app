@@ -1,5 +1,5 @@
 const SHELL = "ziye-shell-v10";
-const MEDIA = "ziye-media-v5";
+const MEDIA = "ziye-media-v6";
 const CURRENT = new Set([SHELL, MEDIA]);
 
 self.addEventListener("install", (event) => {
