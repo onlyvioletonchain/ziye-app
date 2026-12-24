@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import WordPanel from "../components/WordPanel";
 import { BookmarkIcon, LayersIcon, SearchIcon, VolumeIcon } from "../components/Icons";
 import { t } from "../i18n";
 import { loadCatalog, loadLex, loadVocab } from "../lib/library";
 import { mediaUrl } from "../lib/media";
-import { speakChinese } from "../lib/speech";
+import { playWordAudio } from "../lib/speech";
 import { fold, hskNumber } from "../lib/text";
 import { knownWords, savedWords, useStore } from "../state";
 import type { CatalogStory, LexEntry, VocabIndex } from "../types";
@@ -45,10 +46,17 @@ export default function VocabPage() {
       else list = saved.filter((word) => known.has(word));
     } else if (vocab && storyId) {
       const introduced = vocab.storyNew[storyId] || [];
+      const story = stories.find((item) => item.id === storyId);
+      const chapterIds = new Set(story?.chapterIds || []);
+      const storySaved = saved.filter((word) => {
+        const origin = Number(store.values[`origin:${word}`] || 0);
+        if (origin > 0) return chapterIds.has(origin - 1);
+        return store.values[`save:${word}`] === storyId;
+      });
       if (filter === "all") list = introduced;
-      else if (filter === "review") list = introduced.filter((word) => saved.includes(word) && !known.has(word));
-      else if (filter === "known") list = introduced.filter((word) => known.has(word));
-      else list = saved.filter((word) => store.values[`save:${word}`] === storyId || introduced.includes(word) && saved.includes(word));
+      else if (filter === "review") list = storySaved.filter((word) => !known.has(word));
+      else if (filter === "known") list = storySaved.filter((word) => known.has(word));
+      else list = storySaved;
     }
     const needle = fold(query);
     if (!needle) return list;
@@ -56,9 +64,9 @@ export default function VocabPage() {
       const entry = lex[word];
       return fold(`${word} ${entry?.py || ""} ${entry?.vi || ""} ${entry?.en || ""}`).includes(needle);
     });
-  }, [tab, filter, saved, due, known, vocab, storyId, query, lex, store.values]);
+  }, [tab, filter, saved, due, known, vocab, storyId, query, lex, store.values, stories]);
 
-  const entry = open ? lex[open] : null;
+  const selectedStory = stories.find((item) => item.id === storyId);
 
   return (
     <main className="page vocab-page">
@@ -101,16 +109,25 @@ export default function VocabPage() {
       <ul className="word-list">
         {words.map((word) => (
           <li key={word}>
-            <button className="word-row" onClick={() => setOpen(word)}>
+            <button className="word-row" onClick={() => { playWordAudio(word, lex[word]); setOpen(word); }}>
               <b className="han">{word}</b>
               <span className="py">{lex[word]?.py}</span>
               <span>{store.lang === "en" ? lex[word]?.en : lex[word]?.vi}</span>
             </button>
-            <button className="icon-btn" onClick={() => speakChinese(word)} aria-label={copy.hearWord}><VolumeIcon size={18} /></button>
+            <button className="icon-btn" onClick={() => playWordAudio(word, lex[word])} aria-label={copy.hearWord}><VolumeIcon size={18} /></button>
             <button
               className={`save-mark ${saved.includes(word) ? "on" : ""}`}
               aria-label={copy.saveWord}
-              onClick={() => store.setValue(`save:${word}`, saved.includes(word) ? "0" : storyId || "1")}
+              onClick={() => {
+                if (saved.includes(word)) {
+                  store.setValue(`save:${word}`, "0");
+                  store.setValue(`origin:${word}`, "0");
+                  return;
+                }
+                store.setValue(`save:${word}`, "1");
+                store.setValue(`origin:${word}`, selectedStory ? String(selectedStory.chapterIds[0] + 1) : "0");
+                store.setValue(`know:${word}`, "0");
+              }}
             >
               <BookmarkIcon size={18} filled={saved.includes(word)} />
             </button>
@@ -118,16 +135,16 @@ export default function VocabPage() {
         ))}
       </ul>
       {!words.length ? <p className="muted">{copy.noWords}</p> : null}
-      {open && entry ? (
+      {open ? (
         <div className="modal-backdrop" onClick={() => setOpen(null)}>
-          <section className="word-dialog" onClick={(event) => event.stopPropagation()}>
-            <h2 className="han">{open}</h2>
-            <p className="py">{entry.py}</p>
-            <p>{store.lang === "en" ? entry.en : entry.vi}</p>
-            <button className="primary" onClick={() => store.setValue(`know:${open}`, known.has(open) ? "0" : "1")}>
-              {known.has(open) ? copy.markAgain : copy.markKnown}
-            </button>
-          </section>
+          <div onClick={(event) => event.stopPropagation()}>
+            <WordPanel
+              word={open}
+              storyId={tab === "story" ? storyId : undefined}
+              chapterId={tab === "story" ? selectedStory?.chapterIds[0] : undefined}
+              onClose={() => setOpen(null)}
+            />
+          </div>
         </div>
       ) : null}
     </main>

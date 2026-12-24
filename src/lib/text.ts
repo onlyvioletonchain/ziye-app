@@ -14,6 +14,24 @@ export function isHan(text: string) {
   return /[\u4e00-\u9fff]/.test(text);
 }
 
+export function groupWordUnits(words: string[], dict: Record<string, unknown>) {
+  const groups: number[][] = [];
+  words.forEach((tok, i) => {
+    if (!groups.length || ((dict[tok] || tok === "“") && words[i - 1] !== "“")) groups.push([]);
+    groups[groups.length - 1].push(i);
+  });
+  return groups;
+}
+
+export function displayPinyin(words: string[], index: number, dict: Record<string, { py?: string } | undefined>) {
+  const token = words[index];
+  const next = words[index + 1];
+  if (token === "一") return ["个", "看", "件", "座", "句", "唱"].includes(next) ? "yí" : "yì";
+  if (token === "不" && ["是", "在", "下雨"].includes(next)) return "bú";
+  if (token === "看" && words[index - 1] === "了" && words[index - 2] === "看") return "kan";
+  return dict[token]?.py || "";
+}
+
 export function hskNumber(level: string) {
   const match = level.match(/(\d+)/);
   return match ? Number(match[1]) : 99;

@@ -1,4 +1,4 @@
-const KEY_RE = /^(done|best|retry|pos|read|save|know|last|fav|checkin|src):[^:\s]{1,80}$|^(lang|theme|fontSize|py|tr|speed|blind)$/;
+const KEY_RE = /^(done|best|retry|pos|read|save|know|last|fav|checkin|src|origin):[^:\s]{1,80}$|^(lang|theme|fontSize|py|tr|speed|blind)$/;
 
 export function isProgressKey(key) {
   return typeof key === "string" && key.length <= 120 && KEY_RE.test(key);

@@ -27,6 +27,12 @@ test("vocab order is lower HSK first, then catalog order", () => {
   }
 });
 
-test("cat chapter 1 introduces nine curated words", () => {
-  assert.deepEqual(index.chapterNew["0"], ["叫", "名字", "今天", "早上", "七", "点", "猫", "谁", "家"]);
+test("cat chapter 1 uses the live focus list", () => {
+  assert.deepEqual(index.chapterNew["0"], ["你", "我", "叫", "喜欢", "猫", "名字", "看看", "想", "现在"]);
+});
+
+test("original stories keep the live first-appearance word lists", () => {
+  assert.equal(index.storyNew.cat.length, 116);
+  assert.equal(index.storyNew.outside.length, 56);
+  assert.equal(index.storyNew.gallery.length, 137);
 });

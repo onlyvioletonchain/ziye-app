@@ -1,3 +1,5 @@
+import type { LexEntry } from "../types";
+
 let shared: HTMLAudioElement | null = null;
 let generation = 0;
 
@@ -5,6 +7,7 @@ function audioElement() {
   if (!shared) {
     shared = new Audio();
     shared.preload = "auto";
+    shared.preservesPitch = true;
     (shared as HTMLAudioElement & { playsInline: boolean }).playsInline = true;
     shared.setAttribute("playsinline", "true");
     shared.setAttribute("webkit-playsinline", "true");
@@ -43,6 +46,20 @@ export function speakChinese(text: string, rate = 0.9) {
   utter.lang = "zh-CN";
   utter.rate = rate;
   speechSynthesis.speak(utter);
+}
+
+export function wordClipUrl(entry?: Pick<LexEntry, "clip" | "version"> | null) {
+  if (!entry?.clip) return "";
+  return `${entry.clip}${entry.version ? `?v=${entry.version}` : ""}`;
+}
+
+export function playWordAudio(word: string, entry?: Pick<LexEntry, "clip" | "version"> | null) {
+  unlockAudio();
+  if (entry?.clip) {
+    playUrl(wordClipUrl(entry), 1).catch(() => undefined);
+    return;
+  }
+  speakChinese(word);
 }
 
 export function playUrl(url: string, rate: number) {
