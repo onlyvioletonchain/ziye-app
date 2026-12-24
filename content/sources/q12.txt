@@ -1,0 +1,47 @@
+bash -lc /bin/bash -lc "cat > /tmp/q12 <<'EOF'
+0 今天谁过生日？|Jīntiān shéi guò shēngrì?|Hôm nay sinh nhật ai?|Whose birthday is it?|姐姐 *我 小雨
+1 谁给我钱？|Shéi gěi wǒ qián?|Ai cho mình tiền?|Who gave me money?|*姐姐 爸爸 妈妈
+1 姐姐给了我多少块钱？|Jiějie gěi le wǒ duōshao kuài qián?|Chị cho mình bao nhiêu tệ?|How many yuan did my sister give me?|十 两百 *一百
+2 我给谁打电话？|Wǒ gěi shéi dǎ diànhuà?|Mình gọi cho ai?|Who did I call?|姐姐 *小雨 妈妈
+5 我想去做什么？|Wǒ xiǎng qù zuò shénme?|Mình muốn đi làm gì?|What do I want to do?|*买东西 上班 睡觉
+0 商店里有很多什么？|Shāngdiàn lǐ yǒu hěn duō shénme?|Cửa hàng có rất nhiều thứ gì?|What does the shop have plenty of?|猫 手机 *衣服
+1 我喜欢哪件？|Wǒ xǐhuan nǎ jiàn?|Mình thích chiếc nào?|Which one do I like?|白的 *红的 黑的
+3 红的多少块钱？|Hóng de duōshao kuài qián?|Chiếc đỏ bao nhiêu tệ?|How many yuan is the red one?|*一百二十 一百 两百
+5 白的多少块钱？|Bái de duōshao kuài qián?|Chiếc trắng bao nhiêu tệ?|How many yuan is the white one?|一百 一百二十 *两百
+6 我想去看什么？|Wǒ xiǎng qù kàn shénme?|Tiếp theo mình muốn xem gì?|What do I want to look at next?|书 *杯子 苹果
+0 一个杯子多少块钱？|Yí ge bēizi duōshao kuài qián?|Một cốc giá bao nhiêu tệ?|How many yuan is one cup?|*二十 十 五十
+1 我买了几个杯子？|Wǒ mǎi le jǐ ge bēizi?|Mình mua mấy cốc?|How many cups did I buy?|三 一 *两
+1 我给谁买了一个杯子？|Wǒ gěi shéi mǎi le yí ge bēizi?|Ngoài mình ra, mình mua cốc cho ai?|Who else did I buy a cup for?|姐姐 *小雨 妈妈
+3 买了杯子，还有多少块钱？|Mǎi le bēizi, hái yǒu duōshao kuài qián?|Mua cốc xong còn bao nhiêu tệ?|How many yuan are left after buying cups?|*六十 五十 十
+5 两碗面多少块钱？|Liǎng wǎn miàn duōshao kuài qián?|Hai bát mì hết bao nhiêu tệ?|How many yuan are two bowls of noodles?|二十 六十 *五十
+0 买茶以前，还有多少块钱？|Mǎi chá yǐqián, hái yǒu duōshao kuài qián?|Trước khi mua trà còn bao nhiêu tệ?|How many yuan are left before buying tea?|五 *十 二十
+2 小雨想喝什么？|Xiǎoyǔ xiǎng hē shénme?|Tiểu Vũ muốn uống gì?|What does Xiaoyu want to drink?|牛奶 水 *茶
+2 一杯茶多少块钱？|Yì bēi chá duōshao kuài qián?|Một cốc trà bao nhiêu tệ?|How many yuan is one tea?|*五 十 二十
+3 买了茶，还有钱吗？|Mǎi le chá, hái yǒu qián ma?|Mua trà xong còn tiền không?|Is there any money left after buying tea?|有 *没有 不知道
+7 我问小雨什么时候做什么？|Wǒ wèn Xiǎoyǔ shénme shíhou zuò shénme?|Cuối cùng mình hỏi Tiểu Vũ bao giờ làm gì?|What occasion do I ask Xiaoyu about at the end?|上班 回家 *过生日
+0 我几点下班？|Wǒ jǐ diǎn xiàbān?|Mình tan làm lúc mấy giờ?|When do I get off work?|八点 *九点 十点
+1 我在哪儿工作？|Wǒ zài nǎr gōngzuò?|Mình làm ở đâu?|Where do I work?|*奶茶店 书店 车站
+1 我每天要洗什么？|Wǒ měitiān yào xǐ shénme?|Mỗi ngày mình phải rửa gì?|What do I wash every day?|苹果 衣服 *杯子
+2 回家的路上，我看见了什么？|Huí jiā de lùshang, wǒ kànjiàn le shénme?|Trên đường về mình thấy gì?|What did I see on my way home?|相机 *桥 西瓜
+4 灯笼是什么颜色的？|Dēnglong shì shénme yánsè de?|Đèn lồng màu gì?|What color are the lanterns?|*红 白 黄
+0 我问怎么去哪里？|Wǒ wèn zěnme qù nǎli?|Mình hỏi đường đến đâu?|Where do I ask for directions to?|茶店 书店 *车站
+2 他觉得手机是什么？|Tā juéde shǒujī shì shénme?|Ông ấy tưởng điện thoại là gì?|What does he mistake the phone for?|*镜子 相机 书
+4 他姓什么？|Tā xìng shénme?|Ông ấy họ gì?|What is his surname?|李 *王 张
+4 老王卖什么？|Lǎo Wáng mài shénme?|Lão Vương bán gì?|What does Old Wang sell?|牛奶 苹果 *茶
+5 桥等我几分钟？|Qiáo děng wǒ jǐ fēnzhōng?|Cầu đợi mình mấy phút?|How many minutes does the bridge wait?|*一 两 五
+0 我什么时候去帮忙？|Wǒ shénme shíhou qù bāngmáng?|Mình đến phụ vào buổi nào?|When did I go to help?|下午 *早上 晚上
+0 我去帮谁？|Wǒ qù bāng shéi?|Mình đến giúp ai?|Who did I go to help?|客人 姐姐 *老王
+1 谁准备了热茶？|Shéi zhǔnbèi le rè chá?|Ai chuẩn bị trà nóng?|Who prepared the hot tea?|*老王 我 客人
+2 我把什么放进茶里？|Wǒ bǎ shénme fàng jìn chá lǐ?|Mình cho gì vào trà?|What did I put in the tea?|水 *牛奶 苹果
+5 老王还想要什么？|Lǎo Wáng hái xiǎng yào shénme?|Lão Vương còn muốn gì?|What does Old Wang want next?|镜子 手机 *一杯奶茶
+0 我们什么时候开始卖奶茶？|Wǒmen shénme shíhou kāishǐ mài nǎichá?|Chúng mình bắt đầu bán trà sữa vào buổi nào?|When did we start selling milk tea?|*下午 早上 晚上
+2 一杯奶茶几文钱？|Yì bēi nǎichá jǐ wén qián?|Một cốc trà sữa mấy đồng?|How many coins for one milk tea?|五 *三 两
+3 客人觉得奶茶怎么样？|Kèrén juéde nǎichá zěnmeyàng?|Khách thấy giá trà sữa thế nào?|What does the customer think of the price?|便宜 不知道 *太贵了
+4 两杯奶茶几文钱？|Liǎng bēi nǎichá jǐ wén qián?|Hai cốc giá mấy đồng?|How many coins for two milk teas?|*五 六 三
+6 几个人一起说“我”？|Jǐ ge rén yìqǐ shuō “wǒ”?|Mấy người cùng nói “Tôi”?|How many people called out at once?|五 *十 两
+0 我跑到了哪儿？|Wǒ pǎo dào le nǎr?|Mình chạy đến đâu?|Where did I run to?|车站 茶店 *河边
+1 老王拿着几个杯子？|Lǎo Wáng ná zhe jǐ ge bēizi?|Lão Vương cầm mấy cốc?|How many cups is Old Wang holding?|一 *两 三
+3 我忘了做什么？|Wǒ wàng le zuò shénme?|Mình quên làm gì?|What did I forget to do?|*洗杯子 买东西 吃饭
+4 桥几点出来？|Qiáo jǐ diǎn chūlai?|Cầu xuất hiện lúc mấy giờ?|When does the bridge appear?|八点 十点 *九点
+6 客人把什么放在我面前？|Kèrén bǎ shénme fàng zài wǒ miànqián?|Khách đặt gì trước mặt mình?|What did the customer put in front of me?|手机 *杯子 钱
+EOF"

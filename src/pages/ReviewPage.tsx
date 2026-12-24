@@ -1,0 +1,128 @@
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { t } from "../i18n";
+import { loadCatalog, loadLex, loadStory } from "../lib/library";
+import { mediaUrl } from "../lib/media";
+import { hskNumber } from "../lib/text";
+import { knownWords, savedWords, scoreOf, useStore } from "../state";
+import type { CatalogStory, LexEntry, StoryPack } from "../types";
+
+export default function ReviewPage() {
+  const store = useStore();
+  const copy = t(store.lang);
+  const [stories, setStories] = useState<CatalogStory[]>([]);
+  const [hsk, setHsk] = useState("all");
+  const [storyId, setStoryId] = useState("");
+  const [pack, setPack] = useState<StoryPack | null>(null);
+  const [lex, setLex] = useState<Record<string, LexEntry>>({});
+  const [session, setSession] = useState<string[] | null>(null);
+  const [flipped, setFlipped] = useState(false);
+  const [cursor, setCursor] = useState(0);
+
+  useEffect(() => {
+    loadCatalog().then((catalog) => {
+      setStories(catalog.stories);
+      setStoryId(catalog.stories[0]?.id || "");
+    });
+    loadLex().then(setLex);
+  }, []);
+
+  useEffect(() => {
+    if (storyId) loadStory(storyId).then(setPack);
+  }, [storyId]);
+
+  const due = savedWords(store.values).filter((word) => !knownWords(store.values).has(word));
+  const levels = [...new Set(stories.map((story) => story.level))].sort((a, b) => hskNumber(a) - hskNumber(b));
+  const visibleStories = stories.filter((story) => hsk === "all" || story.level === hsk);
+  const current = session?.[cursor];
+
+  const finishIfLast = (known: boolean) => {
+    if (!current || !session) return;
+    store.setValue(`know:${current}`, known ? "1" : "0");
+    if (cursor + 1 >= session.length) {
+      store.checkIn();
+      setSession(null);
+      setCursor(0);
+      setFlipped(false);
+    } else {
+      setCursor((value) => value + 1);
+      setFlipped(false);
+    }
+  };
+
+  const chapterCards = useMemo(() => pack?.chapters || [], [pack]);
+
+  if (session && current) {
+    const entry = lex[current];
+    return (
+      <main className="page review-page">
+        <button className="text-btn" onClick={() => setSession(null)}>‹ {copy.review}</button>
+        <button className={`flashcard ${flipped ? "flipped" : ""}`} onClick={() => setFlipped(true)}>
+          {!flipped ? <span className="han">{current}</span> : (
+            <>
+              <span className="han">{current}</span>
+              <span className="py">{entry?.py}</span>
+              <span>{store.lang === "en" ? entry?.en : entry?.vi}</span>
+            </>
+          )}
+          {!flipped ? <small>{copy.flip}</small> : null}
+        </button>
+        {flipped ? (
+          <div className="hero-actions">
+            <button className="ghost" onClick={() => finishIfLast(false)}>{copy.notYet}</button>
+            <button className="primary" onClick={() => finishIfLast(true)}>{copy.known}</button>
+          </div>
+        ) : null}
+      </main>
+    );
+  }
+
+  return (
+    <main className="page review-page">
+      <h1>{copy.review}</h1>
+      <section className="review-hero">
+        <div>
+          <h2>{copy.myCards}</h2>
+          <p>{due.length} {copy.due} · {savedWords(store.values).filter((word) => knownWords(store.values).has(word)).length} {copy.knownTab}</p>
+          <div className="hero-actions">
+            <button className="primary" disabled={!due.length} onClick={() => { setSession(due); setCursor(0); setFlipped(false); }}>
+              {copy.reviewN} {due.length} {store.lang === "en" ? (due.length === 1 ? "word" : "words") : "từ"}
+            </button>
+            <Link className="ghost" to="/review/tones">{copy.tones}</Link>
+          </div>
+        </div>
+      </section>
+      <div className="chips">
+        <button className={hsk === "all" ? "chip on" : "chip"} onClick={() => setHsk("all")}>{copy.all}</button>
+        {levels.map((level) => <button key={level} className={hsk === level ? "chip on" : "chip"} onClick={() => setHsk(level)}>{level}</button>)}
+      </div>
+      <div className="story-picker">
+        {visibleStories.map((story) => (
+          <button key={story.id} className={storyId === story.id ? "pick on" : "pick"} onClick={() => setStoryId(story.id)}>
+            <img src={mediaUrl(story.thumb)} alt="" />
+            <span>{store.lang === "en" ? story.titleEn : story.title}</span>
+            <small>{story.level} · {story.chapterCount} {copy.chapters}</small>
+          </button>
+        ))}
+      </div>
+      <div className="review-chapters">
+        {chapterCards.map((chapter, index) => {
+          const score = scoreOf(store.values, chapter.id);
+          return (
+            <article key={chapter.id}>
+              <div>
+                <small>{store.lang === "en" ? `Chapter ${index + 1}` : `Chương ${String(index + 1).padStart(2, "0")}`}</small>
+                <h3>{store.lang === "en" ? chapter.nameEn : chapter.name}</h3>
+                <p>{store.lang === "en" ? chapter.themeEn || chapter.theme : chapter.theme}</p>
+              </div>
+              <span className="chip">{(chapter.newWords || []).length} {store.lang === "en" ? "new words" : "từ mới"}</span>
+              <Link className="primary" to={`/quiz/${storyId}/${chapter.id}`}>
+                {score ? `${copy.quiz} ${score.score}/${score.total}` : copy.quiz}
+              </Link>
+            </article>
+          );
+        })}
+      </div>
+    </main>
+  );
+}

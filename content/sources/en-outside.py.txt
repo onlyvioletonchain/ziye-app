@@ -1,0 +1,39 @@
+bash -lc /bin/bash -lc "cat >>/tmp/en.py <<'ZIYEEOF'
+chapter(\"\"\"It’s Midnight|Time and everyday objects|别 + verb|Use 别 before a verb to tell someone not to do something.|Don’t open the door.
+My name is Xiaozi.|I have a black cat named Xiaohei.|Only its front left paw is white.|Its favorite place to sleep is in my schoolbag.|Today is October 3.|This afternoon, I ate two apples outside the door.|In the evening, I’m in my room reading.|Xiaohei is asleep beside me.|It’s midnight.|The red phone on the table rings.|I pick up the phone. “Hello?”|A girl says, “Xiaozi, don’t open the door.”|I ask, “Who are you?”|She says, “I’m you.”|Just then, someone knocks on the door.
+What’s the girl’s name?|The narrator introduces herself as 小紫.
+Which paw is white?|左 means left and 前脚 means front paw.
+Where does Xiaohei like to sleep best?|书包里 means inside the schoolbag.
+What color is the phone?|红 means red.
+What does the girl on the phone say?|别开门 means “Don’t open the door.”\"\"\")
+chapter(\"\"\"Who’s Outside?|Position and comparisons|A 和 B 一样 + adjective|Use 一样 to say that two people or things share a quality to the same degree.|She’s as tall as I am.
+I carry Xiaohei over to the door.|Someone is standing outside.|She’s as tall as I am.|I ask, “Who’s outside?”|She says, “Xiaozi, it’s me"'!”|It’s my voice.|I’m a little scared.|I step to the left. She steps to the left, too.|I put my hand on the door.|Her hand is there, too.|The girl on the phone says, “Don’t let her see your cat.”
+Who is Xiaozi holding?|抱着 means holding in one’s arms.
+How many people are outside the door?|一个人 means one person.
+Who is taller?|一样高 means the same height.
+Whose voice does Xiaozi hear outside?|Xiaozi recognizes her own voice, 我的声音.
+Which way does the person outside move, too?|向左走 means to walk to the left.""")
+chapter("""Two of Me|Quantities and locations|把 + object + 放在 + place|Use this pattern to say where you put something.|I put Xiaohei under the table.
+I put Xiaohei under the table.|I ask, “Which one of you is Xiaozi?”|The person outside says, “I know what you ate today.”|“You ate two apples.”|She’s right.|Then I remember.|Was she outside the door this afternoon, too?|The girl on the phone says, “Look under the table.”|I look down. Xiaohei is gone!|I hear a meow from outside the door.|“Your cat’s out here with me. Hurry up and open the door!”
+Where does Xiaozi put the cat?|桌子下 means under the table.
+What did Xiaozi eat?|苹果 means apple.
+How many apples did she eat?|两个 means two.
+What happened to Xiaohei?|不见了 means the cat is gone.
+Where did the meow come from?|门外 means outside the door.""")
+chapter("""Where Did Xiaohei Go?|Questions and negatives|没 + verb|Use 没 to say something didn’t happen. Use 别 to tell someone not to do something.|I didn’t open the door.
+I really want to open the door.|But first, I want to ask her a question.|“Which of Xiaohei’s paws is white?”|The person outside laughs.|“All four paws are black, of course!”|I don’t open the door.|I hear another meow.|This time, it sounds very close.|I open my schoolbag.|A white paw reaches out.|Xiaohei is inside!|I whisper, “Don’t make a sound.”|The person outside walks away.
+What part of Xiaohei does Xiaozi ask about?|脚 means foot or paw.
+What color does the person outside say all four paws are?|She claims they’re all black, 都是黑的.
+Did Xiaozi open the door?|没开 means she didn’t open it.
+What does the meow sound like this time?|很近 means very close.
+What does Xiaozi open?|She opens her 书包, her schoolbag.""")
+chapter("""See You Tomorrow|Dates and sequences|又 + verb + 了|Use 又 when something has happened again.|The red phone rings again.
+The girl on the phone asks, “What’s today’s date?”|“October 3.”|She says, “It’s October 4 where I am.”|I want to ask her more, but the line has gone silent.|The next night, it’s midnight.|The red phone rings again.|I pick up the phone.|I hear myself from yesterday say, “Hello?”|I immediately say, “Xiaozi, don’t open the door!”|Xiaohei is watching me from inside my schoolbag.|I take a look outside the door.|Today, there’s no one outside.|Just a black cat.|It has four white paws.|“See you tomorrow, Xiaozi.”
+What date does Xiaozi say it is?|十月三日 is October 3.
+What date is it where the girl is?|She says it’s October 4, one day later.
+Who does Xiaozi hear saying “Hello”?|昨天的自己 means her own self from yesterday.
+Where is Xiaohei?|Xiaohei is looking out from inside the schoolbag.
+How many white paws does the cat outside have?|四只白脚 means four white paws.""")
+assert len(en['"'chapters'])==len(d['book'])
+json.dump(en,open('app/english.json','w'),ensure_ascii=False,indent=2)
+ZIYEEOF"

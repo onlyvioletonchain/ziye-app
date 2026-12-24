@@ -1,0 +1,13 @@
+name = "ziye-app"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ziye"
+database_id = "73be85e8-28f4-4a8b-ac24-f60ff32fa8ad"
+migrations_dir = "migrations"
+
+[vars]
+MEDIA_BASE_URL = "/library"
+DEV_AUTH_BYPASS = "false"

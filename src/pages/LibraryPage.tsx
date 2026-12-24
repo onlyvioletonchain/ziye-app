@@ -1,0 +1,124 @@
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { t } from "../i18n";
+import { loadCatalog, loadSearch } from "../lib/library";
+import { mediaUrl } from "../lib/media";
+import { hskNumber, matchesQuery } from "../lib/text";
+import { useStore } from "../state";
+import type { CatalogStory } from "../types";
+
+type Status = "all" | "unread" | "reading" | "done" | "fav";
+
+function storyStatus(story: CatalogStory, values: Record<string, string>): Status {
+  const done = story.chapterIds.filter((id) => values[`done:${id}`] === "1").length;
+  if (done === story.chapterIds.length) return "done";
+  const started = done > 0 || story.chapterIds.some((id) => values[`pos:${id}`] || values[`read:${id}`]);
+  return started ? "reading" : "unread";
+}
+
+export default function LibraryPage() {
+  const store = useStore();
+  const copy = t(store.lang);
+  const [stories, setStories] = useState<CatalogStory[]>([]);
+  const [searchIndex, setSearchIndex] = useState<Record<string, string>>({});
+  const [query, setQuery] = useState("");
+  const [debounced, setDebounced] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [filterOpen, setFilterOpen] = useState(false);
+  const [hsk, setHsk] = useState("all");
+  const [status, setStatus] = useState<Status>("all");
+  const [visible, setVisible] = useState(12);
+
+  useEffect(() => {
+    loadCatalog().then((catalog) => setStories(catalog.stories));
+    loadSearch().then((rows) => setSearchIndex(Object.fromEntries(rows.map((row) => [row.id, row.text]))));
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setDebounced(query), 500);
+    return () => window.clearTimeout(timer);
+  }, [query]);
+
+  const levels = useMemo(
+    () => [...new Set(stories.map((story) => story.level))].sort((a, b) => hskNumber(a) - hskNumber(b)),
+    [stories],
+  );
+
+  const filtered = stories.filter((story) => {
+    if (hsk !== "all" && story.level !== hsk) return false;
+    const current = storyStatus(story, store.values);
+    if (status === "fav" && store.values[`fav:${story.id}`] !== "1") return false;
+    if (status !== "all" && status !== "fav" && current !== status) return false;
+    if (!debounced.trim()) return true;
+    return matchesQuery(`${searchIndex[story.id] || ""} ${story.title} ${story.titleEn} ${story.zh} ${story.kind} ${story.kindEn}`, debounced);
+  });
+
+  return (
+    <main className="page library-page">
+      <div className="page-head">
+        <h1>{copy.library}</h1>
+        <div className="head-tools">
+          <button className={`icon-btn ${searchOpen ? "on" : ""}`} onClick={() => setSearchOpen((open) => !open)} aria-label="Search">⌕</button>
+          <button className={`icon-btn ${filterOpen ? "on" : ""}`} onClick={() => setFilterOpen((open) => !open)} aria-label="Filter">☰</button>
+        </div>
+      </div>
+      {searchOpen ? (
+        <input
+          className="search"
+          value={query}
+          placeholder={copy.search}
+          onChange={(event) => setQuery(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") setDebounced(query);
+          }}
+        />
+      ) : null}
+      <div className="chips">
+        <button className={hsk === "all" ? "chip on" : "chip"} onClick={() => setHsk("all")}>{copy.all}</button>
+        {levels.map((level) => (
+          <button key={level} className={hsk === level ? "chip on" : "chip"} onClick={() => setHsk(level)}>{level}</button>
+        ))}
+      </div>
+      {filterOpen ? (
+        <div className="chips">
+          {([
+            ["all", copy.allStories],
+            ["unread", copy.unread],
+            ["reading", copy.reading],
+            ["done", copy.done],
+            ["fav", copy.favorites],
+          ] as const).map(([id, label]) => (
+            <button key={id} className={status === id ? "chip on" : "chip"} onClick={() => setStatus(id)}>{label}</button>
+          ))}
+        </div>
+      ) : null}
+      <div className="story-grid">
+        {filtered.slice(0, visible).map((story) => {
+          const done = story.chapterIds.filter((id) => store.values[`done:${id}`] === "1").length;
+          const fav = store.values[`fav:${story.id}`] === "1";
+          return (
+            <article key={story.id} className="story-card">
+              <Link to={`/story/${story.id}`}>
+                <img src={mediaUrl(story.thumb || story.cover)} alt={store.lang === "en" ? story.altEn : story.alt} loading="lazy" />
+                <h2>{store.lang === "en" ? story.titleEn : story.title}</h2>
+                <p>{story.level} · {done}/{story.chapterCount} {copy.chapters}</p>
+                <span className="progress"><i style={{ width: `${(done / story.chapterCount) * 100}%` }} /></span>
+              </Link>
+              <button
+                className={`heart ${fav ? "on" : ""}`}
+                aria-label={copy.favorites}
+                onClick={() => store.setValue(`fav:${story.id}`, fav ? "0" : "1")}
+              >
+                ♡
+              </button>
+            </article>
+          );
+        })}
+      </div>
+      {!filtered.length ? <p className="muted">{copy.empty}</p> : null}
+      {visible < filtered.length ? (
+        <button className="more" onClick={() => setVisible((count) => count + 12)}>{copy.more}</button>
+      ) : null}
+    </main>
+  );
+}

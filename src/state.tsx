@@ -1,0 +1,227 @@
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { localDateKey } from "../shared/streak.mjs";
+import { setMediaBase } from "./lib/media";
+import type { Lang, Theme, User } from "./types";
+
+type SyncState = "idle" | "syncing" | "synced" | "error";
+
+interface Store {
+  user: User | null;
+  ready: boolean;
+  devAuth: boolean;
+  googleClientId: string;
+  values: Record<string, string>;
+  sync: SyncState;
+  lang: Lang;
+  theme: Theme;
+  fontSize: number;
+  showPy: boolean;
+  showTr: boolean;
+  speed: number;
+  setValue: (key: string, value: string) => void;
+  removeValue: (key: string) => void;
+  checkIn: () => void;
+  loginDev: (name: string) => Promise<void>;
+  loginGoogle: (credential: string) => Promise<void>;
+  logout: () => Promise<void>;
+  refreshSync: () => Promise<void>;
+}
+
+const Ctx = createContext<Store | null>(null);
+
+function storageKey(userId: string) {
+  return `ziye.v1.${userId}`;
+}
+
+function readLocal(userId: string) {
+  try {
+    return JSON.parse(localStorage.getItem(storageKey(userId)) || "{}") as { rev?: number; values?: Record<string, string> };
+  } catch {
+    return {};
+  }
+}
+
+export function ProgressProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<User | null>(null);
+  const [ready, setReady] = useState(false);
+  const [devAuth, setDevAuth] = useState(false);
+  const [googleClientId, setGoogleClientId] = useState("");
+  const [values, setValues] = useState<Record<string, string>>({});
+  const [sync, setSync] = useState<SyncState>("idle");
+  const revRef = useRef(0);
+  const dirty = useRef(new Set<string>());
+  const userRef = useRef<User | null>(null);
+  userRef.current = user;
+
+  const persist = (userId: string, next: Record<string, string>, rev: number) => {
+    localStorage.setItem(storageKey(userId), JSON.stringify({ rev, values: next }));
+  };
+
+  const pullAndPush = async (active: User) => {
+    setSync("syncing");
+    try {
+      const local = readLocal(active.id);
+      const after = local.rev || 0;
+      const response = await fetch(`/api/progress?after=${after}`, { credentials: "include" });
+      if (!response.ok) throw new Error("sync");
+      const data = await response.json() as { rev: number; entries: { key: string; value: string; rev: number }[] };
+      const merged = { ...(local.values || {}) };
+      for (const entry of data.entries) {
+        if (!dirty.current.has(entry.key)) merged[entry.key] = entry.value;
+      }
+      const pending = [...dirty.current].map((key) => ({ key, value: merged[key] ?? "" }));
+      if (pending.length) {
+        const pushed = await fetch("/api/progress", {
+          method: "POST",
+          credentials: "include",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ entries: pending }),
+        });
+        if (!pushed.ok) throw new Error("push");
+        const saved = await pushed.json() as { rev: number };
+        revRef.current = saved.rev;
+        dirty.current.clear();
+      } else {
+        revRef.current = data.rev;
+      }
+      setValues(merged);
+      persist(active.id, merged, revRef.current);
+      setSync("synced");
+    } catch {
+      setSync("error");
+    }
+  };
+
+  useEffect(() => {
+    (async () => {
+      const config = await fetch("/api/config").then((res) => res.json()).catch(() => null);
+      if (config?.mediaBaseUrl) setMediaBase(config.mediaBaseUrl);
+      if (config) {
+        setDevAuth(Boolean(config.devAuth));
+        setGoogleClientId(config.googleClientId || "");
+      }
+      const me = await fetch("/api/me", { credentials: "include" }).then((res) => res.json()).catch(() => ({ user: null }));
+      if (me.user) {
+        setUser(me.user);
+        const local = readLocal(me.user.id);
+        setValues(local.values || {});
+        revRef.current = local.rev || 0;
+        await pullAndPush(me.user);
+      } else if (config?.devAuth) {
+        // Stay on the local profile gate until the learner picks a name.
+      }
+      setReady(true);
+    })();
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = values.theme === "light" ? "light" : "dark";
+    document.documentElement.lang = values.lang === "en" ? "en" : "vi";
+  }, [values.theme, values.lang]);
+
+  const setValue = (key: string, value: string) => {
+    const active = userRef.current;
+    if (!active) return;
+    setValues((prev) => {
+      const next = { ...prev, [key]: value };
+      persist(active.id, next, revRef.current);
+      return next;
+    });
+    dirty.current.add(key);
+    setSync("syncing");
+    fetch("/api/progress", {
+      method: "POST",
+      credentials: "include",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ entries: [{ key, value }] }),
+    })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("push");
+        const saved = await response.json() as { rev: number };
+        revRef.current = saved.rev;
+        dirty.current.delete(key);
+        persist(active.id, { ...readLocal(active.id).values, [key]: value }, saved.rev);
+        setSync(dirty.current.size ? "syncing" : "synced");
+      })
+      .catch(() => setSync("error"));
+  };
+
+  const store = useMemo<Store>(() => ({
+    user,
+    ready,
+    devAuth,
+    googleClientId,
+    values,
+    sync,
+    lang: values.lang === "en" ? "en" : "vi",
+    theme: values.theme === "light" ? "light" : "dark",
+    fontSize: Number(values.fontSize || 32),
+    showPy: values.py !== "0",
+    showTr: values.tr !== "0",
+    speed: Number(values.speed || 0.85),
+    setValue,
+    removeValue: (key) => setValue(key, ""),
+    checkIn: () => {
+      const key = `checkin:${localDateKey(new Date())}`;
+      if (values[key] !== "1") setValue(key, "1");
+    },
+    loginDev: async (name) => {
+      const response = await fetch("/api/auth/dev", {
+        method: "POST",
+        credentials: "include",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ name }),
+      });
+      if (!response.ok) throw new Error("login");
+      const data = await response.json() as { user: User };
+      setUser(data.user);
+      const local = readLocal(data.user.id);
+      setValues(local.values || {});
+      await pullAndPush(data.user);
+    },
+    loginGoogle: async (credential) => {
+      const response = await fetch("/api/auth/google", {
+        method: "POST",
+        credentials: "include",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ credential }),
+      });
+      if (!response.ok) throw new Error("google");
+      const data = await response.json() as { user: User };
+      setUser(data.user);
+      await pullAndPush(data.user);
+    },
+    logout: async () => {
+      await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
+      setUser(null);
+      setValues({});
+    },
+    refreshSync: async () => {
+      if (userRef.current) await pullAndPush(userRef.current);
+    },
+  }), [user, ready, devAuth, googleClientId, values, sync]);
+
+  return <Ctx.Provider value={store}>{children}</Ctx.Provider>;
+}
+
+export function useStore() {
+  const store = useContext(Ctx);
+  if (!store) throw new Error("store");
+  return store;
+}
+
+export function savedWords(values: Record<string, string>) {
+  return Object.keys(values).filter((key) => key.startsWith("save:") && values[key] && values[key] !== "0").map((key) => key.slice(5));
+}
+
+export function knownWords(values: Record<string, string>) {
+  return new Set(Object.keys(values).filter((key) => key.startsWith("know:") && values[key] === "1").map((key) => key.slice(5)));
+}
+
+export function scoreOf(values: Record<string, string>, chapterId: number) {
+  const raw = values[`best:${chapterId}`];
+  if (!raw) return null;
+  const [score, total] = raw.split("/").map(Number);
+  if (!total) return null;
+  return { score, total };
+}

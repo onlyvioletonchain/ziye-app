@@ -1,0 +1,27 @@
+bash -lc /bin/bash -lc "cat >/tmp/q13 <<'EOF'
+0 爷爷今年几岁？|Yéye jīnnián jǐ suì?|Ông bao nhiêu tuổi?|How old is Grandpa?|六十 *六十八 八十
+0 爷爷什么时候去跑步？|Yéye shénme shíhou qù pǎobù?|Ông chạy bộ vào buổi nào?|When does Grandpa run?|*早上 下午 晚上
+1 比赛是星期几？|Bǐsài shì xīngqī jǐ?|Cuộc thi vào thứ mấy?|What day is the race?|星期五 星期一 *星期天
+3 爷爷想跑第几名？|Yéye xiǎng pǎo dì jǐ míng?|Ông muốn về hạng nào?|Where does Grandpa want to finish?|第一 *最后 第二
+4 爷爷在开玩笑吗？|Yéye zài kāi wánxiào ma?|Ông có đùa không?|Is Grandpa joking?|*不是 是 不知道
+0 我小时候最怕上什么课？|Wǒ xiǎo shíhou zuì pà shàng shénme kè?|Hồi nhỏ mình sợ nhất môn gì?|Which class did I dread most?|汉语课 音乐课 *体育课
+1 同学都跑完了，我在哪儿？|Tóngxué dōu pǎo wán le, wǒ zài nǎr?|Khi các bạn chạy xong, mình ở đâu?|Where was I when my classmates finished?|前面 *后面 家
+2 我的脸怎么样了？|Wǒ de liǎn zěnmeyàng le?|Mặt mình thay đổi thế nào?|What happened to my face?|*越来越红 越来越白 一样
+3 谁陪我跑？|Shéi péi wǒ pǎo?|Ai chạy cùng mình?|Who ran beside me?|老师 妈妈 *爷爷
+4 跑到哪儿，故事就讲完了？|Pǎo dào nǎr, gùshi jiù jiǎng wán le?|Chạy tới đâu thì chuyện vừa hết?|Where did each story end?|车站 *学校门口 书店
+0 我和谁一起跑？|Wǒ hé shéi yìqǐ pǎo?|Mình chạy với ai?|Who ran with me?|*爷爷 老师 姐姐
+1 刚开始，谁在前面？|Gāng kāishǐ, shéi zài qiánmian?|Ban đầu ai chạy trước trong hai ông cháu?|Which of us was ahead at first?|我 *爷爷 不知道
+2 爷爷什么时候慢了下来？|Yéye shénme shíhou màn le xiàlai?|Ông chậm lại lúc nào?|When did Grandpa slow down?|刚开始 到了终点 *跑了一半
+3 男孩穿什么颜色的衣服？|Nánhái chuān shénme yánsè de yīfu?|Cậu bé mặc áo màu gì?|What color was the boy’s shirt?|*白 红 黑
+4 男孩为什么不想跑了？|Nánhái wèishénme bù xiǎng pǎo le?|Vì sao cậu bé không muốn chạy nữa?|Why did the boy want to stop?|下雨了 *大家在等他 他想回家
+0 爷爷走到谁的身边？|Yéye zǒu dào shéi de shēnbiān?|Ông bước đến bên ai?|Who did Grandpa approach?|老师 我 *男孩
+1 男孩喜欢听什么故事？|Nánhái xǐhuan tīng shénme gùshi?|Cậu bé thích nghe chuyện về con gì?|Which animal does the boy like stories about?|*猫 兔 仓鼠
+2 猫特别喜欢吃什么？|Māo tèbié xǐhuan chī shénme?|Mèo đặc biệt thích ăn gì?|What does the cat love eating?|苹果 *西瓜 面
+3 男孩听了故事，又开始做什么？|Nánhái tīng le gùshi, yòu kāishǐ zuò shénme?|Nghe chuyện rồi cậu bé lại làm gì?|What did the boy start doing again?|吃饭 睡觉 *跑步
+4 我听过爷爷的故事吗？|Wǒ tīng guo yéye de gùshi ma?|Mình từng nghe chuyện của ông chưa?|Have I heard Grandpa’s stories before?|*听过 没听过 不知道
+0 谁问“后来呢”？|Shéi wèn “hòulái ne”?|Ai hỏi “Rồi sao nữa?” khi gần đến đích?|Who asks what happens next near the finish?|爷爷 *男孩 我
+2 猫开了什么店？|Māo kāi le shénme diàn?|Mèo mở tiệm gì?|What shop did the cat open?|茶店 书店 *西瓜店
+3 谁最后一个到？|Shéi zuìhòu yí ge dào?|Ai về cuối?|Who finished last?|*爷爷 男孩 我
+4 爷爷为什么想跑在最后？|Yéye wèishénme xiǎng pǎo zài zuìhòu?|Vì sao ông muốn chạy cuối?|Why did Grandpa want to run last?|他怕跑步 *他想陪孩子跑 他想买西瓜
+5 回家的路上，爷爷问了什么？|Huí jiā de lùshang, yéye wèn le shénme?|Trên đường về ông hỏi về điều gì?|What did Grandpa ask about on the way home?|比赛时间 学校 *西瓜店
+EOF"

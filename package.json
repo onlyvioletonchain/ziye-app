@@ -1,0 +1,35 @@
+{
+  "name": "ziye",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Ziye · 紫页 — Chinese stories for Vietnamese and English learners",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "import-kit": "node scripts/import-ziye-kit.mjs",
+    "recover-base": "node scripts/recover-base-stories.mjs",
+    "prepare-library": "node scripts/recover-base-stories.mjs && node scripts/import-ziye-kit.mjs --bootstrap",
+    "pages:dev": "npm run build && wrangler pages dev dist --d1 DB=ziye --local --binding DEV_AUTH_BYPASS=true --binding SESSION_SECRET=ziye-local-dev-session-secret --binding MEDIA_BASE_URL=/library"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "@fontsource/noto-sans-sc": "^5.3.2",
+    "@fontsource/noto-serif": "^5.3.1",
+    "pinyin-pro": "^3.26.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.5.2",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "wrangler": "^4.20.0"
+  }
+}

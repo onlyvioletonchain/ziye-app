@@ -1,0 +1,10 @@
+bash -lc /bin/bash -lc "cat > /tmp/meta10 <<'EOF'
+给谁的？|Gěi shéi de?|Cho ai thế?|Who are they for?|Số đếm và gia đình|Counting and family|爸爸 买 看了看|给 + người|给 đứng trước người nhận.|给 comes before the recipient.|一个给妈妈。|Một quả cho mẹ.|One for Mom.
+谁在吃？|Shéi zài chī?|Ai đang ăn thế?|Who’s eating?|Hỏi về hành động|Asking about actions|才 啊 咔嚓|在 + động từ|在 cho biết hành động đang diễn ra.|在 marks an action in progress.|我在喝水。|Mình đang uống nước.|I’m drinking water.
+小小的朋友|Xiǎoxiǎo de péngyou|Người bạn bé xíu|A tiny friend|Vị trí và thú cưng|Places and pets|后面 仓鼠 小米|vị trí + 有|Dùng 有 để nói có gì ở một nơi.|Use 有 to say what is in a place.|桌子下面有一个苹果。|Dưới bàn có một quả táo.|There’s an apple under the table.
+晴天|Qíngtiān|Trời nắng|A sunny day|Chụp ảnh và thời tiết|Photos and weather|车站 等 姐姐 相机 照片 拍 张 伞 抬头 云|一…也没有|Nhấn mạnh đến một thứ cũng không có.|Emphasizes that there is not even one.|一朵云也没有。|Không có lấy một đám mây.|Not a single cloud.
+黄色的伞|Huángsè de sǎn|Chiếc ô vàng|The yellow umbrella|Thời điểm và sự trùng hợp|Timing and coincidences|交给 工作人员 带 接 刚 就 男孩 拿出 连 兔|刚…就…|Hai sự việc xảy ra sát nhau.|The second event follows the first immediately.|我刚到，天就下起了大雨。|Mình vừa tới thì trời đổ mưa to.|It started pouring as soon as I arrived.
+少了一个人|Shǎo le yí ge rén|Thiếu một người|Someone’s missing|Hỏi giờ tàu|Train times|他 眼 车 手机 半|几点的车|Dùng 几点 trước 的车 để hỏi giờ của chuyến xe hoặc tàu.|Use 几点 before 的车 to ask about a departure time.|你坐几点的车？|Bạn đi chuyến mấy giờ?|What time is your train?
+那边也有一把椅子|Nàbian yě yǒu yì bǎ yǐzi|Bên kia cũng có một chiếc ghế|Another bench|Chỉ đường và nhờ giúp đỡ|Directions and help|见面 门口 长椅 东门 西门 请 帮忙 原来 一直 借|请 + người + động từ|Dùng 请 để nhờ ai làm gì.|Use 请 to ask someone to do something.|我请姐姐帮忙。|Mình nhờ chị giúp.|I asked my sister for help.
+再拍一张|Zài pāi yì zhāng|Chụp thêm một tấm|One more photo|Rủ nhau đi chơi|Making plans|放回 陪 回头 空 怎么 忘 回答 俩 正在 海边 西瓜|正在 + động từ|Nhấn mạnh việc đang diễn ra vào lúc được nhắc tới.|正在 emphasizes an action in progress at that moment.|我们俩正在吃西瓜。|Hai đứa mình đang ăn dưa hấu.|The two of us are eating watermelon.
+EOF"

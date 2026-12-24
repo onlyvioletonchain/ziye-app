@@ -1,0 +1,271 @@
+bash -lc /bin/bash -lc "cat > /workspace/scratch/88caa8113495/Ziye-09-chuong.md <<'EOF'
+# HSK 1 · 今天我很有钱 · Hôm nay tôi rất giàu · Rich for a Day
+
+## 一百块钱 · Một trăm tệ · A hundred yuan
+
+今天是我的生日。  
+Hôm nay là sinh nhật mình.  
+It’s my birthday.
+
+姐姐给了我一百块钱。  
+Chị cho mình một trăm tệ.  
+My sister gave me a hundred yuan.
+
+我给小雨打电话。  
+Mình gọi cho Tiểu Vũ.  
+I called Xiaoyu.
+
+“小雨，今天我很有钱！”  
+“Tiểu Vũ, hôm nay mình giàu lắm"'!”  
+“Xiaoyu, I’m rich today!”
+
+“有多少钱？”  
+“Cậu có bao nhiêu tiền?”  
+“How much do you have?”
+
+“一百块！走，我们去买东西！”  
+“Một trăm tệ! Đi mua sắm thôi!”  
+“A hundred yuan! Let’s go shopping!”
+
+## 红的还是白的？ · Đỏ hay trắng? · Red or white?
+
+商店里有很多漂亮的衣服。  
+Cửa hàng có nhiều quần áo đẹp.  
+The shop had lots of pretty clothes.
+
+我喜欢这件红的。  
+Mình thích chiếc màu đỏ này.  
+I liked the red one.
+
+“请问，这件多少钱？”  
+“Cho mình hỏi chiếc này bao nhiêu tiền?”  
+“Excuse me, how much is this one?”
+
+“一百二十块。”  
+“Một trăm hai mươi tệ.”  
+“A hundred and twenty yuan.”
+
+“那件白的呢？”  
+“Còn chiếc màu trắng kia?”  
+“What about that white one?”
+
+“两百块。”  
+“Hai trăm tệ.”  
+“Two hundred yuan.”
+
+我对小雨说：“我们去看看杯子吧。”  
+Mình bảo Tiểu Vũ “Đi xem cốc đi.”  
+I turned to Xiaoyu. “Let’s look at cups.”
+
+## 两个杯子 · Hai chiếc cốc · Two cups
+
+一个杯子二十块钱。  
+Một chiếc cốc giá hai mươi tệ.  
+One cup cost twenty yuan.
+
+我买了两个，一个给我，一个给小雨。  
+Mình mua hai chiếc, một cho mình, một cho Tiểu Vũ.  
+I bought two, one for me and one for Xiaoyu.
+
+小雨问：“你还有多少钱？”  
+Tiểu Vũ hỏi “Cậu còn bao nhiêu tiền?”  
+Xiaoyu asked, “How much do you have left?”
+
+“六十块！我请你吃饭！”  
+“Sáu mươi tệ! Mình mời cậu ăn nhé!”  
+“Sixty yuan! Lunch is on me!”
+
+我们去了一家小饭店。  
+Chúng mình vào một quán ăn nhỏ.  
+We went to a little restaurant.
+
+两碗面，五十块。  
+Hai bát mì hết năm mươi tệ.  
+Two bowls of noodles cost fifty yuan.
+
+## 还有十块 · Vẫn còn mười tệ · Ten yuan left
+
+我还有十块钱。  
+Mình còn mười tệ.  
+I still had ten yuan.
+
+“小雨，你想喝什么？”  
+“Tiểu Vũ, cậu muốn uống gì?”  
+“Xiaoyu, what would you like to drink?”
+
+“茶。一杯五块，两杯十块。”  
+“Trà. Một cốc năm tệ, hai cốc mười tệ.”  
+“Tea. Five yuan a cup, ten for two.”
+
+我买了两杯茶。现在我没有钱了。  
+Mình mua hai cốc trà. Giờ mình hết tiền rồi.  
+I bought two teas. Now I was broke.
+
+小雨笑了：“今天谁过生日？”  
+Tiểu Vũ cười “Hôm nay sinh nhật ai thế?”  
+Xiaoyu laughed. “Whose birthday is it today?”
+
+“我呀！”  
+“Mình chứ ai!”  
+“Mine, of course!”
+
+“那我怎么又有杯子，又有面，还有茶？”  
+“Thế sao mình lại được cả cốc, cả mì, cả trà thế này?”  
+“Then how come I got a cup, noodles AND tea?”
+
+我想了想：“小雨，你什么时候过生日？”  
+Mình ngẫm nghĩ “Tiểu Vũ này, bao giờ đến sinh nhật cậu?”  
+I thought for a moment. “Xiaoyu, when’s your birthday?”
+
+# HSK 2 · 欢迎来到古代 · Chào mừng đến cổ đại · Welcome to the Past
+
+## 桥的那边 · Bên kia cầu · Across the bridge
+
+晚上九点，我下班了。  
+Chín giờ tối, mình tan làm.  
+I got off work at nine that evening.
+
+我在奶茶店工作，每天都要洗很多杯子。  
+Mình làm ở tiệm trà sữa, ngày nào cũng phải rửa rất nhiều cốc.  
+I work at a milk tea shop. I wash a lot of cups every day.
+
+回家的路上，我看见了一座小桥。  
+Trên đường về, mình thấy một cây cầu nhỏ.  
+On my way home I saw a little bridge.
+
+奇怪，昨天这里还没有桥。  
+Lạ thật, hôm qua chỗ này làm gì có cầu.  
+Strange. There wasn’t a bridge here yesterday.
+
+我走过桥，看见了很多红灯笼。  
+Mình bước qua cầu, thấy rất nhiều đèn lồng đỏ.  
+I crossed the bridge and saw dozens of red lanterns.
+
+一个穿着古代衣服的男人问我：“姑娘，你找谁？”  
+Một người đàn ông mặc đồ cổ trang hỏi “Cô nương tìm ai?”  
+A man dressed in ancient robes asked, “Who are you looking for, miss?”
+
+我回头一看，桥不见了。  
+Mình quay đầu lại. Cây cầu biến mất rồi.  
+I turned around. The bridge was gone.
+
+## 怎么回家？ · Về nhà bằng cách nào? · How do I get home?
+
+“请问，去车站怎么走？”  
+“Cho hỏi, đi đến nhà ga thì đi đường nào?”  
+“Excuse me, how do I get to the station?”
+
+“车站是什么？”  
+“Nhà ga là gì?”  
+“What’s a station?”
+
+我拿出手机。他看了看，问：“这么小的镜子，多少钱？”  
+Mình lấy điện thoại ra. Ông ấy nhìn rồi hỏi “Cái gương nhỏ thế này giá bao nhiêu?”  
+I took out my phone. He looked at it. “How much for that tiny mirror?”
+
+我这才知道，我真的来到了古代。  
+Lúc ấy mình mới hiểu, mình thực sự đã về thời cổ đại.  
+Only then did I realize I’d really traveled back in time.
+
+他说：“我姓王，在前面卖茶。大家都叫我老王。”  
+Ông bảo “Ta họ Vương, bán trà ở phía trước. Mọi người gọi ta là lão Vương.”  
+“I’m Wang. I sell tea up ahead. Everyone calls me Old Wang.”
+
+“你说的桥，每天晚上九点才出来，只等你一分钟。”  
+“Cây cầu cô nói đến tối nào cũng đúng chín giờ mới hiện ra, chỉ đợi cô một phút thôi.”  
+“That bridge appears at nine every night. It only waits a minute for you.”
+
+我看了看手机。九点零二分。  
+Mình nhìn điện thoại. Chín giờ hai phút.  
+I checked my phone. Two minutes past nine.
+
+## 第一杯奶茶 · Cốc trà sữa đầu tiên · The first milk tea
+
+第二天早上，我到老王的茶店帮忙。  
+Sáng hôm sau, mình đến quán trà của lão Vương phụ việc.  
+The next morning I went to help at Old Wang’s tea shop.
+
+他准备了热茶，我拿来了牛奶。  
+Ông chuẩn bị trà nóng, mình mang sữa bò tới.  
+He prepared hot tea and I brought some milk.
+
+我把牛奶放进茶里，请他喝了一口。  
+Mình cho sữa vào trà rồi mời ông uống thử một ngụm.  
+I added milk to the tea and offered him a sip.
+
+“你觉得怎么样？”  
+“Ông thấy thế nào?”  
+“What do you think?”
+
+他没说话，又喝了一口。  
+Ông chẳng nói gì, lại uống thêm một ngụm.  
+He said nothing and took another sip.
+
+我又问了一次。他说：“不知道。再给我一杯吧。”  
+Mình hỏi lại. Ông nói “Chưa biết. Cho ta thêm cốc nữa đi.”  
+I asked again. “Hard to say. Give me another cup.”
+
+## 便宜一点儿 · Bớt một chút đi · A little cheaper
+
+下午，我们开始卖奶茶。  
+Buổi chiều, chúng mình bắt đầu bán trà sữa.  
+That afternoon we started selling milk tea.
+
+第一位客人问：“一杯多少钱？”  
+Vị khách đầu tiên hỏi “Một cốc bao nhiêu tiền?”  
+Our first customer asked, “How much for one cup?”
+
+“三文钱。”  
+“Ba đồng.”  
+“Three coins.”
+
+“太贵了！便宜一点儿吧！”  
+“Đắt quá! Bớt một chút đi!”  
+“Too expensive! Can you make it a little cheaper?”
+
+老王说：“好，两杯五文钱。”  
+Lão Vương bảo “Được, hai cốc năm đồng.”  
+Old Wang said, “All right. Two cups for five coins.”
+
+那位客人回头问：“谁想和我一起买？”  
+Vị khách quay ra hỏi “Ai muốn mua chung với tôi không?”  
+The customer turned around. “Who wants to go halves?”
+
+我听见十个人一起说：“我！”  
+Mình nghe mười người đồng thanh “Tôi!”  
+Ten people called out at once. “Me!”
+
+## 九点以前 · Trước chín giờ · Before nine
+
+晚上八点五十九分，我跑到了河边。  
+Tám giờ năm mươi chín phút tối, mình chạy tới bờ sông.  
+At 8:59 that evening I ran to the river.
+
+老王也来了，手里拿着两个杯子。  
+Lão Vương cũng đến, tay cầm hai chiếc cốc.  
+Old Wang came too, carrying two cups.
+
+“老王，你也想去我家吗？”  
+“Lão Vương, ông cũng muốn đến nhà cháu à?”  
+“Old Wang, do you want to come home with me?”
+
+“不是。你忘了洗杯子。”  
+“Không. Cô quên rửa cốc.”  
+“No. You forgot to wash the cups.”
+
+九点了，桥出来了。我马上跑了过去。  
+Đúng chín giờ, cầu hiện ra. Mình chạy qua ngay.  
+At nine the bridge appeared. I ran straight across.
+
+第二天，我去上班。店里来了一个新客人。  
+Hôm sau mình đi làm. Quán có một vị khách mới.  
+The next day at work, a new customer walked in.
+
+他把两个杯子放在我面前。  
+Ông đặt hai chiếc cốc xuống trước mặt mình.  
+He put two cups down in front of me.
+
+“姑娘，这次你有时间洗了吗？”  
+“Cô nương, lần này có thời gian rửa chưa?”  
+“Miss, do you have time to wash these now?”
+EOF'

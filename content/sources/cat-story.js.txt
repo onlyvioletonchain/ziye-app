@@ -1,0 +1,129 @@
+bash -lc /bin/bash -lc "cat > dist/story.js <<'EOF'
+// Each line is segmented for this reading, with a Vietnamese translation after the separator.
+// Blank lines are paragraph breaks. Do not infer word boundaries or pronunciations from single Hanzi.
+const BOOK = [
+{
+ title:'你好，小猫！',name:'Chào mèo con"'!'"',theme:'Chào hỏi và giới thiệu',py:'Nǐ hǎo, xiǎo māo"'!'"',
+ focus:'我 叫 名字 今天 早上 七 点 猫 谁 家',
+ note:['我叫……','Dùng 我叫 + tên để giới thiệu mình. Thử thay 小月 bằng tên của bạn.','你叫什么名字？','Bạn tên là gì?'],
+ story:"'`你 好 ！|Xin chào!
+我 叫 小月 。|Mình tên là Tiểu Nguyệt.
+我 是 小学生 。|Mình là học sinh tiểu học.
+我 很 喜欢 猫 ， 我 家 没有 猫 。|Mình rất thích mèo. Nhà mình lại không có mèo.
+
+今天 是 星期天 。|Hôm nay là Chủ nhật.
+早上 七 点 ， 我 和 妈妈 在 家 吃 早饭 。|Bảy giờ sáng, mình và mẹ đang ăn sáng ở nhà.
+外边 在 下雨 。|Ngoài trời đang mưa.
+我 听见 了 猫 的 叫 声 。|Mình nghe thấy tiếng mèo kêu.
+我 去 看 了 一下 。|Mình đi xem thử.
+
+一 只 小 猫 坐 在 我 家 的 椅子 下 。|Một chú mèo con đang ngồi dưới ghế nhà mình.
+它 很 小 ， 也 很 漂亮 。|Nó bé xíu và rất xinh.
+“ 小 猫 ， 你 好 ！|“Chào mèo con!
+你 叫 什么 名字 ？ ”|Em tên gì thế?”
+它 看 看 我 ， 叫 了 一 声 。|Nó nhìn mình rồi kêu một tiếng.
+
+我 给 它 一点儿 水 。|Mình cho nó một ít nước.
+它 喝 了 水 ， 在 椅子 上 睡觉 。|Nó uống nước rồi ngủ trên ghế.
+我 问 妈妈 ： “ 这 是 谁 的 猫 ？ ”|Mình hỏi mẹ “Đây là mèo nhà ai ạ?”
+妈妈 说 ： “ 我 不 知道 。 ”|Mẹ nói “Mẹ không biết.”
+
+“ 它 七 点 来 我 家 ， 叫 它 小七 吧 ！ ”|“Em ấy đến nhà mình lúc bảy giờ, gọi em là Tiểu Thất nhé!”
+我 叫 了 一 声 “ 小七 ” 。|Mình gọi “Tiểu Thất” một tiếng.
+小 猫 看 了 看 我 。|Mèo con nhìn mình.
+八 点 了 。|Tám giờ rồi.
+小七 不 在 椅子 上 了 。|Tiểu Thất không còn trên ghế nữa.
+它 去 哪儿 了 ？|Nó đi đâu rồi?`,
+ questions:[
+ ['"'Bạn nhỏ kể chuyện tên gì?','她叫什么名字？','小月|小雨|小七',0,1,'我叫 đi cùng tên của người đang nói.'],
+ ['Hôm nay là thứ mấy?','今天星期几？','星期一|星期天|星期三',1,4,'星期天 là Chủ nhật. 星期一 mới là thứ Hai.'],
+ ['Lúc mới nhìn thấy mèo, nó ở đâu?','小猫在哪儿？','桌子上|书店里|椅子下',2,9,'下 là phía dưới. Lúc đầu mèo ngồi dưới ghế, sau đó mới ngủ trên ghế.'],
+ ['Tiểu Nguyệt cho mèo uống gì?','小月给小猫喝什么？','水|茶|牛奶',0,14,'水 là nước. 一点儿水 nghĩa là một ít nước.'],
+ ['Vì sao bạn ấy đặt tên mèo là Tiểu Thất?','为什么叫它小七？','Mèo con bảy tuổi|Mèo đến lúc bảy giờ|Nhà có bảy chiếc ghế',1,18,'七 nghĩa là bảy. Tiểu Nguyệt lấy giờ mèo đến để đặt tên.']
+ ]
+},
+{
+ title:'它叫小八？',name:'Em tên là Tiểu Bát à?',theme:'Địa điểm và câu hỏi',py:'Tā jiào Xiǎobā?',
+ focus:'书店 在 哪里 看见 里面 书 下面 认识 朋友 八',
+ note:['……在哪里？','Đặt 在哪里 hoặc 在哪儿 sau người hay vật cần tìm. Cả hai đều có nghĩa là “ở đâu?”.','小七在哪里？','Tiểu Thất ở đâu?'],
+ story:"'`我 在 家 里 找 小七 。|Mình tìm Tiểu Thất trong nhà.
+桌子 下 没有 猫 ， 椅子 下 也 没有 。|Dưới bàn không có mèo, dưới ghế cũng không.
+妈妈 说 ： “ 你 去 书店 看看 吧 。 ”|Mẹ bảo “Con đến hiệu sách xem thử đi.”
+
+我 家 前 边 有 一 家 小 书店 。|Phía trước nhà mình có một hiệu sách nhỏ.
+我 很 喜欢 去 那里 看 书 。|Mình rất thích đến đó đọc sách.
+现在 不 下雨 了 。|Bây giờ trời tạnh mưa rồi.
+我 去 书店 找 小七 。|Mình đến hiệu sách tìm Tiểu Thất.
+
+我 的 同学 小雨 在 书店 里 看 书 。|Bạn cùng lớp của mình là Tiểu Vũ đang đọc sách trong hiệu sách.
+“ 小雨 ， 你 看见 我 的 猫 了 吗 ？ ”|“Tiểu Vũ, cậu có thấy mèo của tớ không?”
+“ 你 家 有 猫 了 ？|“Nhà cậu có mèo rồi à?
+它 叫 什么 ？ ”|Nó tên gì?”
+“ 小七 ！ ”|“Tiểu Thất!”
+
+书店 里 有 一 张 大 桌子 。|Trong hiệu sách có một chiếc bàn lớn.
+桌子 上 有 很 多 书 。|Trên bàn có rất nhiều sách.
+我 听见 了 一 声 “ 喵 ” 。|Mình nghe thấy một tiếng “meo”.
+“ 小七 ， 你 在 哪里 ？ ”|“Tiểu Thất, em ở đâu?”
+我 看见 了 小七 ！|Mình thấy Tiểu Thất rồi!
+它 在 桌子 下 看 我们 呢 。|Nó đang ở dưới bàn nhìn chúng mình.
+
+小雨 说 ： “ 我 认识 它 ！|Tiểu Vũ nói “Tớ biết nó!
+它 叫 小八 ， 是 我 的 朋友 。|Nó tên Tiểu Bát, là bạn của tớ.
+它 每天 早上 八 点 来 这里 。 ”|Sáng nào nó cũng đến đây lúc tám giờ.”
+我 叫 “ 小七 ” ， 它 来 了 。|Mình gọi “Tiểu Thất”, nó chạy đến.
+小雨 叫 “ 小八 ” ， 它 也 来 了 ！|Tiểu Vũ gọi “Tiểu Bát”, nó cũng chạy đến!`,
+ questions:[
+ ['"'Ai gợi ý đến hiệu sách?','谁说去书店看看？','小雨|妈妈|老师',1,2,'妈妈 là mẹ. 看看 ở đây có nghĩa là xem thử.'],
+ ['Hiệu sách nằm ở đâu?','书店在哪里？','学校里|书店里|小月家前边',2,3,'前边 là phía trước. 我家 chỉ nhà của người kể chuyện.'],
+ ['Tiểu Vũ đang làm gì khi Tiểu Nguyệt đến?','小雨在做什么？','看书|喝水|吃早饭',0,7,'看书 là đọc sách. 在 trước động từ cho biết hành động đang diễn ra.'],
+ ['Vì sao Tiểu Vũ gọi mèo là Tiểu Bát?','为什么叫它小八？','Mèo có tám cuốn sách|Mèo đến đây lúc tám giờ sáng|Hôm đó là ngày mùng tám',1,20,'每天早上八点 là tám giờ mỗi sáng. 八 nghĩa là tám.'],
+ ['Khi hai bạn gọi hai cái tên, điều gì xảy ra?','谁叫它，它就来？','Chỉ tới khi nghe tên Tiểu Thất|Không tới lần nào|Gọi tên nào nó cũng tới',2,22,'Chữ 也 nghĩa là “cũng”. Mèo đáp lại cả Tiểu Nguyệt lẫn Tiểu Vũ.']
+ ]
+},
+{
+ title:'三个名字',name:'Ba cái tên',theme:'Số đếm và ngày tháng',py:'Sān ge míngzi',
+ focus:'下午 两 三 九 月 日 回 一起 喜欢 明天',
+ note:['九月九日','Trong tiếng Trung, tháng đứng trước ngày. Đọc 九月九日 là jiǔ yuè jiǔ rì. Khi nói chuyện, bạn cũng có thể dùng 号 thay cho 日.','今天几月几号？','Hôm nay là ngày mấy tháng mấy?'],
+ story:"'`下午 五 点 ， 我 和 小雨 坐 在 书店 外边 。|Năm giờ chiều, mình và Tiểu Vũ ngồi bên ngoài hiệu sách.
+小 猫 坐 在 我们 中间 。|Mèo con ngồi giữa chúng mình.
+我 说 ： “ 一 只 猫 ， 两 个 名字 ！ ”|Mình nói “Một chú mèo, hai cái tên!”
+小雨 说 ： “ 它 喜欢 哪 个 名字 呢 ？ ”|Tiểu Vũ hỏi “Nó thích tên nào nhỉ?”
+
+这 时候 ， 我们 听见 一 个 人 说 ：|Đúng lúc ấy, chúng mình nghe thấy có người nói,
+“ 小九 ， 回 家 吃 饭 了 ！ ”|“Tiểu Cửu, về nhà ăn cơm nào!”
+小 猫 很 高兴 。|Mèo con vui lắm.
+它 去 找 那 个 人 了 。|Nó chạy về phía người đó.
+是 我们 的 老师 ！|Là cô giáo của chúng mình!
+
+“ 老师 好 ！|“Chúng em chào cô!
+这 是 您 的 猫 吗 ？ ”|Đây là mèo của cô ạ?”
+“ 是 啊 ， 它 叫 小九 。 ”|“Đúng rồi, nó tên là Tiểu Cửu.”
+我 问 ： “ 它 九 点 回 家 吗 ？ ”|Mình hỏi “Có phải nó về nhà lúc chín giờ không ạ?”
+“ 不 是 。|“Không phải đâu.
+去年 九 月 九 日 ， 它 来 了 我 家 。|Ngày 9 tháng 9 năm ngoái, nó đã đến nhà cô.
+现在 它 是 我 的 家人 。 ”|Giờ nó là người nhà của cô.”
+
+“ 小七 ， 小八 ， 小九 ！ ”|“Tiểu Thất, Tiểu Bát, Tiểu Cửu!”
+我 和 小雨 都 笑 了 。|Mình và Tiểu Vũ cùng bật cười.
+一 只 小 猫 有 三 个 名字 。|Một chú mèo nhỏ có tới ba cái tên.
+它 也 有 两 个 新 朋友 。|Nó cũng có thêm hai người bạn mới.
+
+“ 明天 七 点 ， 你 来 我 家 吗 ？ ”|“Ngày mai bảy giờ em lại đến nhà chị chứ?”
+小 猫 说 ： “ 喵 ！ ”|Mèo con đáp “Meo!”
+“ 好 ， 明天 见 ！ ”|“Được rồi, mai gặp nhé!”`,
+ questions:[
+ ['"'Hai bạn ngồi ngoài hiệu sách lúc nào?','她们几点坐在书店外边？','早上七点|下午五点|晚上九点',1,0,'下午 là buổi chiều. 五点 là năm giờ.'],
+ ['Ai gọi mèo về ăn cơm?','谁叫小猫回家吃饭？','妈妈|小雨|老师',2,8,'老师 là giáo viên. Hai bạn nhận ra giọng cô giáo của mình.'],
+ ['Cô giáo gọi mèo là gì?','老师叫它什么？','小九|小七|小八',0,11,'小九 đọc là Xiǎojiǔ. 九 là số chín.'],
+ ['Mèo đến nhà cô vào ngày nào năm ngoái?','它去年几月几日来老师家？','七月九日|九月九日|九月七日',1,14,'月 đi sau số chỉ tháng, 日 đi sau số chỉ ngày. Tên này gắn với ngày, không phải giờ.'],
+ ['Hai người bạn mới của mèo là ai?','它的两个新朋友是谁？','Cô giáo và mẹ|Tiểu Nguyệt và mẹ|Tiểu Nguyệt và Tiểu Vũ',2,19,'Hai bạn cùng chơi với mèo và mỗi bạn đặt cho nó một cái tên. Còn cô giáo đã xem nó là người nhà từ năm ngoái.']
+ ]
+}
+];
+EOF
+sed -i -e 's/里面 书 下面/里 书 下/' -e 's/回 一起 喜欢/回 朋友 喜欢/' dist/story.js
+node - <<'NODE'
+const book=eval(require('fs').readFileSync('dist/story.js','utf8')+';BOOK')
+for (let c of book)console.log(c.story.split(/\\n+/).map(l=>l.split('|')[0]).join('').replace(/["'^'"\\u4e00-\\u9fff]/gu,'').length,c.questions.map(q=>c.story.split(/\\n+/)[q[3]]))
+NODE"

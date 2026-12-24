@@ -1,0 +1,40 @@
+bash -lc /bin/bash -lc "cat >/tmp/en.py <<'ZIYEEOF'
+import json
+d=json.load(open('app/data.json'))
+words=\"\"\"you|good, well|I, me|to call, to be named, to meow|Xiaoyue (name)|to be|elementary school student|very|to like|cat|home, family|to not have, there is no|today|Sunday|morning|seven|o’clock|and, with|mom|at, in, to be doing|to eat|breakfast|outside|to rain|to hear|marks completion or a change|marks possession or description|to go|to look, to read|briefly, once|one|measure word for animals and single paws|small, little|to sit|chair|under, below|it|also, too|pretty, beautiful|what|name|to give, for|a little|water|to drink|on, on top of|to sleep|to ask|this|who|to say, to speak|not|to know|to come|Xiaoqi (Little Seven)|softens a suggestion|eight|where|inside|to look for|table|bookstore|to take a look|in front of|to have, there is|there|book|now|classmate|Xiaoyu (name)|to see|yes/no question particle|big|many, much|where|we, us|adds emphasis or asks a follow-up question|to know, to recognize|Xiaoba (Little Eight)|friend|here|afternoon|five|two (before a measure word)|general measure word|which|time, moment|person|Xiaojiu (Little Nine)|to return|meal, rice|happy|that|teacher|you (polite)|nine|last year|month, moon|day of the month|family member|all, both|three|new|tomorrow|to see, to meet|room|measure word for books|to want, to think|how many, what number|over there|yesterday|or (in a question)|together|very, extremely|you (plural)|meow
+Xiaozi (name)|black|Xiaohei (Little Black)|only|left|front paw|white|most, best|schoolbag|ten|door|outside|apple|evening, night|by someone’s side|two|table|red|telephone, phone call|to ring|to pick up|hello (on the phone)|girl|don’t|to open|she, her|to knock|to hold in one’s arms|marks an ongoing action or state|to walk, to leave|to, to reach|in front of, before|the same, equally|tall, high|outside|adds warmth or emphasis|sound, voice|a little, somewhat|to be scared|toward|marks the object of an action|hand|to put, to place|there|to let, to allow|right, correct|to remember|underneath|to lower one’s head|to disappear, to be gone|to be heard from|measure word for sounds|here|quickly, hurry|but|question, problem|foot, paw|to smile, to laugh|four|didn’t, haven’t|again|time, occasion|near, close|to open|to stretch out|to come out|inside|quietly|to make a sound|day of the month, number|still, also|already|the next day|oneself|immediately\"\"\".replace('\\n','|').split('|')
+en={'words':dict(zip(d['dict'],words,strict=True)),'chapters':[]}
+def chapter(txt):
+ b=d['book'][len(en['chapters'])]
+ header,lines,*quiz=txt.splitlines()
+ name,theme,pattern,tip,example=header.split('|')
+ lines=lines.split('|')
+ assert len(lines)==len(b['lines']),name
+ questions=[]
+ for q,s in zip(b['questions'],quiz,strict=True):
+  prompt,why,*options=s.split('|')
+  assert len(options)==(0 if any('一'<=c<='鿿' for c in q[2]) else 3),q
+  questions.append(dict(prompt=prompt,why=why,options='|'.join(options)))
+ en['chapters'].append(dict(name=name,theme=theme,pattern=pattern,tip=tip,example=example,lines=lines,questions=questions))
+chapter(\"\"\"Hello, Kitten"'!|Greetings and introductions|我叫……|Use 我叫 followed by your name to introduce yourself. Try replacing 小月 with your own name.|What’s your name?
+Hello!|My name is Xiaoyue.|I’m in elementary school.|I love cats, but we don’t have one at home.|Today is Sunday.|At seven in the morning, Mom and I have breakfast at home.|It’s raining outside.|I hear a cat meowing.|I go to take a look.|A kitten is sitting under one of our chairs.|It’s tiny and very pretty, too.|“Hello, little kitten!|What’s your name?”|It looks at me and meows once.|I give it a little water.|It drinks the water and falls asleep on the chair.|I ask Mom, “Whose cat is this?”|Mom says, “I don’t know.”|“It came to our house at seven. Let’s call it Xiaoqi!”|I call out, “Xiaoqi!”|The kitten looks at me.|I go back to my room to read.|There’s a kitten in my book, too.|I want to show Xiaoqi this book.|What time is it now?|It’s eight o’clock.|Xiaoqi isn’t on the chair anymore.|Where did it go?
+What’s the girl’s name?|She introduces herself with 我叫小月.
+What day of the week is it?|星期天 means Sunday.
+Where is the kitten when Xiaoyue first sees it?|椅子 means chair and 下 means under.
+What does Xiaoyue give the kitten to drink?|水 means water.
+Why does she call it Xiaoqi?|七 means seven. The kitten arrived at seven o’clock.|The kitten is seven years old.|It arrived at seven o’clock.|There are seven chairs at home.""")
+chapter("""Is Your Name Xiaoba?|Places and questions|……在哪里？|Put 在哪里 or 在哪儿 after the person or thing you’re looking for. Both mean “where is…?”|Where is Xiaoqi?
+I look for Xiaoqi around the house.|There’s no cat under the table or under the chair.|Mom says, “Why don’t you check the bookstore?”|There’s a little bookstore in front of our house.|I love going there to read.|It’s stopped raining.|I go to the bookstore to look for Xiaoqi.|My classmate Xiaoyu is reading in the bookstore.|“Xiaoyu, have you seen my cat?”|“You have a cat now?|What’s its name?”|“Xiaoqi!”|We go over to check the big table.|There are lots of books on it.|I hear a kitten meowing.|“Xiaoqi, where are you?”|I spot Xiaoqi!|It’s watching us from under the table.|Xiaoyu says, “I know this cat!|Its name is Xiaoba. It’s my friend.|It came here at eight yesterday morning, too.”|I call out “Xiaoqi” and it comes over.|Xiaoyu calls out “Xiaoba” and it comes over, too!|I look at Xiaoyu, and she looks at me.|Is this your cat or mine?
+Who suggests checking the bookstore?|妈妈说 means “Mom says.”
+Where is the bookstore?|前边 means in front of something.
+What is Xiaoyu doing?|看书 means to read a book.
+When did Xiaoba come to the bookstore yesterday?|早上八点 means eight in the morning.|7 a.m.|8 a.m.|8 p.m.
+Which name does the kitten respond to?|也 means “also.” The kitten comes when Xiaoyu calls it Xiaoba, too.|Only Xiaoqi|Neither name|Both names""")
+chapter("""Three Names|Numbers and dates|九月九日|In Chinese, the month comes before the day. Read 九月九日 as jiǔ yuè jiǔ rì. In conversation, you can use 号 instead of 日.|What’s today’s date?
+At five in the afternoon, Xiaoyu and I sit outside the bookstore.|The kitten sits with us, too.|I say, “One cat, two names!”|Xiaoyu says, “I wonder which name it likes.”|Just then, we hear someone say,|“Xiaojiu, come home for dinner!”|The kitten looks delighted.|It runs over to that person.|It’s our teacher!|“Hello!|Is this your cat?”|“Yes, its name is Xiaojiu.”|I ask, “Does it go home at nine?”|“No.|It came to my house on September 9 last year.|Now it’s part of my family.”|“Xiaoqi, Xiaoba, Xiaojiu!”|Xiaoyu and I are both so happy.|One little kitten has three names.|It also has two new friends.|Our teacher asks, “Do you like Xiaojiu?”|We say, “We love it!”|I ask Xiaojiu, “Will you come to my house at seven tomorrow morning?”|The kitten says, “Meow!”|“Okay, see you tomorrow!”
+What time do the girls sit outside the bookstore?|下午五点 means five in the afternoon.
+Who calls the kitten home for dinner?|The girls recognize their teacher, 老师.
+What does the teacher call the kitten?|The teacher calls it 小九, or Little Nine.
+When did the kitten come to the teacher’s home last year?|九月 is September and 九日 is the ninth day.
+Who are the kitten’s two new friends?|The two girls have both made friends with the same kitten.|The teacher and Mom|Xiaoyue and Mom|Xiaoyue and Xiaoyu""")
+ZIYEEOF'

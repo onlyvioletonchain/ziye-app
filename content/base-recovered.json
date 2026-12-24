@@ -1,0 +1,4913 @@
+{
+  "note": "Recovered from original Ziye chat artifacts. wear, suitcase, and gallery come from Ziye-v17-Instant.json examples. outside Chinese was reconstructed line-by-line from the surviving English chapter text because the Chinese source lines were not preserved in the public share.",
+  "stories": {
+    "cat": {
+      "chapters": [
+        {
+          "title": "你好，小猫！",
+          "name": "Chào mèo con",
+          "theme": "Chào hỏi và giới thiệu",
+          "py": "Nǐ hǎo, xiǎo māo",
+          "focus": [
+            "我",
+            "叫",
+            "名字",
+            "今天",
+            "早上",
+            "七",
+            "点",
+            "猫",
+            "谁",
+            "家"
+          ],
+          "note": [
+            "我叫……",
+            "Dùng 我叫 + tên để giới thiệu mình. Thử thay 小月 bằng tên của bạn.",
+            "你叫什么名字？",
+            "Bạn tên là gì?"
+          ],
+          "lines": [
+            {
+              "zh": "你好！",
+              "vi": "Xin chào!",
+              "en": "Hello!"
+            },
+            {
+              "zh": "我叫小月。",
+              "vi": "Mình tên là Tiểu Nguyệt.",
+              "en": "My name is Xiaoyue."
+            },
+            {
+              "zh": "我是小学生。",
+              "vi": "Mình là học sinh tiểu học.",
+              "en": "I’m in elementary school."
+            },
+            {
+              "zh": "我很喜欢猫，我家没有猫。",
+              "vi": "Mình rất thích mèo. Nhà mình lại không có mèo.",
+              "en": "I love cats, but we don’t have one at home."
+            },
+            {
+              "zh": "今天是星期天。",
+              "vi": "Hôm nay là Chủ nhật.",
+              "en": "Today is Sunday."
+            },
+            {
+              "zh": "早上七点，我和妈妈在家吃早饭。",
+              "vi": "Bảy giờ sáng, mình và mẹ đang ăn sáng ở nhà.",
+              "en": "At seven in the morning, Mom and I have breakfast at home."
+            },
+            {
+              "zh": "外边在下雨。",
+              "vi": "Ngoài trời đang mưa.",
+              "en": "It’s raining outside."
+            },
+            {
+              "zh": "我听见了猫的叫声。",
+              "vi": "Mình nghe thấy tiếng mèo kêu.",
+              "en": "I hear a cat meowing."
+            },
+            {
+              "zh": "我去看了一下。",
+              "vi": "Mình đi xem thử.",
+              "en": "I go to take a look."
+            },
+            {
+              "zh": "一只小猫坐在我家的椅子下。",
+              "vi": "Một chú mèo con đang ngồi dưới ghế nhà mình.",
+              "en": "A kitten is sitting under one of our chairs."
+            },
+            {
+              "zh": "它很小，也很漂亮。",
+              "vi": "Nó bé xíu và rất xinh.",
+              "en": "It’s tiny and very pretty, too."
+            },
+            {
+              "zh": "“小猫，你好！",
+              "vi": "“Chào mèo con!",
+              "en": "“Hello, little kitten!"
+            },
+            {
+              "zh": "你叫什么名字？”",
+              "vi": "Em tên gì thế?”",
+              "en": "What’s your name?”"
+            },
+            {
+              "zh": "它看看我，叫了一声。",
+              "vi": "Nó nhìn mình rồi kêu một tiếng.",
+              "en": "It looks at me and meows once."
+            },
+            {
+              "zh": "我给它一点儿水。",
+              "vi": "Mình cho nó một ít nước.",
+              "en": "I give it a little water."
+            },
+            {
+              "zh": "它喝了水，在椅子上睡觉。",
+              "vi": "Nó uống nước rồi ngủ trên ghế.",
+              "en": "It drinks the water and falls asleep on the chair."
+            },
+            {
+              "zh": "我问妈妈：“这是谁的猫？”",
+              "vi": "Mình hỏi mẹ “Đây là mèo nhà ai ạ?”",
+              "en": "I ask Mom, “Whose cat is this?”"
+            },
+            {
+              "zh": "妈妈说：“我不知道。”",
+              "vi": "Mẹ nói “Mẹ không biết.”",
+              "en": "Mom says, “I don’t know.”"
+            },
+            {
+              "zh": "“它七点来我家，叫它小七吧！”",
+              "vi": "“Em ấy đến nhà mình lúc bảy giờ, gọi em là Tiểu Thất nhé!”",
+              "en": "“It came to our house at seven. Let’s call it Xiaoqi!”"
+            },
+            {
+              "zh": "我叫了一声“小七”。",
+              "vi": "Mình gọi “Tiểu Thất” một tiếng.",
+              "en": "I call out, “Xiaoqi!”"
+            },
+            {
+              "zh": "小猫看了看我。",
+              "vi": "Mèo con nhìn mình.",
+              "en": "The kitten looks at me."
+            },
+            {
+              "zh": "八点了。",
+              "vi": "Tám giờ rồi.",
+              "en": "It’s eight o’clock."
+            },
+            {
+              "zh": "小七不在椅子上了。",
+              "vi": "Tiểu Thất không còn trên ghế nữa.",
+              "en": "Xiaoqi isn’t on the chair anymore."
+            },
+            {
+              "zh": "它去哪儿了？",
+              "vi": "Nó đi đâu rồi?",
+              "en": "Where did it go?"
+            }
+          ],
+          "questions": [
+            {
+              "vi": "Bạn nhỏ kể chuyện tên gì?",
+              "zh": "她叫什么名字？",
+              "options": "小月|小雨|小七",
+              "answer": 0,
+              "evidence": 1,
+              "whyVi": "我叫 đi cùng tên của người đang nói.",
+              "en": "What is the girl’s name?",
+              "whyEn": "She introduces herself with 我叫小月.",
+              "optionsEn": "Xiaoyue|Xiaoyu|Xiaoqi"
+            },
+            {
+              "vi": "Hôm nay là thứ mấy?",
+              "zh": "今天星期几？",
+              "options": "星期一|星期天|星期三",
+              "answer": 1,
+              "evidence": 4,
+              "whyVi": "星期天 là Chủ nhật. 星期一 mới là thứ Hai.",
+              "en": "What day is it today?",
+              "whyEn": "星期天 means Sunday.",
+              "optionsEn": "Monday|Sunday|Wednesday"
+            },
+            {
+              "vi": "Lúc mới nhìn thấy mèo, nó ở đâu?",
+              "zh": "小猫在哪儿？",
+              "options": "桌子上|书店里|椅子下",
+              "answer": 2,
+              "evidence": 9,
+              "whyVi": "下 là phía dưới. Lúc đầu mèo ngồi dưới ghế, sau đó mới ngủ trên ghế.",
+              "en": "Where is the kitten when Xiaoyue first sees it?",
+              "whyEn": "下 means under.",
+              "optionsEn": "On the table|In the bookstore|Under the chair"
+            },
+            {
+              "vi": "Tiểu Nguyệt cho mèo uống gì?",
+              "zh": "小月给小猫喝什么？",
+              "options": "水|茶|牛奶",
+              "answer": 0,
+              "evidence": 14,
+              "whyVi": "水 là nước. 一点儿水 nghĩa là một ít nước.",
+              "en": "What does Xiaoyue give the kitten to drink?",
+              "whyEn": "水 means water.",
+              "optionsEn": "Water|Tea|Milk"
+            },
+            {
+              "vi": "Vì sao bạn ấy đặt tên mèo là Tiểu Thất?",
+              "zh": "为什么叫它小七？",
+              "options": "Mèo con bảy tuổi|Mèo đến lúc bảy giờ|Nhà có bảy chiếc ghế",
+              "answer": 1,
+              "evidence": 18,
+              "whyVi": "七 nghĩa là bảy. Tiểu Nguyệt lấy giờ mèo đến để đặt tên.",
+              "en": "Why does she call it Xiaoqi?",
+              "whyEn": "七 means seven. The kitten arrived at seven.",
+              "optionsEn": "The kitten is seven|It arrived at seven|There are seven chairs"
+            }
+          ],
+          "enName": "Hello, Kitten!",
+          "enTheme": "Greetings and introductions",
+          "tipEn": "Use 我叫 followed by your name to introduce yourself.",
+          "exampleEn": "What’s your name?",
+          "pattern": "我叫……",
+          "tip": "Dùng 我叫 + tên để giới thiệu mình. Thử thay 小月 bằng tên của bạn.",
+          "example": "你叫什么名字？",
+          "exampleVi": "Bạn tên là gì?"
+        },
+        {
+          "title": "它叫小八？",
+          "name": "Em tên là Tiểu Bát à?",
+          "theme": "Địa điểm và câu hỏi",
+          "py": "Tā jiào Xiǎobā?",
+          "focus": [
+            "书店",
+            "在",
+            "哪里",
+            "看见",
+            "里面",
+            "书",
+            "下面",
+            "认识",
+            "朋友",
+            "八"
+          ],
+          "note": [
+            "……在哪里？",
+            "Đặt 在哪里 hoặc 在哪儿 sau người hay vật cần tìm. Cả hai đều có nghĩa là “ở đâu?”.",
+            "小七在哪里？",
+            "Tiểu Thất ở đâu?"
+          ],
+          "lines": [
+            {
+              "zh": "我在家里找小七。",
+              "vi": "Mình tìm Tiểu Thất trong nhà.",
+              "en": "I look for Xiaoqi around the house."
+            },
+            {
+              "zh": "桌子下没有猫，椅子下也没有。",
+              "vi": "Dưới bàn không có mèo, dưới ghế cũng không.",
+              "en": "There’s no cat under the table or under the chair."
+            },
+            {
+              "zh": "妈妈说：“你去书店看看吧。”",
+              "vi": "Mẹ bảo “Con đến hiệu sách xem thử đi.”",
+              "en": "Mom says, “Why don’t you check the bookstore?”"
+            },
+            {
+              "zh": "我家前边有一家小书店。",
+              "vi": "Phía trước nhà mình có một hiệu sách nhỏ.",
+              "en": "There’s a little bookstore in front of our house."
+            },
+            {
+              "zh": "我很喜欢去那里看书。",
+              "vi": "Mình rất thích đến đó đọc sách.",
+              "en": "I love going there to read."
+            },
+            {
+              "zh": "现在不下雨了。",
+              "vi": "Bây giờ trời tạnh mưa rồi.",
+              "en": "It’s stopped raining."
+            },
+            {
+              "zh": "我去书店找小七。",
+              "vi": "Mình đến hiệu sách tìm Tiểu Thất.",
+              "en": "I go to the bookstore to look for Xiaoqi."
+            },
+            {
+              "zh": "我的同学小雨在书店里看书。",
+              "vi": "Bạn cùng lớp của mình là Tiểu Vũ đang đọc sách trong hiệu sách.",
+              "en": "My classmate Xiaoyu is reading in the bookstore."
+            },
+            {
+              "zh": "“小雨，你看见我的猫了吗？”",
+              "vi": "“Tiểu Vũ, cậu có thấy mèo của tớ không?”",
+              "en": "“Xiaoyu, have you seen my cat?”"
+            },
+            {
+              "zh": "“你家有猫了？",
+              "vi": "“Nhà cậu có mèo rồi à?",
+              "en": "“You have a cat now?"
+            },
+            {
+              "zh": "它叫什么？”",
+              "vi": "Nó tên gì?”",
+              "en": "What’s its name?”"
+            },
+            {
+              "zh": "“小七！”",
+              "vi": "“Tiểu Thất!”",
+              "en": "“Xiaoqi!”"
+            },
+            {
+              "zh": "书店里有一张大桌子。",
+              "vi": "Trong hiệu sách có một chiếc bàn lớn.",
+              "en": "There’s a big table in the bookstore."
+            },
+            {
+              "zh": "桌子上有很多书。",
+              "vi": "Trên bàn có rất nhiều sách.",
+              "en": "There are lots of books on it."
+            },
+            {
+              "zh": "我听见了一声“喵”。",
+              "vi": "Mình nghe thấy một tiếng “meo”.",
+              "en": "I hear a kitten meowing."
+            },
+            {
+              "zh": "“小七，你在哪里？”",
+              "vi": "“Tiểu Thất, em ở đâu?”",
+              "en": "“Xiaoqi, where are you?”"
+            },
+            {
+              "zh": "我看见了小七！",
+              "vi": "Mình thấy Tiểu Thất rồi!",
+              "en": "I spot Xiaoqi!"
+            },
+            {
+              "zh": "它在桌子下看我们呢。",
+              "vi": "Nó đang ở dưới bàn nhìn chúng mình.",
+              "en": "It’s watching us from under the table."
+            },
+            {
+              "zh": "小雨说：“我认识它！",
+              "vi": "Tiểu Vũ nói “Tớ biết nó!",
+              "en": "Xiaoyu says, “I know this cat!"
+            },
+            {
+              "zh": "它叫小八，是我的朋友。",
+              "vi": "Nó tên Tiểu Bát, là bạn của tớ.",
+              "en": "Its name is Xiaoba. It’s my friend."
+            },
+            {
+              "zh": "它每天早上八点来这里。”",
+              "vi": "Sáng nào nó cũng đến đây lúc tám giờ.”",
+              "en": "It comes here at eight every morning.”"
+            },
+            {
+              "zh": "我叫“小七”，它来了。",
+              "vi": "Mình gọi “Tiểu Thất”, nó chạy đến.",
+              "en": "I call out “Xiaoqi” and it comes over."
+            },
+            {
+              "zh": "小雨叫“小八”，它也来了！",
+              "vi": "Tiểu Vũ gọi “Tiểu Bát”, nó cũng chạy đến!",
+              "en": "Xiaoyu calls out “Xiaoba” and it comes over, too!"
+            }
+          ],
+          "questions": [
+            {
+              "vi": "Ai gợi ý đến hiệu sách?",
+              "zh": "谁说去书店看看？",
+              "options": "小雨|妈妈|老师",
+              "answer": 1,
+              "evidence": 2,
+              "whyVi": "妈妈 là mẹ. 看看 ở đây có nghĩa là xem thử.",
+              "en": "Who suggests checking the bookstore?",
+              "whyEn": "妈妈说 means Mom says.",
+              "optionsEn": "Xiaoyu|Mom|The teacher"
+            },
+            {
+              "vi": "Hiệu sách nằm ở đâu?",
+              "zh": "书店在哪里？",
+              "options": "学校里|书店里|小月家前边",
+              "answer": 2,
+              "evidence": 3,
+              "whyVi": "前边 là phía trước. 我家 chỉ nhà của người kể chuyện.",
+              "en": "Where is the bookstore?",
+              "whyEn": "前边 means in front of.",
+              "optionsEn": "In the school|In the bookstore|In front of Xiaoyue’s house"
+            },
+            {
+              "vi": "Tiểu Vũ đang làm gì khi Tiểu Nguyệt đến?",
+              "zh": "小雨在做什么？",
+              "options": "看书|喝水|吃早饭",
+              "answer": 0,
+              "evidence": 7,
+              "whyVi": "看书 là đọc sách. 在 trước động từ cho biết hành động đang diễn ra.",
+              "en": "What is Xiaoyu doing?",
+              "whyEn": "看书 means to read.",
+              "optionsEn": "Reading|Drinking water|Eating breakfast"
+            },
+            {
+              "vi": "Vì sao Tiểu Vũ gọi mèo là Tiểu Bát?",
+              "zh": "为什么叫它小八？",
+              "options": "Mèo có tám cuốn sách|Mèo đến đây lúc tám giờ sáng|Hôm đó là ngày mùng tám",
+              "answer": 1,
+              "evidence": 20,
+              "whyVi": "每天早上八点 là tám giờ mỗi sáng. 八 nghĩa là tám.",
+              "en": "Why does Xiaoyu call the cat Xiaoba?",
+              "whyEn": "每天早上八点 means eight every morning.",
+              "optionsEn": "It has eight books|It comes at eight|It is the eighth day"
+            },
+            {
+              "vi": "Khi hai bạn gọi hai cái tên, điều gì xảy ra?",
+              "zh": "谁叫它，它就来？",
+              "options": "Chỉ tới khi nghe tên Tiểu Thất|Không tới lần nào|Gọi tên nào nó cũng tới",
+              "answer": 2,
+              "evidence": 22,
+              "whyVi": "Chữ 也 nghĩa là “cũng”. Mèo đáp lại cả Tiểu Nguyệt lẫn Tiểu Vũ.",
+              "en": "What happens when the two names are called?",
+              "whyEn": "也 means also.",
+              "optionsEn": "Only for Xiaoqi|Never|It comes for both names"
+            }
+          ],
+          "enName": "Is Your Name Xiaoba?",
+          "enTheme": "Places and questions",
+          "tipEn": "Put 在哪里 or 在哪儿 after the person or thing you are looking for.",
+          "exampleEn": "Where is Xiaoqi?",
+          "pattern": "……在哪里？",
+          "tip": "Đặt 在哪里 hoặc 在哪儿 sau người hay vật cần tìm. Cả hai đều có nghĩa là “ở đâu?”.",
+          "example": "小七在哪里？",
+          "exampleVi": "Tiểu Thất ở đâu?"
+        },
+        {
+          "title": "三个名字",
+          "name": "Ba cái tên",
+          "theme": "Số đếm và ngày tháng",
+          "py": "Sān ge míngzi",
+          "focus": [
+            "下午",
+            "两",
+            "三",
+            "九",
+            "月",
+            "日",
+            "回",
+            "一起",
+            "喜欢",
+            "明天"
+          ],
+          "note": [
+            "九月九日",
+            "Trong tiếng Trung, tháng đứng trước ngày. Đọc 九月九日 là jiǔ yuè jiǔ rì. Khi nói chuyện, bạn cũng có thể dùng 号 thay cho 日.",
+            "今天几月几号？",
+            "Hôm nay là ngày mấy tháng mấy?"
+          ],
+          "lines": [
+            {
+              "zh": "下午五点，我和小雨坐在书店外边。",
+              "vi": "Năm giờ chiều, mình và Tiểu Vũ ngồi bên ngoài hiệu sách.",
+              "en": "At five in the afternoon, Xiaoyu and I sit outside the bookstore."
+            },
+            {
+              "zh": "小猫坐在我们中间。",
+              "vi": "Mèo con ngồi giữa chúng mình.",
+              "en": "The kitten sits between us."
+            },
+            {
+              "zh": "我说：“一只猫，两个名字！”",
+              "vi": "Mình nói “Một chú mèo, hai cái tên!”",
+              "en": "I say, “One cat, two names!”"
+            },
+            {
+              "zh": "小雨说：“它喜欢哪个名字呢？”",
+              "vi": "Tiểu Vũ hỏi “Nó thích tên nào nhỉ?”",
+              "en": "Xiaoyu says, “I wonder which name it likes.”"
+            },
+            {
+              "zh": "这时候，我们听见一个人说：",
+              "vi": "Đúng lúc ấy, chúng mình nghe thấy có người nói,",
+              "en": "Just then, we hear someone say,"
+            },
+            {
+              "zh": "“小九，回家吃饭了！”",
+              "vi": "“Tiểu Cửu, về nhà ăn cơm nào!”",
+              "en": "“Xiaojiu, come home for dinner!”"
+            },
+            {
+              "zh": "小猫很高兴。",
+              "vi": "Mèo con vui lắm.",
+              "en": "The kitten looks delighted."
+            },
+            {
+              "zh": "它去找那个人了。",
+              "vi": "Nó chạy về phía người đó.",
+              "en": "It runs over to that person."
+            },
+            {
+              "zh": "是我们的老师！",
+              "vi": "Là cô giáo của chúng mình!",
+              "en": "It’s our teacher!"
+            },
+            {
+              "zh": "“老师好！",
+              "vi": "“Chúng em chào cô!",
+              "en": "“Hello!"
+            },
+            {
+              "zh": "这是您的猫吗？”",
+              "vi": "Đây là mèo của cô ạ?”",
+              "en": "Is this your cat?”"
+            },
+            {
+              "zh": "“是啊，它叫小九。”",
+              "vi": "“Đúng rồi, nó tên là Tiểu Cửu.”",
+              "en": "“Yes, its name is Xiaojiu.”"
+            },
+            {
+              "zh": "我问：“它九点回家吗？”",
+              "vi": "Mình hỏi “Có phải nó về nhà lúc chín giờ không ạ?”",
+              "en": "I ask, “Does it go home at nine?”"
+            },
+            {
+              "zh": "“不是。",
+              "vi": "“Không phải đâu.",
+              "en": "“No."
+            },
+            {
+              "zh": "去年九月九日，它来了我家。",
+              "vi": "Ngày 9 tháng 9 năm ngoái, nó đã đến nhà cô.",
+              "en": "It came to my house on September 9 last year."
+            },
+            {
+              "zh": "现在它是我的家人。”",
+              "vi": "Giờ nó là người nhà của cô.”",
+              "en": "Now it’s part of my family.”"
+            },
+            {
+              "zh": "“小七，小八，小九！”",
+              "vi": "“Tiểu Thất, Tiểu Bát, Tiểu Cửu!”",
+              "en": "“Xiaoqi, Xiaoba, Xiaojiu!”"
+            },
+            {
+              "zh": "我和小雨都笑了。",
+              "vi": "Mình và Tiểu Vũ cùng bật cười.",
+              "en": "Xiaoyu and I both laugh."
+            },
+            {
+              "zh": "一只小猫有三个名字。",
+              "vi": "Một chú mèo nhỏ có tới ba cái tên.",
+              "en": "One little kitten has three names."
+            },
+            {
+              "zh": "它也有两个新朋友。",
+              "vi": "Nó cũng có thêm hai người bạn mới.",
+              "en": "It also has two new friends."
+            },
+            {
+              "zh": "“明天七点，你来我家吗？”",
+              "vi": "“Ngày mai bảy giờ em lại đến nhà chị chứ?”",
+              "en": "“Will you come to my house at seven tomorrow?”"
+            },
+            {
+              "zh": "小猫说：“喵！”",
+              "vi": "Mèo con đáp “Meo!”",
+              "en": "The kitten says, “Meow!”"
+            },
+            {
+              "zh": "“好，明天见！”",
+              "vi": "“Được rồi, mai gặp nhé!”",
+              "en": "“Okay, see you tomorrow!”"
+            }
+          ],
+          "questions": [
+            {
+              "vi": "Hai bạn ngồi ngoài hiệu sách lúc nào?",
+              "zh": "她们几点坐在书店外边？",
+              "options": "早上七点|下午五点|晚上九点",
+              "answer": 1,
+              "evidence": 0,
+              "whyVi": "下午 là buổi chiều. 五点 là năm giờ.",
+              "en": "When do the girls sit outside the bookstore?",
+              "whyEn": "下午五点 means five in the afternoon.",
+              "optionsEn": "7 a.m.|5 p.m.|9 p.m."
+            },
+            {
+              "vi": "Ai gọi mèo về ăn cơm?",
+              "zh": "谁叫小猫回家吃饭？",
+              "options": "妈妈|小雨|老师",
+              "answer": 2,
+              "evidence": 8,
+              "whyVi": "老师 là giáo viên. Hai bạn nhận ra giọng cô giáo của mình.",
+              "en": "Who calls the kitten home for dinner?",
+              "whyEn": "老师 means teacher.",
+              "optionsEn": "Mom|Xiaoyu|The teacher"
+            },
+            {
+              "vi": "Cô giáo gọi mèo là gì?",
+              "zh": "老师叫它什么？",
+              "options": "小九|小七|小八",
+              "answer": 0,
+              "evidence": 11,
+              "whyVi": "小九 đọc là Xiǎojiǔ. 九 là số chín.",
+              "en": "What does the teacher call the kitten?",
+              "whyEn": "小九 means Little Nine.",
+              "optionsEn": "Xiaojiu|Xiaoqi|Xiaoba"
+            },
+            {
+              "vi": "Mèo đến nhà cô vào ngày nào năm ngoái?",
+              "zh": "它去年几月几日来老师家？",
+              "options": "七月九日|九月九日|九月七日",
+              "answer": 1,
+              "evidence": 14,
+              "whyVi": "月 đi sau số chỉ tháng, 日 đi sau số chỉ ngày. Tên này gắn với ngày, không phải giờ.",
+              "en": "When did the kitten come to the teacher’s home?",
+              "whyEn": "九月九日 is September 9.",
+              "optionsEn": "July 9|September 9|September 7"
+            },
+            {
+              "vi": "Hai người bạn mới của mèo là ai?",
+              "zh": "它的两个新朋友是谁？",
+              "options": "Cô giáo và mẹ|Tiểu Nguyệt và mẹ|Tiểu Nguyệt và Tiểu Vũ",
+              "answer": 2,
+              "evidence": 19,
+              "whyVi": "Hai bạn cùng chơi với mèo và mỗi bạn đặt cho nó một cái tên. Còn cô giáo đã xem nó là người nhà từ năm ngoái.",
+              "en": "Who are the kitten’s two new friends?",
+              "whyEn": "The two girls both play with the kitten.",
+              "optionsEn": "The teacher and Mom|Xiaoyue and Mom|Xiaoyue and Xiaoyu"
+            }
+          ],
+          "enName": "Three Names",
+          "enTheme": "Numbers and dates",
+          "tipEn": "In Chinese, the month comes before the day.",
+          "exampleEn": "What’s today’s date?",
+          "pattern": "九月九日",
+          "tip": "Trong tiếng Trung, tháng đứng trước ngày. Đọc 九月九日 là jiǔ yuè jiǔ rì. Khi nói chuyện, bạn cũng có thể dùng 号 thay cho 日.",
+          "example": "今天几月几号？",
+          "exampleVi": "Hôm nay là ngày mấy tháng mấy?"
+        }
+      ]
+    },
+    "outside": {
+      "chapters": [
+        {
+          "title": "十二点了",
+          "name": "Đã 12 giờ rồi",
+          "enName": "It’s Midnight",
+          "theme": "Thời gian và đồ vật",
+          "enTheme": "Time and everyday objects",
+          "py": "Shí'èr diǎn le",
+          "pattern": "别 + động từ",
+          "tip": "Dùng 别 trước động từ để bảo ai đừng làm gì.",
+          "tipEn": "Use 别 before a verb to tell someone not to do something.",
+          "example": "别开门。",
+          "exampleVi": "Đừng mở cửa.",
+          "exampleEn": "Don’t open the door.",
+          "focus": [
+            "小紫",
+            "黑",
+            "小黑",
+            "只",
+            "左",
+            "前脚",
+            "白",
+            "最",
+            "书包",
+            "十月",
+            "苹果",
+            "晚上",
+            "电话",
+            "响",
+            "喂",
+            "别",
+            "开",
+            "她",
+            "敲"
+          ],
+          "lines": [
+            {
+              "zh": "我叫小紫。",
+              "vi": "Mình tên là Tiểu Tử.",
+              "en": "My name is Xiaozi."
+            },
+            {
+              "zh": "我有一只黑猫，它叫小黑。",
+              "vi": "Mình có một chú mèo đen tên Tiểu Hắc.",
+              "en": "I have a black cat named Xiaohei."
+            },
+            {
+              "zh": "只有它的左前脚是白的。",
+              "vi": "Chỉ có chân trước bên trái của nó là màu trắng.",
+              "en": "Only its front left paw is white."
+            },
+            {
+              "zh": "它最喜欢在我的书包里睡觉。",
+              "vi": "Nó thích ngủ nhất trong cặp sách của mình.",
+              "en": "Its favorite place to sleep is in my schoolbag."
+            },
+            {
+              "zh": "今天是十月三日。",
+              "vi": "Hôm nay là ngày 3 tháng 10.",
+              "en": "Today is October 3."
+            },
+            {
+              "zh": "下午，我在门外吃了两个苹果。",
+              "vi": "Buổi chiều, mình ăn hai quả táo ngoài cửa.",
+              "en": "This afternoon, I ate two apples outside the door."
+            },
+            {
+              "zh": "晚上，我在房间里看书。",
+              "vi": "Buổi tối, mình đọc sách trong phòng.",
+              "en": "In the evening, I’m in my room reading."
+            },
+            {
+              "zh": "小黑在我旁边睡觉。",
+              "vi": "Tiểu Hắc ngủ bên cạnh mình.",
+              "en": "Xiaohei is asleep beside me."
+            },
+            {
+              "zh": "十二点了。",
+              "vi": "Mười hai giờ rồi.",
+              "en": "It’s midnight."
+            },
+            {
+              "zh": "桌子上的红色电话响了。",
+              "vi": "Chiếc điện thoại đỏ trên bàn reo lên.",
+              "en": "The red phone on the table rings."
+            },
+            {
+              "zh": "我拿起电话：“喂？”",
+              "vi": "Mình nhấc máy: “A lô?”",
+              "en": "I pick up the phone. “Hello?”"
+            },
+            {
+              "zh": "一个女孩说：“小紫，别开门。”",
+              "vi": "Một cô bé nói: “Tiểu Tử, đừng mở cửa.”",
+              "en": "A girl says, “Xiaozi, don’t open the door.”"
+            },
+            {
+              "zh": "我问：“你是谁？”",
+              "vi": "Mình hỏi: “Bạn là ai?”",
+              "en": "I ask, “Who are you?”"
+            },
+            {
+              "zh": "她说：“我是你。”",
+              "vi": "Cô ấy nói: “Tôi là bạn.”",
+              "en": "She says, “I’m you.”"
+            },
+            {
+              "zh": "就在这时，有人敲门。",
+              "vi": "Ngay lúc đó, có người gõ cửa.",
+              "en": "Just then, someone knocks on the door."
+            }
+          ],
+          "questions": [
+            {
+              "vi": "Cô bé kể chuyện tên gì?",
+              "zh": "女孩叫什么名字？",
+              "options": "小月|小紫|小黑",
+              "answer": 1,
+              "evidence": 0,
+              "whyVi": "Người kể chuyện tự giới thiệu là 小紫.",
+              "en": "What’s the girl’s name?",
+              "whyEn": "The narrator introduces herself as 小紫.",
+              "optionsEn": "Xiaoyue|Xiaozi|Xiaohei"
+            },
+            {
+              "vi": "Chân nào của mèo màu trắng?",
+              "zh": "小黑的哪只脚是白的？",
+              "options": "右前脚|左前脚|后脚",
+              "answer": 1,
+              "evidence": 2,
+              "whyVi": "左 là bên trái, 前脚 là chân trước.",
+              "en": "Which paw is white?",
+              "whyEn": "左 means left and 前脚 means front paw.",
+              "optionsEn": "Right front paw|Left front paw|Back paw"
+            },
+            {
+              "vi": "Tiểu Hắc thích ngủ ở đâu nhất?",
+              "zh": "小黑最喜欢在哪里睡觉？",
+              "options": "桌子上|书包里|门外",
+              "answer": 1,
+              "evidence": 3,
+              "whyVi": "书包里 nghĩa là trong cặp sách.",
+              "en": "Where does Xiaohei like to sleep best?",
+              "whyEn": "书包里 means inside the schoolbag.",
+              "optionsEn": "On the table|In the schoolbag|Outside the door"
+            },
+            {
+              "vi": "Điện thoại màu gì?",
+              "zh": "电话是什么颜色的？",
+              "options": "黑|红|白",
+              "answer": 1,
+              "evidence": 9,
+              "whyVi": "红色 là màu đỏ.",
+              "en": "What color is the phone?",
+              "whyEn": "红 means red.",
+              "optionsEn": "Black|Red|White"
+            },
+            {
+              "vi": "Cô bé trên điện thoại nói gì?",
+              "zh": "电话里的女孩说什么？",
+              "options": "开门|别开门|吃饭",
+              "answer": 1,
+              "evidence": 11,
+              "whyVi": "别开门 nghĩa là đừng mở cửa.",
+              "en": "What does the girl on the phone say?",
+              "whyEn": "别开门 means don’t open the door.",
+              "optionsEn": "Open the door|Don’t open the door|Eat"
+            }
+          ]
+        },
+        {
+          "title": "谁在外面？",
+          "name": "Ai ở ngoài đó?",
+          "enName": "Who’s Outside?",
+          "theme": "Vị trí và so sánh",
+          "enTheme": "Position and comparisons",
+          "py": "Shéi zài wàimiàn?",
+          "pattern": "A 和 B 一样 + tính từ",
+          "tip": "Dùng 一样 để nói hai người hoặc vật giống nhau ở một điểm.",
+          "tipEn": "Use 一样 to say two people or things share a quality.",
+          "example": "她和我一样高。",
+          "exampleVi": "Cô ấy cao bằng mình.",
+          "exampleEn": "She’s as tall as I am.",
+          "focus": [
+            "抱",
+            "外面",
+            "站",
+            "一样",
+            "高",
+            "声音",
+            "害怕",
+            "向",
+            "左",
+            "走",
+            "手",
+            "放",
+            "让",
+            "看见"
+          ],
+          "lines": [
+            {
+              "zh": "我抱着小黑走到门口。",
+              "vi": "Mình ôm Tiểu Hắc đi ra cửa.",
+              "en": "I carry Xiaohei over to the door."
+            },
+            {
+              "zh": "外面站着一个人。",
+              "vi": "Bên ngoài có một người đang đứng.",
+              "en": "Someone is standing outside."
+            },
+            {
+              "zh": "她和我一样高。",
+              "vi": "Cô ấy cao bằng mình.",
+              "en": "She’s as tall as I am."
+            },
+            {
+              "zh": "我问：“谁在外面？”",
+              "vi": "Mình hỏi: “Ai ở ngoài đó?”",
+              "en": "I ask, “Who’s outside?”"
+            },
+            {
+              "zh": "她说：“小紫，是我！”",
+              "vi": "Cô ấy nói: “Tiểu Tử, là mình đây!”",
+              "en": "She says, “Xiaozi, it’s me!”"
+            },
+            {
+              "zh": "那是我的声音。",
+              "vi": "Đó là giọng của mình.",
+              "en": "It’s my voice."
+            },
+            {
+              "zh": "我有点儿害怕。",
+              "vi": "Mình hơi sợ.",
+              "en": "I’m a little scared."
+            },
+            {
+              "zh": "我向左走，她也向左走。",
+              "vi": "Mình bước sang trái, cô ấy cũng bước sang trái.",
+              "en": "I step to the left. She steps to the left, too."
+            },
+            {
+              "zh": "我把手放在门上。",
+              "vi": "Mình đặt tay lên cửa.",
+              "en": "I put my hand on the door."
+            },
+            {
+              "zh": "她的手也在那儿。",
+              "vi": "Tay cô ấy cũng ở đó.",
+              "en": "Her hand is there, too."
+            },
+            {
+              "zh": "电话里的女孩说：“别让她看见你的猫。”",
+              "vi": "Cô bé trên điện thoại nói: “Đừng để cô ta thấy mèo của bạn.”",
+              "en": "The girl on the phone says, “Don’t let her see your cat.”"
+            }
+          ],
+          "questions": [
+            {
+              "vi": "Tiểu Tử đang ôm ai?",
+              "zh": "小紫抱着谁？",
+              "options": "妈妈|小黑|女孩",
+              "answer": 1,
+              "evidence": 0,
+              "whyVi": "抱着 nghĩa là đang ôm.",
+              "en": "Who is Xiaozi holding?",
+              "whyEn": "抱着 means holding in one’s arms.",
+              "optionsEn": "Mom|Xiaohei|The girl"
+            },
+            {
+              "vi": "Ngoài cửa có mấy người?",
+              "zh": "门外有几个人？",
+              "options": "一个|两个|没有人",
+              "answer": 0,
+              "evidence": 1,
+              "whyVi": "一个人 nghĩa là một người.",
+              "en": "How many people are outside the door?",
+              "whyEn": "一个人 means one person.",
+              "optionsEn": "One|Two|Nobody"
+            },
+            {
+              "vi": "Ai cao hơn?",
+              "zh": "谁更高？",
+              "options": "小紫|外面的人|一样高",
+              "answer": 2,
+              "evidence": 2,
+              "whyVi": "一样高 nghĩa là cao bằng nhau.",
+              "en": "Who is taller?",
+              "whyEn": "一样高 means the same height.",
+              "optionsEn": "Xiaozi|The person outside|The same height"
+            },
+            {
+              "vi": "Tiểu Tử nghe thấy giọng của ai?",
+              "zh": "小紫听见谁的声音？",
+              "options": "妈妈|自己|小黑",
+              "answer": 1,
+              "evidence": 5,
+              "whyVi": "我的声音 là giọng của chính mình.",
+              "en": "Whose voice does Xiaozi hear?",
+              "whyEn": "Xiaozi recognizes her own voice.",
+              "optionsEn": "Mom|Her own|Xiaohei"
+            },
+            {
+              "vi": "Người ngoài cửa cũng đi về phía nào?",
+              "zh": "外面的人也向哪里走？",
+              "options": "右|左|后面",
+              "answer": 1,
+              "evidence": 7,
+              "whyVi": "向左走 nghĩa là đi sang trái.",
+              "en": "Which way does the person outside move?",
+              "whyEn": "向左走 means to walk to the left.",
+              "optionsEn": "Right|Left|Back"
+            }
+          ]
+        },
+        {
+          "title": "两个我",
+          "name": "Hai phiên bản của tôi",
+          "enName": "Two of Me",
+          "theme": "Số lượng và vị trí",
+          "enTheme": "Quantities and locations",
+          "py": "Liǎng ge wǒ",
+          "pattern": "把 + tân ngữ + 放在 + nơi chốn",
+          "tip": "Dùng mẫu này để nói đặt một vật ở đâu.",
+          "tipEn": "Use this pattern to say where you put something.",
+          "example": "我把小黑放在桌子下面。",
+          "exampleVi": "Mình đặt Tiểu Hắc dưới bàn.",
+          "exampleEn": "I put Xiaohei under the table.",
+          "focus": [
+            "把",
+            "放",
+            "下面",
+            "知道",
+            "对",
+            "记得",
+            "下午",
+            "低头",
+            "不见",
+            "喵",
+            "快",
+            "开门"
+          ],
+          "lines": [
+            {
+              "zh": "我把小黑放在桌子下面。",
+              "vi": "Mình đặt Tiểu Hắc dưới bàn.",
+              "en": "I put Xiaohei under the table."
+            },
+            {
+              "zh": "我问：“你们谁是小紫？”",
+              "vi": "Mình hỏi: “Ai trong hai người là Tiểu Tử?”",
+              "en": "I ask, “Which one of you is Xiaozi?”"
+            },
+            {
+              "zh": "外面的人说：“我知道你今天吃了什么。”",
+              "vi": "Người bên ngoài nói: “Tôi biết hôm nay bạn đã ăn gì.”",
+              "en": "The person outside says, “I know what you ate today.”"
+            },
+            {
+              "zh": "“你吃了两个苹果。”",
+              "vi": "“Bạn đã ăn hai quả táo.”",
+              "en": "“You ate two apples.”"
+            },
+            {
+              "zh": "她说得对。",
+              "vi": "Cô ấy nói đúng.",
+              "en": "She’s right."
+            },
+            {
+              "zh": "然后我想起来了。",
+              "vi": "Rồi mình nhớ ra.",
+              "en": "Then I remember."
+            },
+            {
+              "zh": "下午她也在门外吗？",
+              "vi": "Buổi chiều cô ấy cũng ở ngoài cửa sao?",
+              "en": "Was she outside the door this afternoon, too?"
+            },
+            {
+              "zh": "电话里的女孩说：“看看桌子下面。”",
+              "vi": "Cô bé trên điện thoại nói: “Nhìn xuống dưới bàn đi.”",
+              "en": "The girl on the phone says, “Look under the table.”"
+            },
+            {
+              "zh": "我低头一看，小黑不见了！",
+              "vi": "Mình cúi xuống nhìn, Tiểu Hắc đã biến mất!",
+              "en": "I look down. Xiaohei is gone!"
+            },
+            {
+              "zh": "我听见门外传来一声喵。",
+              "vi": "Mình nghe một tiếng meo từ ngoài cửa.",
+              "en": "I hear a meow from outside the door."
+            },
+            {
+              "zh": "“你的猫在我这儿，快开门！”",
+              "vi": "“Mèo của bạn đang ở chỗ tôi, mở cửa mau!”",
+              "en": "“Your cat’s out here with me. Hurry up and open the door!”"
+            }
+          ],
+          "questions": [
+            {
+              "vi": "Tiểu Tử đặt mèo ở đâu?",
+              "zh": "小紫把猫放在哪里？",
+              "options": "书包里|桌子下面|门外",
+              "answer": 1,
+              "evidence": 0,
+              "whyVi": "桌子下面 nghĩa là dưới bàn.",
+              "en": "Where does Xiaozi put the cat?",
+              "whyEn": "桌子下面 means under the table.",
+              "optionsEn": "In the schoolbag|Under the table|Outside"
+            },
+            {
+              "vi": "Tiểu Tử đã ăn gì?",
+              "zh": "小紫吃了什么？",
+              "options": "苹果|面包|米饭",
+              "answer": 0,
+              "evidence": 3,
+              "whyVi": "苹果 nghĩa là táo.",
+              "en": "What did Xiaozi eat?",
+              "whyEn": "苹果 means apple.",
+              "optionsEn": "Apples|Bread|Rice"
+            },
+            {
+              "vi": "Cô ấy ăn mấy quả táo?",
+              "zh": "她吃了几个苹果？",
+              "options": "一个|两个|三个",
+              "answer": 1,
+              "evidence": 3,
+              "whyVi": "两个 nghĩa là hai.",
+              "en": "How many apples did she eat?",
+              "whyEn": "两个 means two.",
+              "optionsEn": "One|Two|Three"
+            },
+            {
+              "vi": "Tiểu Hắc bị làm sao?",
+              "zh": "小黑怎么了？",
+              "options": "睡觉|不见了|吃饭",
+              "answer": 1,
+              "evidence": 8,
+              "whyVi": "不见了 nghĩa là biến mất.",
+              "en": "What happened to Xiaohei?",
+              "whyEn": "不见了 means the cat is gone.",
+              "optionsEn": "Asleep|Gone|Eating"
+            },
+            {
+              "vi": "Tiếng meo đến từ đâu?",
+              "zh": "喵的声音从哪里来？",
+              "options": "书包里|门外|桌子上",
+              "answer": 1,
+              "evidence": 9,
+              "whyVi": "门外 nghĩa là ngoài cửa.",
+              "en": "Where did the meow come from?",
+              "whyEn": "门外 means outside the door.",
+              "optionsEn": "Schoolbag|Outside the door|On the table"
+            }
+          ]
+        },
+        {
+          "title": "小黑去哪儿了？",
+          "name": "Tiểu Hắc đi đâu rồi?",
+          "enName": "Where Did Xiaohei Go?",
+          "theme": "Câu hỏi và phủ định",
+          "enTheme": "Questions and negatives",
+          "py": "Xiǎohēi qù nǎr le?",
+          "pattern": "没 + động từ",
+          "tip": "Dùng 没 để nói việc đã không xảy ra. Dùng 别 để bảo ai đừng làm gì.",
+          "tipEn": "Use 没 to say something did not happen. Use 别 to tell someone not to do something.",
+          "example": "我没开门。",
+          "exampleVi": "Mình đã không mở cửa.",
+          "exampleEn": "I didn’t open the door.",
+          "focus": [
+            "想",
+            "先",
+            "问",
+            "笑",
+            "都",
+            "没",
+            "又",
+            "近",
+            "打开",
+            "伸出",
+            "小声",
+            "声音",
+            "离开"
+          ],
+          "lines": [
+            {
+              "zh": "我很想开门。",
+              "vi": "Mình rất muốn mở cửa.",
+              "en": "I really want to open the door."
+            },
+            {
+              "zh": "可是我想先问她一个问题。",
+              "vi": "Nhưng mình muốn hỏi cô ấy một câu trước.",
+              "en": "But first, I want to ask her a question."
+            },
+            {
+              "zh": "“小黑的哪只脚是白的？”",
+              "vi": "“Chân nào của Tiểu Hắc màu trắng?”",
+              "en": "“Which of Xiaohei’s paws is white?”"
+            },
+            {
+              "zh": "外面的人笑了。",
+              "vi": "Người bên ngoài cười.",
+              "en": "The person outside laughs."
+            },
+            {
+              "zh": "“当然四只脚都是黑的！”",
+              "vi": "“Tất nhiên cả bốn chân đều đen!”",
+              "en": "“All four paws are black, of course!”"
+            },
+            {
+              "zh": "我没开门。",
+              "vi": "Mình không mở cửa.",
+              "en": "I don’t open the door."
+            },
+            {
+              "zh": "我又听见一声喵。",
+              "vi": "Mình lại nghe một tiếng meo.",
+              "en": "I hear another meow."
+            },
+            {
+              "zh": "这次声音很近。",
+              "vi": "Lần này tiếng kêu rất gần.",
+              "en": "This time, it sounds very close."
+            },
+            {
+              "zh": "我打开书包。",
+              "vi": "Mình mở cặp sách.",
+              "en": "I open my schoolbag."
+            },
+            {
+              "zh": "一只白脚伸了出来。",
+              "vi": "Một bàn chân trắng thò ra.",
+              "en": "A white paw reaches out."
+            },
+            {
+              "zh": "小黑在里面！",
+              "vi": "Tiểu Hắc ở trong đó!",
+              "en": "Xiaohei is inside!"
+            },
+            {
+              "zh": "我小声说：“别出声。”",
+              "vi": "Mình thì thầm: “Đừng lên tiếng.”",
+              "en": "I whisper, “Don’t make a sound.”"
+            },
+            {
+              "zh": "外面的人走开了。",
+              "vi": "Người bên ngoài bỏ đi.",
+              "en": "The person outside walks away."
+            }
+          ],
+          "questions": [
+            {
+              "vi": "Tiểu Tử hỏi về bộ phận nào của Tiểu Hắc?",
+              "zh": "小紫问小黑的什么？",
+              "options": "眼睛|脚|尾巴",
+              "answer": 1,
+              "evidence": 2,
+              "whyVi": "脚 nghĩa là chân.",
+              "en": "What part of Xiaohei does Xiaozi ask about?",
+              "whyEn": "脚 means paw.",
+              "optionsEn": "Eyes|Paw|Tail"
+            },
+            {
+              "vi": "Người ngoài cửa nói bốn chân màu gì?",
+              "zh": "外面的人说四只脚是什么颜色？",
+              "options": "白|黑|红",
+              "answer": 1,
+              "evidence": 4,
+              "whyVi": "都是黑的 nghĩa là đều màu đen.",
+              "en": "What color does she say the paws are?",
+              "whyEn": "都是黑的 means all black.",
+              "optionsEn": "White|Black|Red"
+            },
+            {
+              "vi": "Tiểu Tử có mở cửa không?",
+              "zh": "小紫开门了吗？",
+              "options": "开了|没开|不知道",
+              "answer": 1,
+              "evidence": 5,
+              "whyVi": "没开 nghĩa là không mở.",
+              "en": "Did Xiaozi open the door?",
+              "whyEn": "没开 means she didn’t open it.",
+              "optionsEn": "Yes|No|Unknown"
+            },
+            {
+              "vi": "Lần này tiếng meo nghe thế nào?",
+              "zh": "这次喵的声音怎么样？",
+              "options": "很远|很近|没有",
+              "answer": 1,
+              "evidence": 7,
+              "whyVi": "很近 nghĩa là rất gần.",
+              "en": "What does the meow sound like?",
+              "whyEn": "很近 means very close.",
+              "optionsEn": "Far|Close|Silent"
+            },
+            {
+              "vi": "Tiểu Tử mở cái gì?",
+              "zh": "小紫打开了什么？",
+              "options": "门|书包|电话",
+              "answer": 1,
+              "evidence": 8,
+              "whyVi": "书包 là cặp sách.",
+              "en": "What does Xiaozi open?",
+              "whyEn": "She opens her 书包.",
+              "optionsEn": "The door|The schoolbag|The phone"
+            }
+          ]
+        },
+        {
+          "title": "明天见",
+          "name": "Hẹn gặp ngày mai",
+          "enName": "See You Tomorrow",
+          "theme": "Ngày tháng và trình tự",
+          "enTheme": "Dates and sequences",
+          "py": "Míngtiān jiàn",
+          "pattern": "又 + động từ + 了",
+          "tip": "Dùng 又 khi một việc xảy ra thêm lần nữa.",
+          "tipEn": "Use 又 when something happens again.",
+          "example": "红色电话又响了。",
+          "exampleVi": "Điện thoại đỏ lại reo.",
+          "exampleEn": "The red phone rings again.",
+          "focus": [
+            "又",
+            "日期",
+            "十月",
+            "四",
+            "明天",
+            "马上",
+            "昨天",
+            "外面",
+            "只",
+            "白"
+          ],
+          "lines": [
+            {
+              "zh": "电话里的女孩问：“今天几号？”",
+              "vi": "Cô bé trên điện thoại hỏi: “Hôm nay ngày mấy?”",
+              "en": "The girl on the phone asks, “What’s today’s date?”"
+            },
+            {
+              "zh": "“十月三日。”",
+              "vi": "“Ngày 3 tháng 10.”",
+              "en": "“October 3.”"
+            },
+            {
+              "zh": "她说：“我这里是十月四日。”",
+              "vi": "Cô ấy nói: “Chỗ tôi là ngày 4 tháng 10.”",
+              "en": "She says, “It’s October 4 where I am.”"
+            },
+            {
+              "zh": "我想再问，可是电话没有声音了。",
+              "vi": "Mình muốn hỏi thêm, nhưng điện thoại đã im.",
+              "en": "I want to ask more, but the line has gone silent."
+            },
+            {
+              "zh": "第二天晚上，又是十二点。",
+              "vi": "Tối hôm sau, lại là mười hai giờ.",
+              "en": "The next night, it’s midnight again."
+            },
+            {
+              "zh": "红色电话又响了。",
+              "vi": "Điện thoại đỏ lại reo.",
+              "en": "The red phone rings again."
+            },
+            {
+              "zh": "我拿起电话。",
+              "vi": "Mình nhấc máy.",
+              "en": "I pick up the phone."
+            },
+            {
+              "zh": "我听见昨天的自己说：“喂？”",
+              "vi": "Mình nghe chính mình của ngày hôm qua nói: “A lô?”",
+              "en": "I hear myself from yesterday say, “Hello?”"
+            },
+            {
+              "zh": "我马上说：“小紫，别开门！”",
+              "vi": "Mình lập tức nói: “Tiểu Tử, đừng mở cửa!”",
+              "en": "I immediately say, “Xiaozi, don’t open the door!”"
+            },
+            {
+              "zh": "小黑从书包里看着我。",
+              "vi": "Tiểu Hắc từ trong cặp nhìn mình.",
+              "en": "Xiaohei is watching me from inside my schoolbag."
+            },
+            {
+              "zh": "我看了看门外。",
+              "vi": "Mình nhìn ra ngoài cửa.",
+              "en": "I take a look outside the door."
+            },
+            {
+              "zh": "今天门外没有人。",
+              "vi": "Hôm nay ngoài cửa không có ai.",
+              "en": "Today, there’s no one outside."
+            },
+            {
+              "zh": "只有一只黑猫。",
+              "vi": "Chỉ có một chú mèo đen.",
+              "en": "Just a black cat."
+            },
+            {
+              "zh": "它有四只白脚。",
+              "vi": "Nó có bốn bàn chân trắng.",
+              "en": "It has four white paws."
+            },
+            {
+              "zh": "“明天见，小紫。”",
+              "vi": "“Mai gặp nhé, Tiểu Tử.”",
+              "en": "“See you tomorrow, Xiaozi.”"
+            }
+          ],
+          "questions": [
+            {
+              "vi": "Tiểu Tử nói hôm nay là ngày nào?",
+              "zh": "小紫说今天是几月几日？",
+              "options": "十月三日|十月四日|十月二日",
+              "answer": 0,
+              "evidence": 1,
+              "whyVi": "十月三日 là ngày 3 tháng 10.",
+              "en": "What date does Xiaozi say it is?",
+              "whyEn": "十月三日 is October 3.",
+              "optionsEn": "October 3|October 4|October 2"
+            },
+            {
+              "vi": "Chỗ cô bé kia là ngày nào?",
+              "zh": "女孩那里是几号？",
+              "options": "三日|四日|五日",
+              "answer": 1,
+              "evidence": 2,
+              "whyVi": "Cô ấy nói là ngày 4, muộn hơn một ngày.",
+              "en": "What date is it where the girl is?",
+              "whyEn": "She says October 4, one day later.",
+              "optionsEn": "The 3rd|The 4th|The 5th"
+            },
+            {
+              "vi": "Tiểu Tử nghe ai nói “A lô”?",
+              "zh": "小紫听见谁说“喂”？",
+              "options": "妈妈|昨天的自己|小黑",
+              "answer": 1,
+              "evidence": 7,
+              "whyVi": "昨天的自己 là chính mình của ngày hôm qua.",
+              "en": "Who says hello?",
+              "whyEn": "昨天的自己 means her yesterday self.",
+              "optionsEn": "Mom|Yesterday’s self|Xiaohei"
+            },
+            {
+              "vi": "Tiểu Hắc đang ở đâu?",
+              "zh": "小黑在哪里？",
+              "options": "门外|书包里|桌子下",
+              "answer": 1,
+              "evidence": 9,
+              "whyVi": "Tiểu Hắc nhìn ra từ trong cặp.",
+              "en": "Where is Xiaohei?",
+              "whyEn": "Xiaohei is looking out from the schoolbag.",
+              "optionsEn": "Outside|In the schoolbag|Under the table"
+            },
+            {
+              "vi": "Mèo ngoài cửa có mấy bàn chân trắng?",
+              "zh": "门外的猫有几只白脚？",
+              "options": "一只|两只|四只",
+              "answer": 2,
+              "evidence": 13,
+              "whyVi": "四只白脚 nghĩa là bốn bàn chân trắng.",
+              "en": "How many white paws does the outside cat have?",
+              "whyEn": "四只白脚 means four white paws.",
+              "optionsEn": "One|Two|Four"
+            }
+          ]
+        }
+      ]
+    },
+    "apples": {
+      "chapters": [
+        {
+          "title": "给谁的？",
+          "py": "Gěi shéi de?",
+          "name": "Cho ai thế?",
+          "enName": "Who are they for?",
+          "theme": "Số đếm và gia đình",
+          "enTheme": "Counting and family",
+          "focus": [
+            "爸爸",
+            "买",
+            "看了看"
+          ],
+          "pattern": "给 + người",
+          "tip": "给 đứng trước người nhận.",
+          "tipEn": "给 comes before the recipient.",
+          "example": "一个给妈妈。",
+          "exampleVi": "Một quả cho mẹ.",
+          "exampleEn": "One for Mom.",
+          "lines": [
+            {
+              "zh": "今天是星期天。爸爸买了三个苹果。",
+              "vi": "Hôm nay là Chủ nhật. Bố mua ba quả táo.",
+              "en": "Today is Sunday. Dad bought three apples."
+            },
+            {
+              "zh": "我问：“爸爸，这三个苹果给谁？”",
+              "vi": "Mình hỏi: “Bố ơi, ba quả táo này cho ai?”",
+              "en": "I ask, “Dad, who are these three apples for?”"
+            },
+            {
+              "zh": "“一个给我，一个给你，一个给妈妈。”",
+              "vi": "“Một quả cho bố, một quả cho con, một quả cho mẹ.”",
+              "en": "“One for me, one for you, and one for Mom.”"
+            },
+            {
+              "zh": "我说：“好！我去叫妈妈。”",
+              "vi": "Mình nói: “Được! Con đi gọi mẹ.”",
+              "en": "I say, “Okay! I’ll go get Mom.”"
+            },
+            {
+              "zh": "妈妈来了。我们看了看桌子。",
+              "vi": "Mẹ đến. Chúng mình nhìn lên bàn.",
+              "en": "Mom comes. We look at the table."
+            },
+            {
+              "zh": "一个、两个……还有一个呢？",
+              "vi": "Một, hai… còn quả kia đâu?",
+              "en": "One, two… where is the other one?"
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 0,
+              "zh": "今天星期几？",
+              "py": "Jīntiān xīngqī jǐ?",
+              "vi": "Hôm nay là thứ mấy?",
+              "en": "What day is it?",
+              "options": "星期五|星期天|星期一",
+              "answer": 1,
+              "whyVi": "Đáp án là 星期天.",
+              "whyEn": "The answer is 星期天.",
+              "optionsEn": "星期五|星期天|星期一"
+            },
+            {
+              "evidence": 0,
+              "zh": "谁买了苹果？",
+              "py": "Shéi mǎi le píngguǒ?",
+              "vi": "Ai mua táo?",
+              "en": "Who bought the apples?",
+              "options": "爸爸|妈妈|我",
+              "answer": 0,
+              "whyVi": "Đáp án là 爸爸.",
+              "whyEn": "The answer is 爸爸.",
+              "optionsEn": "爸爸|妈妈|我"
+            },
+            {
+              "evidence": 0,
+              "zh": "爸爸买了几个苹果？",
+              "py": "Bàba mǎi le jǐ ge píngguǒ?",
+              "vi": "Bố mua mấy quả táo?",
+              "en": "How many apples did Dad buy?",
+              "options": "一|两|三",
+              "answer": 2,
+              "whyVi": "Đáp án là 三.",
+              "whyEn": "The answer is 三.",
+              "optionsEn": "一|两|三"
+            },
+            {
+              "evidence": 3,
+              "zh": "我去叫谁？",
+              "py": "Wǒ qù jiào shéi?",
+              "vi": "Mình đi gọi ai?",
+              "en": "Who do I go to get?",
+              "options": "爸爸|妈妈|姐姐",
+              "answer": 1,
+              "whyVi": "Đáp án là 妈妈.",
+              "whyEn": "The answer is 妈妈.",
+              "optionsEn": "爸爸|妈妈|姐姐"
+            },
+            {
+              "evidence": 5,
+              "zh": "桌子上有几个苹果？",
+              "py": "Zhuōzi shang yǒu jǐ ge píngguǒ?",
+              "vi": "Trên bàn còn mấy quả táo?",
+              "en": "How many apples are on the table?",
+              "options": "两|三|四",
+              "answer": 0,
+              "whyVi": "Đáp án là 两.",
+              "whyEn": "The answer is 两.",
+              "optionsEn": "两|三|四"
+            }
+          ]
+        },
+        {
+          "title": "谁在吃？",
+          "py": "Shéi zài chī?",
+          "name": "Ai đang ăn thế?",
+          "enName": "Who’s eating?",
+          "theme": "Hỏi về hành động",
+          "enTheme": "Asking about actions",
+          "focus": [
+            "才",
+            "啊",
+            "咔嚓"
+          ],
+          "pattern": "在 + động từ",
+          "tip": "在 cho biết hành động đang diễn ra.",
+          "tipEn": "在 marks an action in progress.",
+          "example": "我在喝水。",
+          "exampleVi": "Mình đang uống nước.",
+          "exampleEn": "I’m drinking water.",
+          "lines": [
+            {
+              "zh": "“爸爸，你吃了一个吗？”",
+              "vi": "“Bố ăn một quả rồi à?”",
+              "en": "“Dad, did you eat one?”"
+            },
+            {
+              "zh": "“没有啊。你看，我在喝水。”",
+              "vi": "“Không mà. Con xem, bố đang uống nước.”",
+              "en": "“No. Look, I’m drinking water.”"
+            },
+            {
+              "zh": "“妈妈，是你吗？”",
+              "vi": "“Mẹ ơi, là mẹ phải không?”",
+              "en": "“Mom, was it you?”"
+            },
+            {
+              "zh": "妈妈笑了：“我才来呀！”",
+              "vi": "Mẹ cười: “Mẹ mới đến mà!”",
+              "en": "Mom laughs. “I just got here!”"
+            },
+            {
+              "zh": "咔嚓，咔嚓。",
+              "vi": "Rộp, rộp.",
+              "en": "Crunch, crunch."
+            },
+            {
+              "zh": "我问：“谁在吃苹果？”",
+              "vi": "Mình hỏi: “Ai đang ăn táo?”",
+              "en": "I ask, “Who is eating an apple?”"
+            },
+            {
+              "zh": "妈妈说：“你看看桌子下面。”",
+              "vi": "Mẹ nói: “Con nhìn xuống dưới bàn xem.”",
+              "en": "Mom says, “Look under the table.”"
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 1,
+              "zh": "爸爸在做什么？",
+              "py": "Bàba zài zuò shénme?",
+              "vi": "Bố đang làm gì?",
+              "en": "What is Dad doing?",
+              "options": "吃苹果|喝水|睡觉",
+              "answer": 1,
+              "whyVi": "Đáp án là 喝水.",
+              "whyEn": "The answer is 喝水.",
+              "optionsEn": "吃苹果|喝水|睡觉"
+            },
+            {
+              "evidence": 1,
+              "zh": "爸爸吃苹果了吗？",
+              "py": "Bàba chī píngguǒ le ma?",
+              "vi": "Bố ăn táo chưa?",
+              "en": "Did Dad eat an apple?",
+              "options": "没有|吃了|不知道",
+              "answer": 0,
+              "whyVi": "Đáp án là 没有.",
+              "whyEn": "The answer is 没有.",
+              "optionsEn": "没有|吃了|不知道"
+            },
+            {
+              "evidence": 3,
+              "zh": "谁笑了？",
+              "py": "Shéi xiào le?",
+              "vi": "Ai đã cười?",
+              "en": "Who laughed?",
+              "options": "爸爸|我|妈妈",
+              "answer": 2,
+              "whyVi": "Đáp án là 妈妈.",
+              "whyEn": "The answer is 妈妈.",
+              "optionsEn": "爸爸|我|妈妈"
+            },
+            {
+              "evidence": 4,
+              "zh": "我听见什么声音？",
+              "py": "Wǒ tīngjiàn shénme shēngyīn?",
+              "vi": "Mình nghe tiếng gì?",
+              "en": "What sound do I hear?",
+              "options": "喵|咔嚓|电话",
+              "answer": 1,
+              "whyVi": "Đáp án là 咔嚓.",
+              "whyEn": "The answer is 咔嚓.",
+              "optionsEn": "喵|咔嚓|电话"
+            },
+            {
+              "evidence": 6,
+              "zh": "妈妈让我看哪儿？",
+              "py": "Māma ràng wǒ kàn nǎr?",
+              "vi": "Mẹ bảo mình nhìn đâu?",
+              "en": "Where does Mom tell me to look?",
+              "options": "桌子下面|外面|房间",
+              "answer": 0,
+              "whyVi": "Đáp án là 桌子下面.",
+              "whyEn": "The answer is 桌子下面.",
+              "optionsEn": "桌子下面|外面|房间"
+            }
+          ]
+        },
+        {
+          "title": "小小的朋友",
+          "py": "Xiǎoxiǎo de péngyou",
+          "name": "Người bạn bé xíu",
+          "enName": "A tiny friend",
+          "theme": "Vị trí và thú cưng",
+          "enTheme": "Places and pets",
+          "focus": [
+            "后面",
+            "仓鼠",
+            "小米"
+          ],
+          "pattern": "vị trí + 有",
+          "tip": "Dùng 有 để nói có gì ở một nơi.",
+          "tipEn": "Use 有 to say what is in a place.",
+          "example": "桌子下面有一个苹果。",
+          "exampleVi": "Dưới bàn có một quả táo.",
+          "exampleEn": "There’s an apple under the table.",
+          "lines": [
+            {
+              "zh": "桌子下面有一个红苹果。",
+              "vi": "Dưới bàn có một quả táo đỏ.",
+              "en": "There is a red apple under the table."
+            },
+            {
+              "zh": "苹果后面有两只小手！",
+              "vi": "Sau quả táo có hai bàn tay nhỏ!",
+              "en": "Behind the apple are two tiny paws!"
+            },
+            {
+              "zh": "“小米！是你呀！”",
+              "vi": "“Tiểu Mễ! Là cậu à!”",
+              "en": "“Xiaomi! It’s you!”"
+            },
+            {
+              "zh": "小米是我的小仓鼠。它也喜欢吃苹果。",
+              "vi": "Tiểu Mễ là chú chuột hamster nhỏ của mình. Nó cũng thích ăn táo.",
+              "en": "Xiaomi is my little hamster. It likes apples too."
+            },
+            {
+              "zh": "我说：“爸爸，明天买几个苹果？”",
+              "vi": "Mình hỏi: “Bố ơi, mai bố mua mấy quả táo?”",
+              "en": "I ask, “Dad, how many apples will you buy tomorrow?”"
+            },
+            {
+              "zh": "爸爸说：“三个。”",
+              "vi": "Bố nói: “Ba quả.”",
+              "en": "Dad says, “Three.”"
+            },
+            {
+              "zh": "“那小米呢？”",
+              "vi": "“Thế còn Tiểu Mễ?”",
+              "en": "“What about Xiaomi?”"
+            },
+            {
+              "zh": "“我和它吃一个！”",
+              "vi": "“Con với nó ăn chung một quả!”",
+              "en": "“Xiaomi and I will share one!”"
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 0,
+              "zh": "苹果是什么颜色的？",
+              "py": "Píngguǒ shì shénme yánsè de?",
+              "vi": "Quả táo màu gì?",
+              "en": "What color is the apple?",
+              "options": "黑|黄|红",
+              "answer": 2,
+              "whyVi": "Đáp án là 红.",
+              "whyEn": "The answer is 红.",
+              "optionsEn": "黑|黄|红"
+            },
+            {
+              "evidence": 1,
+              "zh": "小手在哪儿？",
+              "py": "Xiǎoshǒu zài nǎr?",
+              "vi": "Hai bàn tay nhỏ ở đâu?",
+              "en": "Where are the tiny paws?",
+              "options": "苹果后面|外面|书包里",
+              "answer": 0,
+              "whyVi": "Đáp án là 苹果后面.",
+              "whyEn": "The answer is 苹果后面.",
+              "optionsEn": "苹果后面|外面|书包里"
+            },
+            {
+              "evidence": 3,
+              "zh": "小米是什么？",
+              "py": "Xiǎomǐ shì shénme?",
+              "vi": "Tiểu Mễ là con gì?",
+              "en": "What animal is Xiaomi?",
+              "options": "猫|仓鼠|兔",
+              "answer": 1,
+              "whyVi": "Đáp án là 仓鼠.",
+              "whyEn": "The answer is 仓鼠.",
+              "optionsEn": "猫|仓鼠|兔"
+            },
+            {
+              "evidence": 5,
+              "zh": "爸爸明天买几个苹果？",
+              "py": "Bàba míngtiān mǎi jǐ ge píngguǒ?",
+              "vi": "Mai bố mua mấy quả táo?",
+              "en": "How many apples will Dad buy tomorrow?",
+              "options": "两|四|三",
+              "answer": 2,
+              "whyVi": "Đáp án là 三.",
+              "whyEn": "The answer is 三.",
+              "optionsEn": "两|四|三"
+            },
+            {
+              "evidence": 7,
+              "zh": "谁和小米吃一个苹果？",
+              "py": "Shéi hé Xiǎomǐ chī yí ge píngguǒ?",
+              "vi": "Ai ăn chung táo với Tiểu Mễ?",
+              "en": "Who will share an apple with Xiaomi?",
+              "options": "爸爸|我|妈妈",
+              "answer": 0,
+              "whyVi": "Đáp án là 爸爸.",
+              "whyEn": "The answer is 爸爸.",
+              "optionsEn": "爸爸|我|妈妈"
+            }
+          ]
+        }
+      ]
+    },
+    "tomorrow": {
+      "chapters": [
+        {
+          "title": "晴天",
+          "py": "Qíngtiān",
+          "name": "Trời nắng",
+          "enName": "A sunny day",
+          "theme": "Chụp ảnh và thời tiết",
+          "enTheme": "Photos and weather",
+          "focus": [
+            "车站",
+            "等",
+            "姐姐",
+            "相机",
+            "照片",
+            "拍",
+            "张",
+            "伞",
+            "抬头",
+            "云"
+          ],
+          "pattern": "一…也没有",
+          "tip": "Nhấn mạnh đến một thứ cũng không có.",
+          "tipEn": "Emphasizes that there is not even one.",
+          "example": "一朵云也没有。",
+          "exampleVi": "Không có lấy một đám mây.",
+          "exampleEn": "Not a single cloud.",
+          "lines": [
+            {
+              "zh": "星期五下午，我在车站等姐姐。",
+              "vi": "Chiều thứ Sáu, mình đợi chị ở nhà ga.",
+              "en": "On Friday afternoon, I wait for my sister at the station."
+            },
+            {
+              "zh": "椅子上有一台旧相机。我拿起来，拍了一张照片。",
+              "vi": "Trên ghế có một chiếc máy ảnh cũ. Mình cầm lên và chụp một tấm.",
+              "en": "There is an old camera on the bench. I pick it up and take a photo."
+            },
+            {
+              "zh": "照片慢慢出来了。是这个车站，还是这把椅子。",
+              "vi": "Tấm ảnh từ từ hiện ra. Là nhà ga này, vẫn chiếc ghế này.",
+              "en": "The photo slowly appears. It is this station, and this bench."
+            },
+            {
+              "zh": "可是，照片里下着大雨。椅子上有一把黄伞。",
+              "vi": "Nhưng trong ảnh trời đang mưa to. Trên ghế có một chiếc ô vàng.",
+              "en": "But in the photo it is pouring. There is a yellow umbrella on the bench."
+            },
+            {
+              "zh": "我抬头看了看天。一朵云也没有。",
+              "vi": "Mình ngẩng lên nhìn trời. Không có lấy một đám mây.",
+              "en": "I look up at the sky. There is not a single cloud."
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 0,
+              "zh": "我在哪儿等姐姐？",
+              "py": "Wǒ zài nǎr děng jiějie?",
+              "vi": "Mình đợi chị ở đâu?",
+              "en": "Where am I waiting for my sister?",
+              "options": "书店|车站|家",
+              "answer": 1,
+              "whyVi": "Đáp án là 车站.",
+              "whyEn": "The answer is 车站.",
+              "optionsEn": "书店|车站|家"
+            },
+            {
+              "evidence": 0,
+              "zh": "今天星期几？",
+              "py": "Jīntiān xīngqī jǐ?",
+              "vi": "Hôm nay là thứ mấy?",
+              "en": "What day is it?",
+              "options": "星期五|星期天|星期一",
+              "answer": 0,
+              "whyVi": "Đáp án là 星期五.",
+              "whyEn": "The answer is 星期五.",
+              "optionsEn": "星期五|星期天|星期一"
+            },
+            {
+              "evidence": 1,
+              "zh": "椅子上有什么？",
+              "py": "Yǐzi shang yǒu shénme?",
+              "vi": "Trên ghế có gì lúc đầu?",
+              "en": "What is on the bench at first?",
+              "options": "手机|书包|相机",
+              "answer": 2,
+              "whyVi": "Đáp án là 相机.",
+              "whyEn": "The answer is 相机.",
+              "optionsEn": "手机|书包|相机"
+            },
+            {
+              "evidence": 3,
+              "zh": "照片里的伞是什么颜色的？",
+              "py": "Zhàopiàn lǐ de sǎn shì shénme yánsè de?",
+              "vi": "Ô trong ảnh màu gì?",
+              "en": "What color is the umbrella in the photo?",
+              "options": "红|黄|白",
+              "answer": 1,
+              "whyVi": "Đáp án là 黄.",
+              "whyEn": "The answer is 黄.",
+              "optionsEn": "红|黄|白"
+            },
+            {
+              "evidence": 4,
+              "zh": "天上有云吗？",
+              "py": "Tiān shang yǒu yún ma?",
+              "vi": "Trên trời có mây không?",
+              "en": "Are there clouds in the sky?",
+              "options": "没有|有|不知道",
+              "answer": 0,
+              "whyVi": "Đáp án là 没有.",
+              "whyEn": "The answer is 没有.",
+              "optionsEn": "没有|有|不知道"
+            }
+          ]
+        },
+        {
+          "title": "黄色的伞",
+          "py": "Huángsè de sǎn",
+          "name": "Chiếc ô vàng",
+          "enName": "The yellow umbrella",
+          "theme": "Thời điểm và sự trùng hợp",
+          "enTheme": "Timing and coincidences",
+          "focus": [
+            "交给",
+            "工作人员",
+            "带",
+            "接",
+            "刚",
+            "就",
+            "男孩",
+            "拿出",
+            "连",
+            "兔"
+          ],
+          "pattern": "刚…就…",
+          "tip": "Hai sự việc xảy ra sát nhau.",
+          "tipEn": "The second event follows the first immediately.",
+          "example": "我刚到，天就下起了大雨。",
+          "exampleVi": "Mình vừa tới thì trời đổ mưa to.",
+          "exampleEn": "It started pouring as soon as I arrived.",
+          "lines": [
+            {
+              "zh": "我把相机交给了车站的工作人员，把照片带回了家。",
+              "vi": "Mình giao máy ảnh cho nhân viên nhà ga và mang tấm ảnh về nhà.",
+              "en": "I give the camera to a station worker and take the photo home."
+            },
+            {
+              "zh": "第二天下午，姐姐又叫我去车站接她。",
+              "vi": "Chiều hôm sau, chị lại bảo mình ra ga đón chị.",
+              "en": "The next afternoon, my sister asks me to meet her at the station again."
+            },
+            {
+              "zh": "我刚到，天就下起了大雨。",
+              "vi": "Mình vừa tới thì trời đổ mưa to.",
+              "en": "As soon as I arrive, it starts pouring."
+            },
+            {
+              "zh": "一个小男孩跑过来，把一把黄伞放在椅子上。",
+              "vi": "Một cậu bé chạy tới, đặt một chiếc ô vàng lên ghế.",
+              "en": "A little boy runs over and puts a yellow umbrella on the bench."
+            },
+            {
+              "zh": "我拿出昨天的照片。连伞上的小白兔都一样！",
+              "vi": "Mình lấy tấm ảnh hôm qua ra. Ngay cả chú thỏ trắng trên ô cũng giống hệt!",
+              "en": "I take out yesterday’s photo. Even the little white rabbit on the umbrella is the same!"
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 0,
+              "zh": "我把什么带回了家？",
+              "py": "Wǒ bǎ shénme dài huí le jiā?",
+              "vi": "Mình mang gì về nhà?",
+              "en": "What did I take home?",
+              "options": "相机|伞|照片",
+              "answer": 2,
+              "whyVi": "Đáp án là 照片.",
+              "whyEn": "The answer is 照片.",
+              "optionsEn": "相机|伞|照片"
+            },
+            {
+              "evidence": 1,
+              "zh": "我去接谁？",
+              "py": "Wǒ qù jiē shéi?",
+              "vi": "Mình đi đón ai?",
+              "en": "Who am I meeting?",
+              "options": "姐姐|妈妈|爸爸",
+              "answer": 0,
+              "whyVi": "Đáp án là 姐姐.",
+              "whyEn": "The answer is 姐姐.",
+              "optionsEn": "姐姐|妈妈|爸爸"
+            },
+            {
+              "evidence": 2,
+              "zh": "我到车站的时候，下雨了吗？",
+              "py": "Wǒ dào chēzhàn de shíhou, xiàyǔ le ma?",
+              "vi": "Khi mình đến ga trời có đổ mưa không?",
+              "en": "Did it start raining when I arrived?",
+              "options": "没有|下雨了|不知道",
+              "answer": 1,
+              "whyVi": "Đáp án là 下雨了.",
+              "whyEn": "The answer is 下雨了.",
+              "optionsEn": "没有|下雨了|不知道"
+            },
+            {
+              "evidence": 3,
+              "zh": "谁把伞放在椅子上？",
+              "py": "Shéi bǎ sǎn fàng zài yǐzi shang?",
+              "vi": "Ai đặt ô lên ghế?",
+              "en": "Who put the umbrella on the bench?",
+              "options": "姐姐|我|男孩",
+              "answer": 2,
+              "whyVi": "Đáp án là 男孩.",
+              "whyEn": "The answer is 男孩.",
+              "optionsEn": "姐姐|我|男孩"
+            },
+            {
+              "evidence": 4,
+              "zh": "伞上有什么？",
+              "py": "Sǎn shang yǒu shénme?",
+              "vi": "Trên ô có hình gì?",
+              "en": "What is pictured on the umbrella?",
+              "options": "白兔|猫|苹果",
+              "answer": 0,
+              "whyVi": "Đáp án là 白兔.",
+              "whyEn": "The answer is 白兔.",
+              "optionsEn": "白兔|猫|苹果"
+            }
+          ]
+        },
+        {
+          "title": "少了一个人",
+          "py": "Shǎo le yí ge rén",
+          "name": "Thiếu một người",
+          "enName": "Someone’s missing",
+          "theme": "Hỏi giờ tàu",
+          "enTheme": "Train times",
+          "focus": [
+            "他",
+            "眼",
+            "车",
+            "手机",
+            "半"
+          ],
+          "pattern": "几点的车",
+          "tip": "Dùng 几点 trước 的车 để hỏi giờ của chuyến xe hoặc tàu.",
+          "tipEn": "Use 几点 before 的车 to ask about a departure time.",
+          "example": "你坐几点的车？",
+          "exampleVi": "Bạn đi chuyến mấy giờ?",
+          "exampleEn": "What time is your train?",
+          "lines": [
+            {
+              "zh": "我问他：“这是你的伞吗？”",
+              "vi": "Mình hỏi cậu bé: “Đây là ô của em à?”",
+              "en": "I ask him, “Is this your umbrella?”"
+            },
+            {
+              "zh": "他说：“是我姐姐的。她让我在这儿等她。”",
+              "vi": "Cậu nói: “Của chị em. Chị bảo em đợi ở đây.”",
+              "en": "He says, “It’s my sister’s. She told me to wait here.”"
+            },
+            {
+              "zh": "我又看了一眼照片。照片里有伞，可是没有小男孩。",
+              "vi": "Mình nhìn lại tấm ảnh. Trong ảnh có ô, nhưng không có cậu bé.",
+              "en": "I look at the photo again. The umbrella is there, but the boy is not."
+            },
+            {
+              "zh": "“你姐姐坐几点的车？”",
+              "vi": "“Chị em đi chuyến mấy giờ?”",
+              "en": "“What time is your sister’s train?”"
+            },
+            {
+              "zh": "“四点的。”",
+              "vi": "“Chuyến bốn giờ.”",
+              "en": "“The four o’clock one.”"
+            },
+            {
+              "zh": "我看了看手机。已经四点半了。",
+              "vi": "Mình nhìn điện thoại. Đã bốn giờ rưỡi.",
+              "en": "I look at my phone. It is already four thirty."
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 1,
+              "zh": "伞是谁的？",
+              "py": "Sǎn shì shéi de?",
+              "vi": "Ô của ai?",
+              "en": "Whose umbrella is it?",
+              "options": "我|男孩的姐姐|爸爸",
+              "answer": 1,
+              "whyVi": "Đáp án là 男孩的姐姐.",
+              "whyEn": "The answer is 男孩的姐姐.",
+              "optionsEn": "我|男孩的姐姐|爸爸"
+            },
+            {
+              "evidence": 1,
+              "zh": "男孩在等谁？",
+              "py": "Nánhái zài děng shéi?",
+              "vi": "Cậu bé đợi ai?",
+              "en": "Who is the boy waiting for?",
+              "options": "姐姐|妈妈|老师",
+              "answer": 0,
+              "whyVi": "Đáp án là 姐姐.",
+              "whyEn": "The answer is 姐姐.",
+              "optionsEn": "姐姐|妈妈|老师"
+            },
+            {
+              "evidence": 2,
+              "zh": "照片里有男孩吗？",
+              "py": "Zhàopiàn lǐ yǒu nánhái ma?",
+              "vi": "Trong ảnh có cậu bé không?",
+              "en": "Is the boy in the photo?",
+              "options": "有|不知道|没有",
+              "answer": 2,
+              "whyVi": "Đáp án là 没有.",
+              "whyEn": "The answer is 没有.",
+              "optionsEn": "有|不知道|没有"
+            },
+            {
+              "evidence": 4,
+              "zh": "姐姐坐几点的车？",
+              "py": "Jiějie zuò jǐ diǎn de chē?",
+              "vi": "Chị cậu bé đi chuyến mấy giờ?",
+              "en": "What time is his sister’s train?",
+              "options": "五点|四点|四点半",
+              "answer": 1,
+              "whyVi": "Đáp án là 四点.",
+              "whyEn": "The answer is 四点.",
+              "optionsEn": "五点|四点|四点半"
+            },
+            {
+              "evidence": 5,
+              "zh": "现在几点了？",
+              "py": "Xiànzài jǐ diǎn le?",
+              "vi": "Bây giờ là mấy giờ?",
+              "en": "What time is it now?",
+              "options": "四点|五点|四点半",
+              "answer": 2,
+              "whyVi": "Đáp án là 四点半.",
+              "whyEn": "The answer is 四点半.",
+              "optionsEn": "四点|五点|四点半"
+            }
+          ]
+        },
+        {
+          "title": "那边也有一把椅子",
+          "py": "Nàbian yě yǒu yì bǎ yǐzi",
+          "name": "Bên kia cũng có một chiếc ghế",
+          "enName": "Another bench",
+          "theme": "Chỉ đường và nhờ giúp đỡ",
+          "enTheme": "Directions and help",
+          "focus": [
+            "见面",
+            "门口",
+            "长椅",
+            "东门",
+            "西门",
+            "请",
+            "帮忙",
+            "原来",
+            "一直",
+            "借"
+          ],
+          "pattern": "请 + người + động từ",
+          "tip": "Dùng 请 để nhờ ai làm gì.",
+          "tipEn": "Use 请 to ask someone to do something.",
+          "example": "我请姐姐帮忙。",
+          "exampleVi": "Mình nhờ chị giúp.",
+          "exampleEn": "I asked my sister for help.",
+          "lines": [
+            {
+              "zh": "“你们在哪儿见面？”",
+              "vi": "“Hai người hẹn gặp ở đâu?”",
+              "en": "“Where are you meeting?”"
+            },
+            {
+              "zh": "“姐姐说，在车站门口的长椅那儿。”",
+              "vi": "“Chị nói ở chiếc ghế dài trước cửa nhà ga.”",
+              "en": "“My sister said by the bench at the station entrance.”"
+            },
+            {
+              "zh": "我想起来了。车站有两个门，东门和西门。",
+              "vi": "Mình nhớ ra. Nhà ga có hai cổng, cổng đông và cổng tây.",
+              "en": "I remember. The station has two gates, east and west."
+            },
+            {
+              "zh": "我请工作人员帮忙打了个电话。",
+              "vi": "Mình nhờ nhân viên gọi điện giúp.",
+              "en": "I ask a worker to help make a call."
+            },
+            {
+              "zh": "原来，他姐姐一直在西门等他！",
+              "vi": "Hóa ra chị cậu bé vẫn đang đợi ở cổng tây!",
+              "en": "It turns out his sister has been waiting at the west gate!"
+            },
+            {
+              "zh": "小男孩高兴地跑了两步，又回来了。",
+              "vi": "Cậu bé vui quá chạy đi vài bước, rồi quay lại.",
+              "en": "The boy happily runs a couple of steps, then comes back."
+            },
+            {
+              "zh": "“这把伞，先借给你吧！”",
+              "vi": "“Chiếc ô này, em cho chị mượn trước nhé!”",
+              "en": "“You can borrow this umbrella for now!”"
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 1,
+              "zh": "他们在哪儿见面？",
+              "py": "Tāmen zài nǎr jiànmiàn?",
+              "vi": "Họ hẹn ở đâu?",
+              "en": "Where are they meeting?",
+              "options": "书店|长椅|家",
+              "answer": 1,
+              "whyVi": "Đáp án là 长椅.",
+              "whyEn": "The answer is 长椅.",
+              "optionsEn": "书店|长椅|家"
+            },
+            {
+              "evidence": 2,
+              "zh": "车站有几个门？",
+              "py": "Chēzhàn yǒu jǐ ge mén?",
+              "vi": "Nhà ga có mấy cổng?",
+              "en": "How many gates does the station have?",
+              "options": "两|三|四",
+              "answer": 0,
+              "whyVi": "Đáp án là 两.",
+              "whyEn": "The answer is 两.",
+              "optionsEn": "两|三|四"
+            },
+            {
+              "evidence": 3,
+              "zh": "我请谁帮忙？",
+              "py": "Wǒ qǐng shéi bāngmáng?",
+              "vi": "Mình nhờ ai giúp?",
+              "en": "Who do I ask for help?",
+              "options": "老师|男孩|工作人员",
+              "answer": 2,
+              "whyVi": "Đáp án là 工作人员.",
+              "whyEn": "The answer is 工作人员.",
+              "optionsEn": "老师|男孩|工作人员"
+            },
+            {
+              "evidence": 4,
+              "zh": "男孩的姐姐在哪儿？",
+              "py": "Nánhái de jiějie zài nǎr?",
+              "vi": "Chị cậu bé ở đâu?",
+              "en": "Where is the boy’s sister?",
+              "options": "东门|西门|书店",
+              "answer": 1,
+              "whyVi": "Đáp án là 西门.",
+              "whyEn": "The answer is 西门.",
+              "optionsEn": "东门|西门|书店"
+            },
+            {
+              "evidence": 6,
+              "zh": "男孩想借给我什么？",
+              "py": "Nánhái xiǎng jiè gěi wǒ shénme?",
+              "vi": "Cậu bé muốn cho mình mượn gì?",
+              "en": "What does the boy offer to lend me?",
+              "options": "伞|手机|相机",
+              "answer": 0,
+              "whyVi": "Đáp án là 伞.",
+              "whyEn": "The answer is 伞.",
+              "optionsEn": "伞|手机|相机"
+            }
+          ]
+        },
+        {
+          "title": "再拍一张",
+          "py": "Zài pāi yì zhāng",
+          "name": "Chụp thêm một tấm",
+          "enName": "One more photo",
+          "theme": "Rủ nhau đi chơi",
+          "enTheme": "Making plans",
+          "focus": [
+            "放回",
+            "陪",
+            "回头",
+            "空",
+            "怎么",
+            "忘",
+            "回答",
+            "俩",
+            "正在",
+            "海边",
+            "西瓜"
+          ],
+          "pattern": "正在 + động từ",
+          "tip": "Nhấn mạnh việc đang diễn ra vào lúc được nhắc tới.",
+          "tipEn": "正在 emphasizes an action in progress at that moment.",
+          "example": "我们俩正在吃西瓜。",
+          "exampleVi": "Hai đứa mình đang ăn dưa hấu.",
+          "exampleEn": "The two of us are eating watermelon.",
+          "lines": [
+            {
+              "zh": "我把伞放回椅子上，陪他去找姐姐。",
+              "vi": "Mình đặt ô lại lên ghế và đi cùng cậu tìm chị.",
+              "en": "I put the umbrella back on the bench and go with him to find his sister."
+            },
+            {
+              "zh": "走到门口，我回头一看。",
+              "vi": "Đến cửa, mình ngoảnh lại nhìn.",
+              "en": "At the entrance, I look back."
+            },
+            {
+              "zh": "大雨，一把黄伞，一把空椅子。和照片里一样。",
+              "vi": "Mưa to, một chiếc ô vàng, một chiếc ghế trống. Giống hệt trong ảnh.",
+              "en": "Heavy rain, a yellow umbrella, an empty bench. Just like the photo."
+            },
+            {
+              "zh": "这时，我姐姐来了。她手里拿着那台旧相机。",
+              "vi": "Lúc đó chị mình đến. Trên tay chị là chiếc máy ảnh cũ.",
+              "en": "Then my sister arrives. She is holding that old camera."
+            },
+            {
+              "zh": "“你怎么知道我把相机忘在这儿了？”",
+              "vi": "“Sao em biết chị để quên máy ảnh ở đây?”",
+              "en": "“How did you know I left the camera here?”"
+            },
+            {
+              "zh": "我没回答。我拉着她，拍了一张照片。",
+              "vi": "Mình không trả lời. Mình kéo chị lại và chụp một tấm.",
+              "en": "I don’t answer. I pull her over and take a photo."
+            },
+            {
+              "zh": "照片上，我们俩正在海边吃西瓜。",
+              "vi": "Trong ảnh, hai chị em đang ăn dưa hấu ở bờ biển.",
+              "en": "In the photo, the two of us are eating watermelon by the sea."
+            },
+            {
+              "zh": "姐姐看了看我：“明天想去海边吗？”",
+              "vi": "Chị nhìn mình: “Mai muốn ra biển không?”",
+              "en": "My sister looks at me. “Want to go to the seaside tomorrow?”"
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 0,
+              "zh": "我把伞放在哪儿？",
+              "py": "Wǒ bǎ sǎn fàng zài nǎr?",
+              "vi": "Mình đặt ô ở đâu?",
+              "en": "Where do I put the umbrella?",
+              "options": "书包里|桌子下面|椅子上",
+              "answer": 2,
+              "whyVi": "Đáp án là 椅子上.",
+              "whyEn": "The answer is 椅子上.",
+              "optionsEn": "书包里|桌子下面|椅子上"
+            },
+            {
+              "evidence": 3,
+              "zh": "谁拿着相机？",
+              "py": "Shéi ná zhe xiàngjī?",
+              "vi": "Ai đang cầm máy ảnh?",
+              "en": "Who is holding the camera?",
+              "options": "姐姐|男孩|妈妈",
+              "answer": 0,
+              "whyVi": "Đáp án là 姐姐.",
+              "whyEn": "The answer is 姐姐.",
+              "optionsEn": "姐姐|男孩|妈妈"
+            },
+            {
+              "evidence": 4,
+              "zh": "姐姐忘了什么？",
+              "py": "Jiějie wàng le shénme?",
+              "vi": "Chị đã để quên gì?",
+              "en": "What did my sister leave behind?",
+              "options": "手机|相机|伞",
+              "answer": 1,
+              "whyVi": "Đáp án là 相机.",
+              "whyEn": "The answer is 相机.",
+              "optionsEn": "手机|相机|伞"
+            },
+            {
+              "evidence": 6,
+              "zh": "我们俩在吃什么？",
+              "py": "Wǒmen liǎ zài chī shénme?",
+              "vi": "Hai chị em đang ăn gì?",
+              "en": "What are we eating?",
+              "options": "苹果|早饭|西瓜",
+              "answer": 2,
+              "whyVi": "Đáp án là 西瓜.",
+              "whyEn": "The answer is 西瓜.",
+              "optionsEn": "苹果|早饭|西瓜"
+            },
+            {
+              "evidence": 7,
+              "zh": "姐姐问我明天想去哪儿？",
+              "py": "Jiějie wèn wǒ míngtiān xiǎng qù nǎr?",
+              "vi": "Chị hỏi mai mình có muốn đi đâu?",
+              "en": "Where does my sister suggest going tomorrow?",
+              "options": "海边|书店|车站",
+              "answer": 0,
+              "whyVi": "Đáp án là 海边.",
+              "whyEn": "The answer is 海边.",
+              "optionsEn": "海边|书店|车站"
+            }
+          ]
+        }
+      ]
+    },
+    "rich": {
+      "chapters": [
+        {
+          "title": "一百块钱",
+          "py": "Yìbǎi kuài qián",
+          "name": "Một trăm tệ",
+          "enName": "A hundred yuan",
+          "theme": "Tiền sinh nhật",
+          "enTheme": "Birthday money",
+          "focus": [
+            "生日",
+            "一百",
+            "块",
+            "钱",
+            "多少",
+            "东西"
+          ],
+          "pattern": "多少钱？",
+          "tip": "Dùng 多少钱 để hỏi giá.",
+          "tipEn": "Use 多少钱 to ask the price.",
+          "example": "这个多少钱？",
+          "exampleVi": "Cái này bao nhiêu tiền?",
+          "exampleEn": "How much is this?",
+          "lines": [
+            {
+              "zh": "今天是我的生日。",
+              "vi": "Hôm nay là sinh nhật mình.",
+              "en": "It’s my birthday."
+            },
+            {
+              "zh": "姐姐给了我一百块钱。",
+              "vi": "Chị cho mình một trăm tệ.",
+              "en": "My sister gave me a hundred yuan."
+            },
+            {
+              "zh": "我给小雨打电话。",
+              "vi": "Mình gọi cho Tiểu Vũ.",
+              "en": "I called Xiaoyu."
+            },
+            {
+              "zh": "“小雨，今天我很有钱！”",
+              "vi": "“Tiểu Vũ, hôm nay mình giàu lắm\"'!”",
+              "en": "“Xiaoyu, I’m rich today!”"
+            },
+            {
+              "zh": "“有多少钱？”",
+              "vi": "“Cậu có bao nhiêu tiền?”",
+              "en": "“How much do you have?”"
+            },
+            {
+              "zh": "“一百块！走，我们去买东西！”",
+              "vi": "“Một trăm tệ! Đi mua sắm thôi!”",
+              "en": "“A hundred yuan! Let’s go shopping!”"
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 0,
+              "zh": "今天谁过生日？",
+              "py": "Jīntiān shéi guò shēngrì?",
+              "vi": "Hôm nay sinh nhật ai?",
+              "en": "Whose birthday is it?",
+              "options": "姐姐|我|小雨",
+              "answer": 1,
+              "whyVi": "Đáp án là 我.",
+              "whyEn": "The answer is 我.",
+              "optionsEn": "姐姐|我|小雨"
+            },
+            {
+              "evidence": 1,
+              "zh": "谁给我钱？",
+              "py": "Shéi gěi wǒ qián?",
+              "vi": "Ai cho mình tiền?",
+              "en": "Who gave me money?",
+              "options": "姐姐|爸爸|妈妈",
+              "answer": 0,
+              "whyVi": "Đáp án là 姐姐.",
+              "whyEn": "The answer is 姐姐.",
+              "optionsEn": "姐姐|爸爸|妈妈"
+            },
+            {
+              "evidence": 1,
+              "zh": "姐姐给了我多少块钱？",
+              "py": "Jiějie gěi le wǒ duōshao kuài qián?",
+              "vi": "Chị cho mình bao nhiêu tệ?",
+              "en": "How many yuan did my sister give me?",
+              "options": "十|两百|一百",
+              "answer": 2,
+              "whyVi": "Đáp án là 一百.",
+              "whyEn": "The answer is 一百.",
+              "optionsEn": "十|两百|一百"
+            },
+            {
+              "evidence": 2,
+              "zh": "我给谁打电话？",
+              "py": "Wǒ gěi shéi dǎ diànhuà?",
+              "vi": "Mình gọi cho ai?",
+              "en": "Who did I call?",
+              "options": "姐姐|小雨|妈妈",
+              "answer": 1,
+              "whyVi": "Đáp án là 小雨.",
+              "whyEn": "The answer is 小雨.",
+              "optionsEn": "姐姐|小雨|妈妈"
+            },
+            {
+              "evidence": 5,
+              "zh": "我想去做什么？",
+              "py": "Wǒ xiǎng qù zuò shénme?",
+              "vi": "Mình muốn đi làm gì?",
+              "en": "What do I want to do?",
+              "options": "买东西|上班|睡觉",
+              "answer": 0,
+              "whyVi": "Đáp án là 买东西.",
+              "whyEn": "The answer is 买东西.",
+              "optionsEn": "买东西|上班|睡觉"
+            }
+          ]
+        },
+        {
+          "title": "红的还是白的？",
+          "py": "Hóng de háishi bái de?",
+          "name": "Đỏ hay trắng?",
+          "enName": "Red or white?",
+          "theme": "Hỏi giá quần áo",
+          "enTheme": "Clothes shopping",
+          "focus": [
+            "商店",
+            "衣服",
+            "件",
+            "请问",
+            "杯子"
+          ],
+          "pattern": "…的",
+          "tip": "Sau tính từ, 的 thay cho danh từ đã rõ.",
+          "tipEn": "After an adjective, 的 can stand in for an understood noun.",
+          "example": "我喜欢红的。",
+          "exampleVi": "Mình thích cái màu đỏ.",
+          "exampleEn": "I like the red one.",
+          "lines": [
+            {
+              "zh": "商店里有很多漂亮的衣服。",
+              "vi": "Cửa hàng có nhiều quần áo đẹp.",
+              "en": "The shop had lots of pretty clothes."
+            },
+            {
+              "zh": "我喜欢这件红的。",
+              "vi": "Mình thích chiếc màu đỏ này.",
+              "en": "I liked the red one."
+            },
+            {
+              "zh": "“请问，这件多少钱？”",
+              "vi": "“Cho mình hỏi chiếc này bao nhiêu tiền?”",
+              "en": "“Excuse me, how much is this one?”"
+            },
+            {
+              "zh": "“一百二十块。”",
+              "vi": "“Một trăm hai mươi tệ.”",
+              "en": "“A hundred and twenty yuan.”"
+            },
+            {
+              "zh": "“那件白的呢？”",
+              "vi": "“Còn chiếc màu trắng kia?”",
+              "en": "“What about that white one?”"
+            },
+            {
+              "zh": "“两百块。”",
+              "vi": "“Hai trăm tệ.”",
+              "en": "“Two hundred yuan.”"
+            },
+            {
+              "zh": "我对小雨说：“我们去看看杯子吧。”",
+              "vi": "Mình bảo Tiểu Vũ “Đi xem cốc đi.”",
+              "en": "I turned to Xiaoyu. “Let’s look at cups.”"
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 0,
+              "zh": "商店里有很多什么？",
+              "py": "Shāngdiàn lǐ yǒu hěn duō shénme?",
+              "vi": "Cửa hàng có rất nhiều thứ gì?",
+              "en": "What does the shop have plenty of?",
+              "options": "猫|手机|衣服",
+              "answer": 2,
+              "whyVi": "Đáp án là 衣服.",
+              "whyEn": "The answer is 衣服.",
+              "optionsEn": "猫|手机|衣服"
+            },
+            {
+              "evidence": 1,
+              "zh": "我喜欢哪件？",
+              "py": "Wǒ xǐhuan nǎ jiàn?",
+              "vi": "Mình thích chiếc nào?",
+              "en": "Which one do I like?",
+              "options": "白的|红的|黑的",
+              "answer": 1,
+              "whyVi": "Đáp án là 红的.",
+              "whyEn": "The answer is 红的.",
+              "optionsEn": "白的|红的|黑的"
+            },
+            {
+              "evidence": 3,
+              "zh": "红的多少块钱？",
+              "py": "Hóng de duōshao kuài qián?",
+              "vi": "Chiếc đỏ bao nhiêu tệ?",
+              "en": "How many yuan is the red one?",
+              "options": "一百二十|一百|两百",
+              "answer": 0,
+              "whyVi": "Đáp án là 一百二十.",
+              "whyEn": "The answer is 一百二十.",
+              "optionsEn": "一百二十|一百|两百"
+            },
+            {
+              "evidence": 5,
+              "zh": "白的多少块钱？",
+              "py": "Bái de duōshao kuài qián?",
+              "vi": "Chiếc trắng bao nhiêu tệ?",
+              "en": "How many yuan is the white one?",
+              "options": "一百|一百二十|两百",
+              "answer": 2,
+              "whyVi": "Đáp án là 两百.",
+              "whyEn": "The answer is 两百.",
+              "optionsEn": "一百|一百二十|两百"
+            },
+            {
+              "evidence": 6,
+              "zh": "我想去看什么？",
+              "py": "Wǒ xiǎng qù kàn shénme?",
+              "vi": "Tiếp theo mình muốn xem gì?",
+              "en": "What do I want to look at next?",
+              "options": "书|杯子|苹果",
+              "answer": 1,
+              "whyVi": "Đáp án là 杯子.",
+              "whyEn": "The answer is 杯子.",
+              "optionsEn": "书|杯子|苹果"
+            }
+          ]
+        },
+        {
+          "title": "两个杯子",
+          "py": "Liǎng ge bēizi",
+          "name": "Hai chiếc cốc",
+          "enName": "Two cups",
+          "theme": "Mời bạn ăn",
+          "enTheme": "Treating a friend",
+          "focus": [
+            "六",
+            "饭店",
+            "碗",
+            "面"
+          ],
+          "pattern": "请 + người + 吃饭",
+          "tip": "请 ở đây có nghĩa là mời và trả tiền.",
+          "tipEn": "Here 请 means to treat someone to a meal.",
+          "example": "我请你吃饭。",
+          "exampleVi": "Mình mời bạn ăn.",
+          "exampleEn": "Lunch is on me.",
+          "lines": [
+            {
+              "zh": "一个杯子二十块钱。",
+              "vi": "Một chiếc cốc giá hai mươi tệ.",
+              "en": "One cup cost twenty yuan."
+            },
+            {
+              "zh": "我买了两个，一个给我，一个给小雨。",
+              "vi": "Mình mua hai chiếc, một cho mình, một cho Tiểu Vũ.",
+              "en": "I bought two, one for me and one for Xiaoyu."
+            },
+            {
+              "zh": "小雨问：“你还有多少钱？”",
+              "vi": "Tiểu Vũ hỏi “Cậu còn bao nhiêu tiền?”",
+              "en": "Xiaoyu asked, “How much do you have left?”"
+            },
+            {
+              "zh": "“六十块！我请你吃饭！”",
+              "vi": "“Sáu mươi tệ! Mình mời cậu ăn nhé!”",
+              "en": "“Sixty yuan! Lunch is on me!”"
+            },
+            {
+              "zh": "我们去了一家小饭店。",
+              "vi": "Chúng mình vào một quán ăn nhỏ.",
+              "en": "We went to a little restaurant."
+            },
+            {
+              "zh": "两碗面，五十块。",
+              "vi": "Hai bát mì hết năm mươi tệ.",
+              "en": "Two bowls of noodles cost fifty yuan."
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 0,
+              "zh": "一个杯子多少块钱？",
+              "py": "Yí ge bēizi duōshao kuài qián?",
+              "vi": "Một cốc giá bao nhiêu tệ?",
+              "en": "How many yuan is one cup?",
+              "options": "二十|十|五十",
+              "answer": 0,
+              "whyVi": "Đáp án là 二十.",
+              "whyEn": "The answer is 二十.",
+              "optionsEn": "二十|十|五十"
+            },
+            {
+              "evidence": 1,
+              "zh": "我买了几个杯子？",
+              "py": "Wǒ mǎi le jǐ ge bēizi?",
+              "vi": "Mình mua mấy cốc?",
+              "en": "How many cups did I buy?",
+              "options": "三|一|两",
+              "answer": 2,
+              "whyVi": "Đáp án là 两.",
+              "whyEn": "The answer is 两.",
+              "optionsEn": "三|一|两"
+            },
+            {
+              "evidence": 1,
+              "zh": "我给谁买了一个杯子？",
+              "py": "Wǒ gěi shéi mǎi le yí ge bēizi?",
+              "vi": "Ngoài mình ra, mình mua cốc cho ai?",
+              "en": "Who else did I buy a cup for?",
+              "options": "姐姐|小雨|妈妈",
+              "answer": 1,
+              "whyVi": "Đáp án là 小雨.",
+              "whyEn": "The answer is 小雨.",
+              "optionsEn": "姐姐|小雨|妈妈"
+            },
+            {
+              "evidence": 3,
+              "zh": "买了杯子，还有多少块钱？",
+              "py": "Mǎi le bēizi, hái yǒu duōshao kuài qián?",
+              "vi": "Mua cốc xong còn bao nhiêu tệ?",
+              "en": "How many yuan are left after buying cups?",
+              "options": "六十|五十|十",
+              "answer": 0,
+              "whyVi": "Đáp án là 六十.",
+              "whyEn": "The answer is 六十.",
+              "optionsEn": "六十|五十|十"
+            },
+            {
+              "evidence": 5,
+              "zh": "两碗面多少块钱？",
+              "py": "Liǎng wǎn miàn duōshao kuài qián?",
+              "vi": "Hai bát mì hết bao nhiêu tệ?",
+              "en": "How many yuan are two bowls of noodles?",
+              "options": "二十|六十|五十",
+              "answer": 2,
+              "whyVi": "Đáp án là 五十.",
+              "whyEn": "The answer is 五十.",
+              "optionsEn": "二十|六十|五十"
+            }
+          ]
+        },
+        {
+          "title": "还有十块",
+          "py": "Hái yǒu shí kuài",
+          "name": "Vẫn còn mười tệ",
+          "enName": "Ten yuan left",
+          "theme": "Đồ uống và lời mời",
+          "enTheme": "Drinks and invitations",
+          "focus": [
+            "茶",
+            "杯",
+            "过生日",
+            "想了想"
+          ],
+          "pattern": "又…又…",
+          "tip": "Dùng 又 hai lần để kể hai điều cùng đúng.",
+          "tipEn": "Repeat 又 to link two things that are both true.",
+          "example": "我又有杯子，又有茶。",
+          "exampleVi": "Mình có cả cốc lẫn trà.",
+          "exampleEn": "I have both a cup and tea.",
+          "lines": [
+            {
+              "zh": "我还有十块钱。",
+              "vi": "Mình còn mười tệ.",
+              "en": "I still had ten yuan."
+            },
+            {
+              "zh": "“小雨，你想喝什么？”",
+              "vi": "“Tiểu Vũ, cậu muốn uống gì?”",
+              "en": "“Xiaoyu, what would you like to drink?”"
+            },
+            {
+              "zh": "“茶。一杯五块，两杯十块。”",
+              "vi": "“Trà. Một cốc năm tệ, hai cốc mười tệ.”",
+              "en": "“Tea. Five yuan a cup, ten for two.”"
+            },
+            {
+              "zh": "我买了两杯茶。现在我没有钱了。",
+              "vi": "Mình mua hai cốc trà. Giờ mình hết tiền rồi.",
+              "en": "I bought two teas. Now I was broke."
+            },
+            {
+              "zh": "小雨笑了：“今天谁过生日？”",
+              "vi": "Tiểu Vũ cười “Hôm nay sinh nhật ai thế?”",
+              "en": "Xiaoyu laughed. “Whose birthday is it today?”"
+            },
+            {
+              "zh": "“我呀！”",
+              "vi": "“Mình chứ ai!”",
+              "en": "“Mine, of course!”"
+            },
+            {
+              "zh": "“那我怎么又有杯子，又有面，还有茶？”",
+              "vi": "“Thế sao mình lại được cả cốc, cả mì, cả trà thế này?”",
+              "en": "“Then how come I got a cup, noodles AND tea?”"
+            },
+            {
+              "zh": "我想了想：“小雨，你什么时候过生日？”",
+              "vi": "Mình ngẫm nghĩ “Tiểu Vũ này, bao giờ đến sinh nhật cậu?”",
+              "en": "I thought for a moment. “Xiaoyu, when’s your birthday?”"
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 0,
+              "zh": "买茶以前，还有多少块钱？",
+              "py": "Mǎi chá yǐqián, hái yǒu duōshao kuài qián?",
+              "vi": "Trước khi mua trà còn bao nhiêu tệ?",
+              "en": "How many yuan are left before buying tea?",
+              "options": "五|十|二十",
+              "answer": 1,
+              "whyVi": "Đáp án là 十.",
+              "whyEn": "The answer is 十.",
+              "optionsEn": "五|十|二十"
+            },
+            {
+              "evidence": 2,
+              "zh": "小雨想喝什么？",
+              "py": "Xiǎoyǔ xiǎng hē shénme?",
+              "vi": "Tiểu Vũ muốn uống gì?",
+              "en": "What does Xiaoyu want to drink?",
+              "options": "牛奶|水|茶",
+              "answer": 2,
+              "whyVi": "Đáp án là 茶.",
+              "whyEn": "The answer is 茶.",
+              "optionsEn": "牛奶|水|茶"
+            },
+            {
+              "evidence": 2,
+              "zh": "一杯茶多少块钱？",
+              "py": "Yì bēi chá duōshao kuài qián?",
+              "vi": "Một cốc trà bao nhiêu tệ?",
+              "en": "How many yuan is one tea?",
+              "options": "五|十|二十",
+              "answer": 0,
+              "whyVi": "Đáp án là 五.",
+              "whyEn": "The answer is 五.",
+              "optionsEn": "五|十|二十"
+            },
+            {
+              "evidence": 3,
+              "zh": "买了茶，还有钱吗？",
+              "py": "Mǎi le chá, hái yǒu qián ma?",
+              "vi": "Mua trà xong còn tiền không?",
+              "en": "Is there any money left after buying tea?",
+              "options": "有|没有|不知道",
+              "answer": 1,
+              "whyVi": "Đáp án là 没有.",
+              "whyEn": "The answer is 没有.",
+              "optionsEn": "有|没有|不知道"
+            },
+            {
+              "evidence": 7,
+              "zh": "我问小雨什么时候做什么？",
+              "py": "Wǒ wèn Xiǎoyǔ shénme shíhou zuò shénme?",
+              "vi": "Cuối cùng mình hỏi Tiểu Vũ bao giờ làm gì?",
+              "en": "What occasion do I ask Xiaoyu about at the end?",
+              "options": "上班|回家|过生日",
+              "answer": 2,
+              "whyVi": "Đáp án là 过生日.",
+              "whyEn": "The answer is 过生日.",
+              "optionsEn": "上班|回家|过生日"
+            }
+          ]
+        }
+      ]
+    },
+    "tea": {
+      "chapters": [
+        {
+          "title": "桥的那边",
+          "py": "Qiáo de nàbian",
+          "name": "Bên kia cầu",
+          "enName": "Across the bridge",
+          "theme": "Trên đường về",
+          "enTheme": "On the way home",
+          "focus": [
+            "下班",
+            "工作",
+            "每天",
+            "洗",
+            "路上",
+            "桥",
+            "奇怪",
+            "穿",
+            "古代"
+          ],
+          "pattern": "动词 + 着",
+          "tip": "着 sau 穿 diễn tả trạng thái đang mặc.",
+          "tipEn": "着 after 穿 describes what someone has on.",
+          "example": "他穿着红衣服。",
+          "exampleVi": "Ông ấy mặc đồ đỏ.",
+          "exampleEn": "He’s wearing red.",
+          "lines": [
+            {
+              "zh": "晚上九点，我下班了。",
+              "vi": "Chín giờ tối, mình tan làm.",
+              "en": "I got off work at nine that evening."
+            },
+            {
+              "zh": "我在奶茶店工作，每天都要洗很多杯子。",
+              "vi": "Mình làm ở tiệm trà sữa, ngày nào cũng phải rửa rất nhiều cốc.",
+              "en": "I work at a milk tea shop. I wash a lot of cups every day."
+            },
+            {
+              "zh": "回家的路上，我看见了一座小桥。",
+              "vi": "Trên đường về, mình thấy một cây cầu nhỏ.",
+              "en": "On my way home I saw a little bridge."
+            },
+            {
+              "zh": "奇怪，昨天这里还没有桥。",
+              "vi": "Lạ thật, hôm qua chỗ này làm gì có cầu.",
+              "en": "Strange. There wasn’t a bridge here yesterday."
+            },
+            {
+              "zh": "我走过桥，看见了很多红灯笼。",
+              "vi": "Mình bước qua cầu, thấy rất nhiều đèn lồng đỏ.",
+              "en": "I crossed the bridge and saw dozens of red lanterns."
+            },
+            {
+              "zh": "一个穿着古代衣服的男人问我：“姑娘，你找谁？”",
+              "vi": "Một người đàn ông mặc đồ cổ trang hỏi “Cô nương tìm ai?”",
+              "en": "A man dressed in ancient robes asked, “Who are you looking for, miss?”"
+            },
+            {
+              "zh": "我回头一看，桥不见了。",
+              "vi": "Mình quay đầu lại. Cây cầu biến mất rồi.",
+              "en": "I turned around. The bridge was gone."
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 0,
+              "zh": "我几点下班？",
+              "py": "Wǒ jǐ diǎn xiàbān?",
+              "vi": "Mình tan làm lúc mấy giờ?",
+              "en": "When do I get off work?",
+              "options": "八点|九点|十点",
+              "answer": 1,
+              "whyVi": "Đáp án là 九点.",
+              "whyEn": "The answer is 九点.",
+              "optionsEn": "八点|九点|十点"
+            },
+            {
+              "evidence": 1,
+              "zh": "我在哪儿工作？",
+              "py": "Wǒ zài nǎr gōngzuò?",
+              "vi": "Mình làm ở đâu?",
+              "en": "Where do I work?",
+              "options": "奶茶店|书店|车站",
+              "answer": 0,
+              "whyVi": "Đáp án là 奶茶店.",
+              "whyEn": "The answer is 奶茶店.",
+              "optionsEn": "奶茶店|书店|车站"
+            },
+            {
+              "evidence": 1,
+              "zh": "我每天要洗什么？",
+              "py": "Wǒ měitiān yào xǐ shénme?",
+              "vi": "Mỗi ngày mình phải rửa gì?",
+              "en": "What do I wash every day?",
+              "options": "苹果|衣服|杯子",
+              "answer": 2,
+              "whyVi": "Đáp án là 杯子.",
+              "whyEn": "The answer is 杯子.",
+              "optionsEn": "苹果|衣服|杯子"
+            },
+            {
+              "evidence": 2,
+              "zh": "回家的路上，我看见了什么？",
+              "py": "Huí jiā de lùshang, wǒ kànjiàn le shénme?",
+              "vi": "Trên đường về mình thấy gì?",
+              "en": "What did I see on my way home?",
+              "options": "相机|桥|西瓜",
+              "answer": 1,
+              "whyVi": "Đáp án là 桥.",
+              "whyEn": "The answer is 桥.",
+              "optionsEn": "相机|桥|西瓜"
+            },
+            {
+              "evidence": 4,
+              "zh": "灯笼是什么颜色的？",
+              "py": "Dēnglong shì shénme yánsè de?",
+              "vi": "Đèn lồng màu gì?",
+              "en": "What color are the lanterns?",
+              "options": "红|白|黄",
+              "answer": 0,
+              "whyVi": "Đáp án là 红.",
+              "whyEn": "The answer is 红.",
+              "optionsEn": "红|白|黄"
+            }
+          ]
+        },
+        {
+          "title": "怎么回家？",
+          "py": "Zěnme huí jiā?",
+          "name": "Về nhà bằng cách nào?",
+          "enName": "How do I get home?",
+          "theme": "Hỏi đường",
+          "enTheme": "Asking for directions",
+          "focus": [
+            "镜子",
+            "真的",
+            "姓",
+            "前面",
+            "卖",
+            "大家",
+            "分钟",
+            "零",
+            "分"
+          ],
+          "pattern": "去…怎么走？",
+          "tip": "Điền địa điểm sau 去 để hỏi đường.",
+          "tipEn": "Put your destination after 去 to ask for directions.",
+          "example": "去车站怎么走？",
+          "exampleVi": "Đi đến ga thế nào?",
+          "exampleEn": "How do I get to the station?",
+          "lines": [
+            {
+              "zh": "“请问，去车站怎么走？”",
+              "vi": "“Cho hỏi, đi đến nhà ga thì đi đường nào?”",
+              "en": "“Excuse me, how do I get to the station?”"
+            },
+            {
+              "zh": "“车站是什么？”",
+              "vi": "“Nhà ga là gì?”",
+              "en": "“What’s a station?”"
+            },
+            {
+              "zh": "我拿出手机。他看了看，问：“这么小的镜子，多少钱？”",
+              "vi": "Mình lấy điện thoại ra. Ông ấy nhìn rồi hỏi “Cái gương nhỏ thế này giá bao nhiêu?”",
+              "en": "I took out my phone. He looked at it. “How much for that tiny mirror?”"
+            },
+            {
+              "zh": "我这才知道，我真的来到了古代。",
+              "vi": "Lúc ấy mình mới hiểu, mình thực sự đã về thời cổ đại.",
+              "en": "Only then did I realize I’d really traveled back in time."
+            },
+            {
+              "zh": "他说：“我姓王，在前面卖茶。大家都叫我老王。”",
+              "vi": "Ông bảo “Ta họ Vương, bán trà ở phía trước. Mọi người gọi ta là lão Vương.”",
+              "en": "“I’m Wang. I sell tea up ahead. Everyone calls me Old Wang.”"
+            },
+            {
+              "zh": "“你说的桥，每天晚上九点才出来，只等你一分钟。”",
+              "vi": "“Cây cầu cô nói đến tối nào cũng đúng chín giờ mới hiện ra, chỉ đợi cô một phút thôi.”",
+              "en": "“That bridge appears at nine every night. It only waits a minute for you.”"
+            },
+            {
+              "zh": "我看了看手机。九点零二分。",
+              "vi": "Mình nhìn điện thoại. Chín giờ hai phút.",
+              "en": "I checked my phone. Two minutes past nine."
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 0,
+              "zh": "我问怎么去哪里？",
+              "py": "Wǒ wèn zěnme qù nǎli?",
+              "vi": "Mình hỏi đường đến đâu?",
+              "en": "Where do I ask for directions to?",
+              "options": "茶店|书店|车站",
+              "answer": 2,
+              "whyVi": "Đáp án là 车站.",
+              "whyEn": "The answer is 车站.",
+              "optionsEn": "茶店|书店|车站"
+            },
+            {
+              "evidence": 2,
+              "zh": "他觉得手机是什么？",
+              "py": "Tā juéde shǒujī shì shénme?",
+              "vi": "Ông ấy tưởng điện thoại là gì?",
+              "en": "What does he mistake the phone for?",
+              "options": "镜子|相机|书",
+              "answer": 0,
+              "whyVi": "Đáp án là 镜子.",
+              "whyEn": "The answer is 镜子.",
+              "optionsEn": "镜子|相机|书"
+            },
+            {
+              "evidence": 4,
+              "zh": "他姓什么？",
+              "py": "Tā xìng shénme?",
+              "vi": "Ông ấy họ gì?",
+              "en": "What is his surname?",
+              "options": "李|王|张",
+              "answer": 1,
+              "whyVi": "Đáp án là 王.",
+              "whyEn": "The answer is 王.",
+              "optionsEn": "李|王|张"
+            },
+            {
+              "evidence": 4,
+              "zh": "老王卖什么？",
+              "py": "Lǎo Wáng mài shénme?",
+              "vi": "Lão Vương bán gì?",
+              "en": "What does Old Wang sell?",
+              "options": "牛奶|苹果|茶",
+              "answer": 2,
+              "whyVi": "Đáp án là 茶.",
+              "whyEn": "The answer is 茶.",
+              "optionsEn": "牛奶|苹果|茶"
+            },
+            {
+              "evidence": 5,
+              "zh": "桥等我几分钟？",
+              "py": "Qiáo děng wǒ jǐ fēnzhōng?",
+              "vi": "Cầu đợi mình mấy phút?",
+              "en": "How many minutes does the bridge wait?",
+              "options": "一|两|五",
+              "answer": 0,
+              "whyVi": "Đáp án là 一.",
+              "whyEn": "The answer is 一.",
+              "optionsEn": "一|两|五"
+            }
+          ]
+        },
+        {
+          "title": "第一杯奶茶",
+          "py": "Dì yī bēi nǎichá",
+          "name": "Cốc trà sữa đầu tiên",
+          "enName": "The first milk tea",
+          "theme": "Pha trà và hỏi ý kiến",
+          "enTheme": "Making tea and asking opinions",
+          "focus": [
+            "茶店",
+            "准备",
+            "热",
+            "牛奶",
+            "放进",
+            "觉得",
+            "怎么样",
+            "再"
+          ],
+          "pattern": "再 + động từ",
+          "tip": "再 diễn tả việc muốn làm thêm một lần.",
+          "tipEn": "再 asks for a repeat or one more.",
+          "example": "再给我一杯吧。",
+          "exampleVi": "Cho tôi thêm một cốc nhé.",
+          "exampleEn": "One more cup, please.",
+          "lines": [
+            {
+              "zh": "第二天早上，我到老王的茶店帮忙。",
+              "vi": "Sáng hôm sau, mình đến quán trà của lão Vương phụ việc.",
+              "en": "The next morning I went to help at Old Wang’s tea shop."
+            },
+            {
+              "zh": "他准备了热茶，我拿来了牛奶。",
+              "vi": "Ông chuẩn bị trà nóng, mình mang sữa bò tới.",
+              "en": "He prepared hot tea and I brought some milk."
+            },
+            {
+              "zh": "我把牛奶放进茶里，请他喝了一口。",
+              "vi": "Mình cho sữa vào trà rồi mời ông uống thử một ngụm.",
+              "en": "I added milk to the tea and offered him a sip."
+            },
+            {
+              "zh": "“你觉得怎么样？”",
+              "vi": "“Ông thấy thế nào?”",
+              "en": "“What do you think?”"
+            },
+            {
+              "zh": "他没说话，又喝了一口。",
+              "vi": "Ông chẳng nói gì, lại uống thêm một ngụm.",
+              "en": "He said nothing and took another sip."
+            },
+            {
+              "zh": "我又问了一次。他说：“不知道。再给我一杯吧。”",
+              "vi": "Mình hỏi lại. Ông nói “Chưa biết. Cho ta thêm cốc nữa đi.”",
+              "en": "I asked again. “Hard to say. Give me another cup.”"
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 0,
+              "zh": "我什么时候去帮忙？",
+              "py": "Wǒ shénme shíhou qù bāngmáng?",
+              "vi": "Mình đến phụ vào buổi nào?",
+              "en": "When did I go to help?",
+              "options": "下午|早上|晚上",
+              "answer": 1,
+              "whyVi": "Đáp án là 早上.",
+              "whyEn": "The answer is 早上.",
+              "optionsEn": "下午|早上|晚上"
+            },
+            {
+              "evidence": 0,
+              "zh": "我去帮谁？",
+              "py": "Wǒ qù bāng shéi?",
+              "vi": "Mình đến giúp ai?",
+              "en": "Who did I go to help?",
+              "options": "客人|姐姐|老王",
+              "answer": 2,
+              "whyVi": "Đáp án là 老王.",
+              "whyEn": "The answer is 老王.",
+              "optionsEn": "客人|姐姐|老王"
+            },
+            {
+              "evidence": 1,
+              "zh": "谁准备了热茶？",
+              "py": "Shéi zhǔnbèi le rè chá?",
+              "vi": "Ai chuẩn bị trà nóng?",
+              "en": "Who prepared the hot tea?",
+              "options": "老王|我|客人",
+              "answer": 0,
+              "whyVi": "Đáp án là 老王.",
+              "whyEn": "The answer is 老王.",
+              "optionsEn": "老王|我|客人"
+            },
+            {
+              "evidence": 2,
+              "zh": "我把什么放进茶里？",
+              "py": "Wǒ bǎ shénme fàng jìn chá lǐ?",
+              "vi": "Mình cho gì vào trà?",
+              "en": "What did I put in the tea?",
+              "options": "水|牛奶|苹果",
+              "answer": 1,
+              "whyVi": "Đáp án là 牛奶.",
+              "whyEn": "The answer is 牛奶.",
+              "optionsEn": "水|牛奶|苹果"
+            },
+            {
+              "evidence": 5,
+              "zh": "老王还想要什么？",
+              "py": "Lǎo Wáng hái xiǎng yào shénme?",
+              "vi": "Lão Vương còn muốn gì?",
+              "en": "What does Old Wang want next?",
+              "options": "镜子|手机|一杯奶茶",
+              "answer": 2,
+              "whyVi": "Đáp án là 一杯奶茶.",
+              "whyEn": "The answer is 一杯奶茶.",
+              "optionsEn": "镜子|手机|一杯奶茶"
+            }
+          ]
+        },
+        {
+          "title": "便宜一点儿",
+          "py": "Piányi yìdiǎnr",
+          "name": "Bớt một chút đi",
+          "enName": "A little cheaper",
+          "theme": "Mặc cả",
+          "enTheme": "Bargaining",
+          "focus": [
+            "开始",
+            "奶茶",
+            "第一",
+            "客人",
+            "文",
+            "太",
+            "贵",
+            "便宜"
+          ],
+          "pattern": "太…了",
+          "tip": "Đặt tính từ giữa 太 và 了 để nhấn mạnh.",
+          "tipEn": "Put an adjective between 太 and 了 for emphasis.",
+          "example": "太贵了！",
+          "exampleVi": "Đắt quá\"'!",
+          "exampleEn": "That’s too expensive!",
+          "lines": [
+            {
+              "zh": "下午，我们开始卖奶茶。",
+              "vi": "Buổi chiều, chúng mình bắt đầu bán trà sữa.",
+              "en": "That afternoon we started selling milk tea."
+            },
+            {
+              "zh": "第一位客人问：“一杯多少钱？”",
+              "vi": "Vị khách đầu tiên hỏi “Một cốc bao nhiêu tiền?”",
+              "en": "Our first customer asked, “How much for one cup?”"
+            },
+            {
+              "zh": "“三文钱。”",
+              "vi": "“Ba đồng.”",
+              "en": "“Three coins.”"
+            },
+            {
+              "zh": "“太贵了！便宜一点儿吧！”",
+              "vi": "“Đắt quá! Bớt một chút đi!”",
+              "en": "“Too expensive! Can you make it a little cheaper?”"
+            },
+            {
+              "zh": "老王说：“好，两杯五文钱。”",
+              "vi": "Lão Vương bảo “Được, hai cốc năm đồng.”",
+              "en": "Old Wang said, “All right. Two cups for five coins.”"
+            },
+            {
+              "zh": "那位客人回头问：“谁想和我一起买？”",
+              "vi": "Vị khách quay ra hỏi “Ai muốn mua chung với tôi không?”",
+              "en": "The customer turned around. “Who wants to go halves?”"
+            },
+            {
+              "zh": "我听见十个人一起说：“我！”",
+              "vi": "Mình nghe mười người đồng thanh “Tôi!”",
+              "en": "Ten people called out at once. “Me!”"
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 0,
+              "zh": "我们什么时候开始卖奶茶？",
+              "py": "Wǒmen shénme shíhou kāishǐ mài nǎichá?",
+              "vi": "Chúng mình bắt đầu bán trà sữa vào buổi nào?",
+              "en": "When did we start selling milk tea?",
+              "options": "下午|早上|晚上",
+              "answer": 0,
+              "whyVi": "Đáp án là 下午.",
+              "whyEn": "The answer is 下午.",
+              "optionsEn": "下午|早上|晚上"
+            },
+            {
+              "evidence": 2,
+              "zh": "一杯奶茶几文钱？",
+              "py": "Yì bēi nǎichá jǐ wén qián?",
+              "vi": "Một cốc trà sữa mấy đồng?",
+              "en": "How many coins for one milk tea?",
+              "options": "五|三|两",
+              "answer": 1,
+              "whyVi": "Đáp án là 三.",
+              "whyEn": "The answer is 三.",
+              "optionsEn": "五|三|两"
+            },
+            {
+              "evidence": 3,
+              "zh": "客人觉得奶茶怎么样？",
+              "py": "Kèrén juéde nǎichá zěnmeyàng?",
+              "vi": "Khách thấy giá trà sữa thế nào?",
+              "en": "What does the customer think of the price?",
+              "options": "便宜|不知道|太贵了",
+              "answer": 2,
+              "whyVi": "Đáp án là 太贵了.",
+              "whyEn": "The answer is 太贵了.",
+              "optionsEn": "便宜|不知道|太贵了"
+            },
+            {
+              "evidence": 4,
+              "zh": "两杯奶茶几文钱？",
+              "py": "Liǎng bēi nǎichá jǐ wén qián?",
+              "vi": "Hai cốc giá mấy đồng?",
+              "en": "How many coins for two milk teas?",
+              "options": "五|六|三",
+              "answer": 0,
+              "whyVi": "Đáp án là 五.",
+              "whyEn": "The answer is 五.",
+              "optionsEn": "五|六|三"
+            },
+            {
+              "evidence": 6,
+              "zh": "几个人一起说“我”？",
+              "py": "Jǐ ge rén yìqǐ shuō “wǒ”?",
+              "vi": "Mấy người cùng nói “Tôi”?",
+              "en": "How many people called out at once?",
+              "options": "五|十|两",
+              "answer": 1,
+              "whyVi": "Đáp án là 十.",
+              "whyEn": "The answer is 十.",
+              "optionsEn": "五|十|两"
+            }
+          ]
+        },
+        {
+          "title": "九点以前",
+          "py": "Jiǔ diǎn yǐqián",
+          "name": "Trước chín giờ",
+          "enName": "Before nine",
+          "theme": "Giờ giấc và công việc",
+          "enTheme": "Time and work",
+          "focus": [
+            "河边",
+            "过去",
+            "上班",
+            "面前",
+            "这次",
+            "时间"
+          ],
+          "pattern": "有时间 + động từ",
+          "tip": "Dùng 有时间 để nói có thời gian làm gì.",
+          "tipEn": "Use 有时间 to say you have time to do something.",
+          "example": "你有时间洗杯子吗？",
+          "exampleVi": "Bạn có thời gian rửa cốc không?",
+          "exampleEn": "Do you have time to wash the cups?",
+          "lines": [
+            {
+              "zh": "晚上八点五十九分，我跑到了河边。",
+              "vi": "Tám giờ năm mươi chín phút tối, mình chạy tới bờ sông.",
+              "en": "At 8:59 that evening I ran to the river."
+            },
+            {
+              "zh": "老王也来了，手里拿着两个杯子。",
+              "vi": "Lão Vương cũng đến, tay cầm hai chiếc cốc.",
+              "en": "Old Wang came too, carrying two cups."
+            },
+            {
+              "zh": "“老王，你也想去我家吗？”",
+              "vi": "“Lão Vương, ông cũng muốn đến nhà cháu à?”",
+              "en": "“Old Wang, do you want to come home with me?”"
+            },
+            {
+              "zh": "“不是。你忘了洗杯子。”",
+              "vi": "“Không. Cô quên rửa cốc.”",
+              "en": "“No. You forgot to wash the cups.”"
+            },
+            {
+              "zh": "九点了，桥出来了。我马上跑了过去。",
+              "vi": "Đúng chín giờ, cầu hiện ra. Mình chạy qua ngay.",
+              "en": "At nine the bridge appeared. I ran straight across."
+            },
+            {
+              "zh": "第二天，我去上班。店里来了一个新客人。",
+              "vi": "Hôm sau mình đi làm. Quán có một vị khách mới.",
+              "en": "The next day at work, a new customer walked in."
+            },
+            {
+              "zh": "他把两个杯子放在我面前。",
+              "vi": "Ông đặt hai chiếc cốc xuống trước mặt mình.",
+              "en": "He put two cups down in front of me."
+            },
+            {
+              "zh": "“姑娘，这次你有时间洗了吗？”",
+              "vi": "“Cô nương, lần này có thời gian rửa chưa?”",
+              "en": "“Miss, do you have time to wash these now?”"
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 0,
+              "zh": "我跑到了哪儿？",
+              "py": "Wǒ pǎo dào le nǎr?",
+              "vi": "Mình chạy đến đâu?",
+              "en": "Where did I run to?",
+              "options": "车站|茶店|河边",
+              "answer": 2,
+              "whyVi": "Đáp án là 河边.",
+              "whyEn": "The answer is 河边.",
+              "optionsEn": "车站|茶店|河边"
+            },
+            {
+              "evidence": 1,
+              "zh": "老王拿着几个杯子？",
+              "py": "Lǎo Wáng ná zhe jǐ ge bēizi?",
+              "vi": "Lão Vương cầm mấy cốc?",
+              "en": "How many cups is Old Wang holding?",
+              "options": "一|两|三",
+              "answer": 1,
+              "whyVi": "Đáp án là 两.",
+              "whyEn": "The answer is 两.",
+              "optionsEn": "一|两|三"
+            },
+            {
+              "evidence": 3,
+              "zh": "我忘了做什么？",
+              "py": "Wǒ wàng le zuò shénme?",
+              "vi": "Mình quên làm gì?",
+              "en": "What did I forget to do?",
+              "options": "洗杯子|买东西|吃饭",
+              "answer": 0,
+              "whyVi": "Đáp án là 洗杯子.",
+              "whyEn": "The answer is 洗杯子.",
+              "optionsEn": "洗杯子|买东西|吃饭"
+            },
+            {
+              "evidence": 4,
+              "zh": "桥几点出来？",
+              "py": "Qiáo jǐ diǎn chūlai?",
+              "vi": "Cầu xuất hiện lúc mấy giờ?",
+              "en": "When does the bridge appear?",
+              "options": "八点|十点|九点",
+              "answer": 2,
+              "whyVi": "Đáp án là 九点.",
+              "whyEn": "The answer is 九点.",
+              "optionsEn": "八点|十点|九点"
+            },
+            {
+              "evidence": 6,
+              "zh": "客人把什么放在我面前？",
+              "py": "Kèrén bǎ shénme fàng zài wǒ miànqián?",
+              "vi": "Khách đặt gì trước mặt mình?",
+              "en": "What did the customer put in front of me?",
+              "options": "手机|杯子|钱",
+              "answer": 1,
+              "whyVi": "Đáp án là 杯子.",
+              "whyEn": "The answer is 杯子.",
+              "optionsEn": "手机|杯子|钱"
+            }
+          ]
+        }
+      ]
+    },
+    "race": {
+      "chapters": [
+        {
+          "title": "六十八岁",
+          "py": "Liùshíbā suì",
+          "name": "Sáu mươi tám tuổi",
+          "enName": "Sixty-eight",
+          "theme": "Gia đình và cuộc thi",
+          "enTheme": "Family and the race",
+          "focus": [
+            "爷爷",
+            "岁",
+            "跑步",
+            "比赛",
+            "最后",
+            "名"
+          ],
+          "pattern": "越来越",
+          "tip": "Đọc câu dẫn chứng trong chương để hiểu mẫu câu.",
+          "tipEn": "Read the evidence line in the chapter to see the pattern.",
+          "example": "爷爷今年六十八岁，最近每天早上都去跑步。",
+          "exampleVi": "Ông năm nay sáu mươi tám tuổi, gần đây sáng nào cũng đi chạy bộ.",
+          "exampleEn": "Grandpa is sixty-eight. Lately he goes running every morning.",
+          "lines": [
+            {
+              "zh": "爷爷今年六十八岁，最近每天早上都去跑步。",
+              "vi": "Ông năm nay sáu mươi tám tuổi, gần đây sáng nào cũng đi chạy bộ.",
+              "en": "Grandpa is sixty-eight. Lately he goes running every morning."
+            },
+            {
+              "zh": "星期天，他要参加学校的比赛。",
+              "vi": "Chủ nhật, ông sẽ tham gia cuộc thi của trường.",
+              "en": "On Sunday he will join the school race."
+            },
+            {
+              "zh": "“爷爷，您想跑第一吗？”",
+              "vi": "“Ông ơi, ông muốn chạy về nhất không?”",
+              "en": "“Grandpa, do you want to finish first?”"
+            },
+            {
+              "zh": "“我想跑最后一名。”",
+              "vi": "“Ông muốn chạy về cuối.”",
+              "en": "“I want to finish last.”"
+            },
+            {
+              "zh": "我以为他在开玩笑。可是，他很认真。",
+              "vi": "Mình tưởng ông đùa. Nhưng ông rất nghiêm túc.",
+              "en": "I thought he was joking. But he was serious."
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 0,
+              "zh": "爷爷今年几岁？",
+              "py": "Yéye jīnnián jǐ suì?",
+              "vi": "Ông bao nhiêu tuổi?",
+              "en": "How old is Grandpa?",
+              "options": "六十|六十八|八十",
+              "answer": 1,
+              "whyVi": "Đáp án là 六十八.",
+              "whyEn": "The answer is 六十八.",
+              "optionsEn": "六十|六十八|八十"
+            },
+            {
+              "evidence": 0,
+              "zh": "爷爷什么时候去跑步？",
+              "py": "Yéye shénme shíhou qù pǎobù?",
+              "vi": "Ông chạy bộ vào buổi nào?",
+              "en": "When does Grandpa run?",
+              "options": "早上|下午|晚上",
+              "answer": 0,
+              "whyVi": "Đáp án là 早上.",
+              "whyEn": "The answer is 早上.",
+              "optionsEn": "早上|下午|晚上"
+            },
+            {
+              "evidence": 1,
+              "zh": "比赛是星期几？",
+              "py": "Bǐsài shì xīngqī jǐ?",
+              "vi": "Cuộc thi vào thứ mấy?",
+              "en": "What day is the race?",
+              "options": "星期五|星期一|星期天",
+              "answer": 2,
+              "whyVi": "Đáp án là 星期天.",
+              "whyEn": "The answer is 星期天.",
+              "optionsEn": "星期五|星期一|星期天"
+            },
+            {
+              "evidence": 3,
+              "zh": "爷爷想跑第几名？",
+              "py": "Yéye xiǎng pǎo dì jǐ míng?",
+              "vi": "Ông muốn về hạng nào?",
+              "en": "Where does Grandpa want to finish?",
+              "options": "第一|最后|第二",
+              "answer": 1,
+              "whyVi": "Đáp án là 最后.",
+              "whyEn": "The answer is 最后.",
+              "optionsEn": "第一|最后|第二"
+            },
+            {
+              "evidence": 4,
+              "zh": "爷爷在开玩笑吗？",
+              "py": "Yéye zài kāi wánxiào ma?",
+              "vi": "Ông có đùa không?",
+              "en": "Is Grandpa joking?",
+              "options": "不是|是|不知道",
+              "answer": 0,
+              "whyVi": "Đáp án là 不是.",
+              "whyEn": "The answer is 不是.",
+              "optionsEn": "不是|是|不知道"
+            }
+          ]
+        },
+        {
+          "title": "体育课",
+          "py": "Tǐyùkè",
+          "name": "Giờ thể dục",
+          "enName": "PE class",
+          "theme": "Kỷ niệm tuổi nhỏ",
+          "enTheme": "A childhood memory",
+          "focus": [
+            "小时候",
+            "怕",
+            "体育课",
+            "越来越",
+            "一边",
+            "故事"
+          ],
+          "pattern": "一边…一边…",
+          "tip": "Đọc câu dẫn chứng trong chương để hiểu mẫu câu.",
+          "tipEn": "Read the evidence line in the chapter to see the pattern.",
+          "example": "小时候，我最怕上体育课。",
+          "exampleVi": "Hồi nhỏ, mình sợ nhất giờ thể dục.",
+          "exampleEn": "When I was little, PE was the class I dreaded most.",
+          "lines": [
+            {
+              "zh": "小时候，我最怕上体育课。",
+              "vi": "Hồi nhỏ, mình sợ nhất giờ thể dục.",
+              "en": "When I was little, PE was the class I dreaded most."
+            },
+            {
+              "zh": "别的同学都跑完了，我还在后面。",
+              "vi": "Các bạn đã chạy xong, mình vẫn ở phía sau.",
+              "en": "The other classmates had finished, and I was still behind."
+            },
+            {
+              "zh": "大家站在那儿等我，我的脸越来越红。",
+              "vi": "Mọi người đứng đó đợi mình, mặt mình càng lúc càng đỏ.",
+              "en": "Everyone stood there waiting for me, and my face grew redder and redder."
+            },
+            {
+              "zh": "只有爷爷一边陪我跑，一边给我讲故事。",
+              "vi": "Chỉ có ông vừa chạy cùng mình, vừa kể chuyện.",
+              "en": "Only Grandpa ran with me and told me stories."
+            },
+            {
+              "zh": "每次跑到学校门口，故事就讲完了。",
+              "vi": "Mỗi lần chạy tới cổng trường thì câu chuyện vừa hết.",
+              "en": "Each time we reached the school gate, the story ended."
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 0,
+              "zh": "我小时候最怕上什么课？",
+              "py": "Wǒ xiǎo shíhou zuì pà shàng shénme kè?",
+              "vi": "Hồi nhỏ mình sợ nhất môn gì?",
+              "en": "Which class did I dread most?",
+              "options": "汉语课|音乐课|体育课",
+              "answer": 2,
+              "whyVi": "Đáp án là 体育课.",
+              "whyEn": "The answer is 体育课.",
+              "optionsEn": "汉语课|音乐课|体育课"
+            },
+            {
+              "evidence": 1,
+              "zh": "同学都跑完了，我在哪儿？",
+              "py": "Tóngxué dōu pǎo wán le, wǒ zài nǎr?",
+              "vi": "Khi các bạn chạy xong, mình ở đâu?",
+              "en": "Where was I when my classmates finished?",
+              "options": "前面|后面|家",
+              "answer": 1,
+              "whyVi": "Đáp án là 后面.",
+              "whyEn": "The answer is 后面.",
+              "optionsEn": "前面|后面|家"
+            },
+            {
+              "evidence": 2,
+              "zh": "我的脸怎么样了？",
+              "py": "Wǒ de liǎn zěnmeyàng le?",
+              "vi": "Mặt mình thay đổi thế nào?",
+              "en": "What happened to my face?",
+              "options": "越来越红|越来越白|一样",
+              "answer": 0,
+              "whyVi": "Đáp án là 越来越红.",
+              "whyEn": "The answer is 越来越红.",
+              "optionsEn": "越来越红|越来越白|一样"
+            },
+            {
+              "evidence": 3,
+              "zh": "谁陪我跑？",
+              "py": "Shéi péi wǒ pǎo?",
+              "vi": "Ai chạy cùng mình?",
+              "en": "Who ran beside me?",
+              "options": "老师|妈妈|爷爷",
+              "answer": 2,
+              "whyVi": "Đáp án là 爷爷.",
+              "whyEn": "The answer is 爷爷.",
+              "optionsEn": "老师|妈妈|爷爷"
+            },
+            {
+              "evidence": 4,
+              "zh": "跑到哪儿，故事就讲完了？",
+              "py": "Pǎo dào nǎr, gùshi jiù jiǎng wán le?",
+              "vi": "Chạy tới đâu thì chuyện vừa hết?",
+              "en": "Where did each story end?",
+              "options": "车站|学校门口|书店",
+              "answer": 1,
+              "whyVi": "Đáp án là 学校门口.",
+              "whyEn": "The answer is 学校门口.",
+              "optionsEn": "车站|学校门口|书店"
+            }
+          ]
+        },
+        {
+          "title": "比赛那天",
+          "py": "Bǐsài nà tiān",
+          "name": "Ngày thi đấu",
+          "enName": "Race day",
+          "theme": "Giúp bạn đang dừng lại",
+          "enTheme": "Helping someone who stops",
+          "focus": [
+            "一半",
+            "突然",
+            "慢",
+            "停",
+            "男孩"
+          ],
+          "pattern": "越来越",
+          "tip": "Đọc câu dẫn chứng trong chương để hiểu mẫu câu.",
+          "tipEn": "Read the evidence line in the chapter to see the pattern.",
+          "example": "比赛那天，我和爷爷一起跑。",
+          "exampleVi": "Ngày thi, mình và ông cùng chạy.",
+          "exampleEn": "On race day, Grandpa and I ran together.",
+          "lines": [
+            {
+              "zh": "比赛那天，我和爷爷一起跑。",
+              "vi": "Ngày thi, mình và ông cùng chạy.",
+              "en": "On race day, Grandpa and I ran together."
+            },
+            {
+              "zh": "刚开始，他跑在我前面。",
+              "vi": "Lúc đầu, ông chạy phía trước mình.",
+              "en": "At first, he ran ahead of me."
+            },
+            {
+              "zh": "跑了一半，他突然慢了下来。",
+              "vi": "Chạy được nửa đường, ông bỗng chậm lại.",
+              "en": "Halfway through, he suddenly slowed down."
+            },
+            {
+              "zh": "我回头一看，一个穿白衣服的男孩停了下来。",
+              "vi": "Mình ngoảnh lại, một cậu bé mặc áo trắng đã dừng lại.",
+              "en": "I looked back. A boy in a white shirt had stopped."
+            },
+            {
+              "zh": "他小声说：“我不想跑了。大家都在等我。”",
+              "vi": "Cậu nói nhỏ: “Em không muốn chạy nữa. Mọi người đang đợi em.”",
+              "en": "He said quietly, “I don’t want to run anymore. Everyone is waiting for me.”"
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 0,
+              "zh": "我和谁一起跑？",
+              "py": "Wǒ hé shéi yìqǐ pǎo?",
+              "vi": "Mình chạy với ai?",
+              "en": "Who ran with me?",
+              "options": "爷爷|老师|姐姐",
+              "answer": 0,
+              "whyVi": "Đáp án là 爷爷.",
+              "whyEn": "The answer is 爷爷.",
+              "optionsEn": "爷爷|老师|姐姐"
+            },
+            {
+              "evidence": 1,
+              "zh": "刚开始，谁在前面？",
+              "py": "Gāng kāishǐ, shéi zài qiánmian?",
+              "vi": "Ban đầu ai chạy trước trong hai ông cháu?",
+              "en": "Which of us was ahead at first?",
+              "options": "我|爷爷|不知道",
+              "answer": 1,
+              "whyVi": "Đáp án là 爷爷.",
+              "whyEn": "The answer is 爷爷.",
+              "optionsEn": "我|爷爷|不知道"
+            },
+            {
+              "evidence": 2,
+              "zh": "爷爷什么时候慢了下来？",
+              "py": "Yéye shénme shíhou màn le xiàlai?",
+              "vi": "Ông chậm lại lúc nào?",
+              "en": "When did Grandpa slow down?",
+              "options": "刚开始|到了终点|跑了一半",
+              "answer": 2,
+              "whyVi": "Đáp án là 跑了一半.",
+              "whyEn": "The answer is 跑了一半.",
+              "optionsEn": "刚开始|到了终点|跑了一半"
+            },
+            {
+              "evidence": 3,
+              "zh": "男孩穿什么颜色的衣服？",
+              "py": "Nánhái chuān shénme yánsè de yīfu?",
+              "vi": "Cậu bé mặc áo màu gì?",
+              "en": "What color was the boy’s shirt?",
+              "options": "白|红|黑",
+              "answer": 0,
+              "whyVi": "Đáp án là 白.",
+              "whyEn": "The answer is 白.",
+              "optionsEn": "白|红|黑"
+            },
+            {
+              "evidence": 4,
+              "zh": "男孩为什么不想跑了？",
+              "py": "Nánhái wèishénme bù xiǎng pǎo le?",
+              "vi": "Vì sao cậu bé không muốn chạy nữa?",
+              "en": "Why did the boy want to stop?",
+              "options": "下雨了|大家在等他|他想回家",
+              "answer": 1,
+              "whyVi": "Đáp án là 大家在等他.",
+              "whyEn": "The answer is 大家在等他.",
+              "optionsEn": "下雨了|大家在等他|他想回家"
+            }
+          ]
+        },
+        {
+          "title": "小猫的故事",
+          "py": "Xiǎo māo de gùshi",
+          "name": "Chuyện chú mèo",
+          "enName": "The kitten story",
+          "theme": "Nghe chuyện và chạy tiếp",
+          "enTheme": "Listening and running again",
+          "focus": [
+            "听",
+            "以前",
+            "特别",
+            "起来",
+            "着急"
+          ],
+          "pattern": "越来越",
+          "tip": "Đọc câu dẫn chứng trong chương để hiểu mẫu câu.",
+          "tipEn": "Read the evidence line in the chapter to see the pattern.",
+          "example": "爷爷走到他身边，问他喜欢听什么故事。",
+          "exampleVi": "Ông bước đến bên cậu, hỏi cậu thích nghe chuyện gì.",
+          "exampleEn": "Grandpa walked over and asked what stories he liked.",
+          "lines": [
+            {
+              "zh": "爷爷走到他身边，问他喜欢听什么故事。",
+              "vi": "Ông bước đến bên cậu, hỏi cậu thích nghe chuyện gì.",
+              "en": "Grandpa walked over and asked what stories he liked."
+            },
+            {
+              "zh": "“我喜欢听小猫的故事。”",
+              "vi": "“Em thích nghe chuyện mèo con.”",
+              "en": "“I like stories about kittens.”"
+            },
+            {
+              "zh": "“好。以前有一只猫，它特别喜欢吃西瓜。”",
+              "vi": "“Được. Ngày xưa có một chú mèo, nó đặc biệt thích ăn dưa hấu.”",
+              "en": "“All right. Once there was a cat that especially loved watermelon.”"
+            },
+            {
+              "zh": "男孩笑了。他一边听，一边慢慢地跑了起来。",
+              "vi": "Cậu bé cười. Cậu vừa nghe, vừa từ từ chạy tiếp.",
+              "en": "The boy smiled. Listening, he slowly started running again."
+            },
+            {
+              "zh": "我有点儿着急。爷爷的故事，我都听过。",
+              "vi": "Mình hơi sốt ruột. Chuyện của ông, mình đều đã nghe rồi.",
+              "en": "I was a little anxious. I had already heard all of Grandpa’s stories."
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 0,
+              "zh": "爷爷走到谁的身边？",
+              "py": "Yéye zǒu dào shéi de shēnbiān?",
+              "vi": "Ông bước đến bên ai?",
+              "en": "Who did Grandpa approach?",
+              "options": "老师|我|男孩",
+              "answer": 2,
+              "whyVi": "Đáp án là 男孩.",
+              "whyEn": "The answer is 男孩.",
+              "optionsEn": "老师|我|男孩"
+            },
+            {
+              "evidence": 1,
+              "zh": "男孩喜欢听什么故事？",
+              "py": "Nánhái xǐhuan tīng shénme gùshi?",
+              "vi": "Cậu bé thích nghe chuyện về con gì?",
+              "en": "Which animal does the boy like stories about?",
+              "options": "猫|兔|仓鼠",
+              "answer": 0,
+              "whyVi": "Đáp án là 猫.",
+              "whyEn": "The answer is 猫.",
+              "optionsEn": "猫|兔|仓鼠"
+            },
+            {
+              "evidence": 2,
+              "zh": "猫特别喜欢吃什么？",
+              "py": "Māo tèbié xǐhuan chī shénme?",
+              "vi": "Mèo đặc biệt thích ăn gì?",
+              "en": "What does the cat love eating?",
+              "options": "苹果|西瓜|面",
+              "answer": 1,
+              "whyVi": "Đáp án là 西瓜.",
+              "whyEn": "The answer is 西瓜.",
+              "optionsEn": "苹果|西瓜|面"
+            },
+            {
+              "evidence": 3,
+              "zh": "男孩听了故事，又开始做什么？",
+              "py": "Nánhái tīng le gùshi, yòu kāishǐ zuò shénme?",
+              "vi": "Nghe chuyện rồi cậu bé lại làm gì?",
+              "en": "What did the boy start doing again?",
+              "options": "吃饭|睡觉|跑步",
+              "answer": 2,
+              "whyVi": "Đáp án là 跑步.",
+              "whyEn": "The answer is 跑步.",
+              "optionsEn": "吃饭|睡觉|跑步"
+            },
+            {
+              "evidence": 4,
+              "zh": "我听过爷爷的故事吗？",
+              "py": "Wǒ tīng guo yéye de gùshi ma?",
+              "vi": "Mình từng nghe chuyện của ông chưa?",
+              "en": "Have I heard Grandpa’s stories before?",
+              "options": "听过|没听过|不知道",
+              "answer": 0,
+              "whyVi": "Đáp án là 听过.",
+              "whyEn": "The answer is 听过.",
+              "optionsEn": "听过|没听过|不知道"
+            }
+          ]
+        },
+        {
+          "title": "最后一名",
+          "py": "Zuìhòu yì míng",
+          "name": "Người về cuối",
+          "enName": "Last place",
+          "theme": "Hiểu vì sao ông về cuối",
+          "enTheme": "Why Grandpa finishes last",
+          "focus": [
+            "终点",
+            "后来",
+            "终于",
+            "明白",
+            "只要"
+          ],
+          "pattern": "只要…就…",
+          "tip": "Đọc câu dẫn chứng trong chương để hiểu mẫu câu.",
+          "tipEn": "Read the evidence line in the chapter to see the pattern.",
+          "example": "快到终点的时候，男孩问：“后来呢？”",
+          "exampleVi": "Gần tới đích, cậu bé hỏi: “Rồi sao nữa?”",
+          "exampleEn": "Near the finish, the boy asked, “What happened next?”",
+          "lines": [
+            {
+              "zh": "快到终点的时候，男孩问：“后来呢？”",
+              "vi": "Gần tới đích, cậu bé hỏi: “Rồi sao nữa?”",
+              "en": "Near the finish, the boy asked, “What happened next?”"
+            },
+            {
+              "zh": "爷爷看了看我：“后来？你问她吧。”",
+              "vi": "Ông nhìn mình: “Rồi sao nữa? Cháu hỏi chị ấy đi.”",
+              "en": "Grandpa looked at me. “Next? Ask her.”"
+            },
+            {
+              "zh": "我说：“后来，小猫开了一家西瓜店。”",
+              "vi": "Mình nói: “Sau đó, chú mèo mở một tiệm dưa hấu.”",
+              "en": "I said, “After that, the cat opened a watermelon shop.”"
+            },
+            {
+              "zh": "男孩笑着跑过了终点。爷爷最后一个到。",
+              "vi": "Cậu bé vừa cười vừa chạy qua đích. Ông về cuối cùng.",
+              "en": "The boy smiled and ran across the finish line. Grandpa arrived last."
+            },
+            {
+              "zh": "我终于明白了。只要爷爷跑在最后，就没有孩子会一个人跑。",
+              "vi": "Cuối cùng mình hiểu ra. Chỉ cần ông chạy cuối, sẽ không có đứa trẻ nào phải chạy một mình.",
+              "en": "At last I understood. As long as Grandpa ran last, no child would have to run alone."
+            },
+            {
+              "zh": "回家的路上，爷爷问我：“那家西瓜店，后来怎么样了？”",
+              "vi": "Trên đường về, ông hỏi mình: “Tiệm dưa hấu đó, sau này thế nào?”",
+              "en": "On the way home, Grandpa asked me, “What happened to that watermelon shop later?”"
+            }
+          ],
+          "questions": [
+            {
+              "evidence": 0,
+              "zh": "谁问“后来呢”？",
+              "py": "Shéi wèn “hòulái ne”?",
+              "vi": "Ai hỏi “Rồi sao nữa?” khi gần đến đích?",
+              "en": "Who asks what happens next near the finish?",
+              "options": "爷爷|男孩|我",
+              "answer": 1,
+              "whyVi": "Đáp án là 男孩.",
+              "whyEn": "The answer is 男孩.",
+              "optionsEn": "爷爷|男孩|我"
+            },
+            {
+              "evidence": 2,
+              "zh": "猫开了什么店？",
+              "py": "Māo kāi le shénme diàn?",
+              "vi": "Mèo mở tiệm gì?",
+              "en": "What shop did the cat open?",
+              "options": "茶店|书店|西瓜店",
+              "answer": 2,
+              "whyVi": "Đáp án là 西瓜店.",
+              "whyEn": "The answer is 西瓜店.",
+              "optionsEn": "茶店|书店|西瓜店"
+            },
+            {
+              "evidence": 3,
+              "zh": "谁最后一个到？",
+              "py": "Shéi zuìhòu yí ge dào?",
+              "vi": "Ai về cuối?",
+              "en": "Who finished last?",
+              "options": "爷爷|男孩|我",
+              "answer": 0,
+              "whyVi": "Đáp án là 爷爷.",
+              "whyEn": "The answer is 爷爷.",
+              "optionsEn": "爷爷|男孩|我"
+            },
+            {
+              "evidence": 4,
+              "zh": "爷爷为什么想跑在最后？",
+              "py": "Yéye wèishénme xiǎng pǎo zài zuìhòu?",
+              "vi": "Vì sao ông muốn chạy cuối?",
+              "en": "Why did Grandpa want to run last?",
+              "options": "他怕跑步|他想陪孩子跑|他想买西瓜",
+              "answer": 1,
+              "whyVi": "Đáp án là 他想陪孩子跑.",
+              "whyEn": "The answer is 他想陪孩子跑.",
+              "optionsEn": "他怕跑步|他想陪孩子跑|他想买西瓜"
+            },
+            {
+              "evidence": 5,
+              "zh": "回家的路上，爷爷问了什么？",
+              "py": "Huí jiā de lùshang, yéye wèn le shénme?",
+              "vi": "Trên đường về ông hỏi về điều gì?",
+              "en": "What did Grandpa ask about on the way home?",
+              "options": "比赛时间|学校|西瓜店",
+              "answer": 2,
+              "whyVi": "Đáp án là 西瓜店.",
+              "whyEn": "The answer is 西瓜店.",
+              "optionsEn": "比赛时间|学校|西瓜店"
+            }
+          ]
+        }
+      ]
+    },
+    "shore": {
+      "chapters": [
+        {
+          "title": "海边的瓶子",
+          "py": "Hǎibiān de píngzi",
+          "name": "Chiếc chai bên biển",
+          "enName": "The bottle by the sea",
+          "theme": "Chiếc chai bên biển",
+          "enTheme": "The bottle by the sea",
+          "focus": [],
+          "pattern": "是…的",
+          "tip": "Chạm vào từ để xem nghĩa, rồi đối chiếu với câu trong truyện.",
+          "tipEn": "Tap a word to see its meaning, then check the story line.",
+          "example": "去年夏天，我和姐姐去海边玩。",
+          "exampleVi": "Mùa hè năm ngoái, mình và chị ra biển chơi.",
+          "exampleEn": "Last summer, my sister and I went to the seaside.",
+          "lines": [
+            {
+              "zh": "去年夏天，我和姐姐去海边玩。",
+              "vi": "Mùa hè năm ngoái, mình và chị ra biển chơi.",
+              "en": "Last summer, my sister and I went to the seaside."
+            },
+            {
+              "zh": "我正在洗脚，一个瓶子碰了碰我的脚。",
+              "vi": "Mình đang rửa chân thì một cái chai chạm vào chân.",
+              "en": "I was washing my feet when a bottle bumped against them."
+            },
+            {
+              "zh": "瓶子是绿的，里面有一封信。",
+              "vi": "Cái chai màu xanh, bên trong có một lá thư.",
+              "en": "The bottle was green, and there was a letter inside."
+            },
+            {
+              "zh": "信上只有一句话：“小月，你还唱歌吗？”",
+              "vi": "Trên thư chỉ có một câu: “Tiểu Nguyệt, bạn còn hát không?”",
+              "en": "The letter had only one sentence: “Xiaoyue, do you still sing?”"
+            },
+            {
+              "zh": "我也叫小月。",
+              "vi": "Mình cũng tên là Tiểu Nguyệt.",
+              "en": "My name is Xiaoyue too."
+            }
+          ],
+          "questions": [
+            {
+              "vi": "Câu nào đúng với đoạn: “Mùa hè năm ngoái, mình và chị ra biển chơi.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "去年夏天，我和姐姐去海边玩。|我正在洗脚，一个瓶子碰了碰我的脚。|瓶子是绿的，里面有一封信。",
+              "answer": 0,
+              "evidence": 0,
+              "whyVi": "Câu dẫn chứng: 去年夏天，我和姐姐去海边玩。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: Last summer, my sister and I went to the seaside.",
+              "optionsEn": "Last summer, my sister and I went to the seaside.|I was washing my feet when a bottle bumped against them.|The bottle was green, and there was a letter inside."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Mình đang rửa chân thì một cái chai chạm vào chân.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "瓶子是绿的，里面有一封信。|信上只有一句话：“小月，你还唱歌吗？”|我正在洗脚，一个瓶子碰了碰我的脚。",
+              "answer": 2,
+              "evidence": 1,
+              "whyVi": "Câu dẫn chứng: 我正在洗脚，一个瓶子碰了碰我的脚。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: I was washing my feet when a bottle bumped against them.",
+              "optionsEn": "The bottle was green, and there was a letter inside.|The letter had only one sentence: “Xiaoyue, do you still sing?”|I was washing my feet when a bottle bumped against them."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Cái chai màu xanh, bên trong có một lá thư.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "我也叫小月。|瓶子是绿的，里面有一封信。|信上只有一句话：“小月，你还唱歌吗？”",
+              "answer": 1,
+              "evidence": 2,
+              "whyVi": "Câu dẫn chứng: 瓶子是绿的，里面有一封信。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: The bottle was green, and there was a letter inside.",
+              "optionsEn": "My name is Xiaoyue too.|The bottle was green, and there was a letter inside.|The letter had only one sentence: “Xiaoyue, do you still sing?”"
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Mình cũng tên là Tiểu Nguyệt.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "我也叫小月。|信上只有一句话：“小月，你还唱歌吗？”|去年夏天，我和姐姐去海边玩。",
+              "answer": 0,
+              "evidence": 4,
+              "whyVi": "Câu dẫn chứng: 我也叫小月。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: My name is Xiaoyue too.",
+              "optionsEn": "My name is Xiaoyue too.|The letter had only one sentence: “Xiaoyue, do you still sing?”|Last summer, my sister and I went to the seaside."
+            }
+          ]
+        },
+        {
+          "title": "十年以前",
+          "py": "Shí nián yǐqián",
+          "name": "Mười năm trước",
+          "enName": "Ten years ago",
+          "theme": "Mười năm trước",
+          "enTheme": "Ten years ago",
+          "focus": [],
+          "pattern": "是…的",
+          "tip": "Chạm vào từ để xem nghĩa, rồi đối chiếu với câu trong truyện.",
+          "tipEn": "Tap a word to see its meaning, then check the story line.",
+          "example": "姐姐说：“你看，这是十年以前的信。”",
+          "exampleVi": "Chị nói: “Em xem, đây là lá thư từ mười năm trước.”",
+          "exampleEn": "My sister said, “Look, this letter is from ten years ago.”",
+          "lines": [
+            {
+              "zh": "姐姐说：“你看，这是十年以前的信。”",
+              "vi": "Chị nói: “Em xem, đây là lá thư từ mười năm trước.”",
+              "en": "My sister said, “Look, this letter is from ten years ago.”"
+            },
+            {
+              "zh": "十年前，我才八岁。",
+              "vi": "Mười năm trước, mình mới tám tuổi.",
+              "en": "Ten years ago, I was only eight."
+            },
+            {
+              "zh": "信的后面有一张小小的画。",
+              "vi": "Mặt sau lá thư có một bức vẽ nhỏ.",
+              "en": "On the back of the letter was a tiny drawing."
+            },
+            {
+              "zh": "画上有一座桥，桥边有三棵树。",
+              "vi": "Trong tranh có một cây cầu, bên cầu có ba cái cây.",
+              "en": "The drawing showed a bridge, with three trees beside it."
+            },
+            {
+              "zh": "我想知道，谁写了这封信？",
+              "vi": "Mình muốn biết ai đã viết lá thư này.",
+              "en": "I wanted to know who wrote this letter."
+            }
+          ],
+          "questions": [
+            {
+              "vi": "Câu nào đúng với đoạn: “Chị nói: “Em xem, đây là lá thư từ mười năm trước.””?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "姐姐说：“你看，这是十年以前的信。”|十年前，我才八岁。|信的后面有一张小小的画。",
+              "answer": 0,
+              "evidence": 0,
+              "whyVi": "Câu dẫn chứng: 姐姐说：“你看，这是十年以前的信。”",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: My sister said, “Look, this letter is from ten years ago.”",
+              "optionsEn": "My sister said, “Look, this letter is from ten years ago.”|Ten years ago, I was only eight.|On the back of the letter was a tiny drawing."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Mười năm trước, mình mới tám tuổi.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "信的后面有一张小小的画。|画上有一座桥，桥边有三棵树。|十年前，我才八岁。",
+              "answer": 2,
+              "evidence": 1,
+              "whyVi": "Câu dẫn chứng: 十年前，我才八岁。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: Ten years ago, I was only eight.",
+              "optionsEn": "On the back of the letter was a tiny drawing.|The drawing showed a bridge, with three trees beside it.|Ten years ago, I was only eight."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Mặt sau lá thư có một bức vẽ nhỏ.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "我想知道，谁写了这封信？|信的后面有一张小小的画。|画上有一座桥，桥边有三棵树。",
+              "answer": 1,
+              "evidence": 2,
+              "whyVi": "Câu dẫn chứng: 信的后面有一张小小的画。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: On the back of the letter was a tiny drawing.",
+              "optionsEn": "I wanted to know who wrote this letter.|On the back of the letter was a tiny drawing.|The drawing showed a bridge, with three trees beside it."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Mình muốn biết ai đã viết lá thư này.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "我想知道，谁写了这封信？|画上有一座桥，桥边有三棵树。|姐姐说：“你看，这是十年以前的信。”",
+              "answer": 0,
+              "evidence": 4,
+              "whyVi": "Câu dẫn chứng: 我想知道，谁写了这封信？",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: I wanted to know who wrote this letter.",
+              "optionsEn": "I wanted to know who wrote this letter.|The drawing showed a bridge, with three trees beside it.|My sister said, “Look, this letter is from ten years ago.”"
+            }
+          ]
+        },
+        {
+          "title": "两棵树",
+          "py": "Liǎng kē shù",
+          "name": "Hai cái cây",
+          "enName": "Two trees",
+          "theme": "Hai cái cây",
+          "enTheme": "Two trees",
+          "focus": [],
+          "pattern": "是…的",
+          "tip": "Chạm vào từ để xem nghĩa, rồi đối chiếu với câu trong truyện.",
+          "tipEn": "Tap a word to see its meaning, then check the story line.",
+          "example": "我们从饭店出来，向左走了十分钟。",
+          "exampleVi": "Chúng mình ra khỏi nhà hàng, đi sang trái mười phút.",
+          "exampleEn": "We left the restaurant and walked left for ten minutes.",
+          "lines": [
+            {
+              "zh": "我们从饭店出来，向左走了十分钟。",
+              "vi": "Chúng mình ra khỏi nhà hàng, đi sang trái mười phút.",
+              "en": "We left the restaurant and walked left for ten minutes."
+            },
+            {
+              "zh": "桥找到了，可是这里只有两棵树。",
+              "vi": "Tìm thấy cầu rồi, nhưng ở đây chỉ còn hai cái cây.",
+              "en": "We found the bridge, but there were only two trees here."
+            },
+            {
+              "zh": "一位爷爷正在树下喝茶。",
+              "vi": "Một ông đang uống trà dưới gốc cây.",
+              "en": "An old man was drinking tea under a tree."
+            },
+            {
+              "zh": "他说：“去年下大雨，那棵小树倒了。”",
+              "vi": "Ông nói: “Năm ngoái mưa to, cái cây nhỏ kia đổ rồi.”",
+              "en": "He said, “Last year a heavy rain knocked that little tree down.”"
+            },
+            {
+              "zh": "他看见画，笑了：“这不是你画的吗？”",
+              "vi": "Ông nhìn bức vẽ và cười: “Đây chẳng phải em vẽ sao?”",
+              "en": "He saw the drawing and smiled. “Didn’t you draw this?”"
+            }
+          ],
+          "questions": [
+            {
+              "vi": "Câu nào đúng với đoạn: “Chúng mình ra khỏi nhà hàng, đi sang trái mười phút.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "我们从饭店出来，向左走了十分钟。|桥找到了，可是这里只有两棵树。|一位爷爷正在树下喝茶。",
+              "answer": 0,
+              "evidence": 0,
+              "whyVi": "Câu dẫn chứng: 我们从饭店出来，向左走了十分钟。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: We left the restaurant and walked left for ten minutes.",
+              "optionsEn": "We left the restaurant and walked left for ten minutes.|We found the bridge, but there were only two trees here.|An old man was drinking tea under a tree."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Tìm thấy cầu rồi, nhưng ở đây chỉ còn hai cái cây.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "一位爷爷正在树下喝茶。|他说：“去年下大雨，那棵小树倒了。”|桥找到了，可是这里只有两棵树。",
+              "answer": 2,
+              "evidence": 1,
+              "whyVi": "Câu dẫn chứng: 桥找到了，可是这里只有两棵树。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: We found the bridge, but there were only two trees here.",
+              "optionsEn": "An old man was drinking tea under a tree.|He said, “Last year a heavy rain knocked that little tree down.”|We found the bridge, but there were only two trees here."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Một ông đang uống trà dưới gốc cây.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "他看见画，笑了：“这不是你画的吗？”|一位爷爷正在树下喝茶。|他说：“去年下大雨，那棵小树倒了。”",
+              "answer": 1,
+              "evidence": 2,
+              "whyVi": "Câu dẫn chứng: 一位爷爷正在树下喝茶。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: An old man was drinking tea under a tree.",
+              "optionsEn": "He saw the drawing and smiled. “Didn’t you draw this?”|An old man was drinking tea under a tree.|He said, “Last year a heavy rain knocked that little tree down.”"
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Ông nhìn bức vẽ và cười: “Đây chẳng phải em vẽ sao?””?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "他看见画，笑了：“这不是你画的吗？”|他说：“去年下大雨，那棵小树倒了。”|我们从饭店出来，向左走了十分钟。",
+              "answer": 0,
+              "evidence": 4,
+              "whyVi": "Câu dẫn chứng: 他看见画，笑了：“这不是你画的吗？”",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: He saw the drawing and smiled. “Didn’t you draw this?”",
+              "optionsEn": "He saw the drawing and smiled. “Didn’t you draw this?”|He said, “Last year a heavy rain knocked that little tree down.”|We left the restaurant and walked left for ten minutes."
+            }
+          ]
+        },
+        {
+          "title": "我想起来了",
+          "py": "Wǒ xiǎng qǐlái le",
+          "name": "Mình nhớ ra rồi",
+          "enName": "I remember now",
+          "theme": "Mình nhớ ra rồi",
+          "enTheme": "I remember now",
+          "focus": [],
+          "pattern": "是…的",
+          "tip": "Chạm vào từ để xem nghĩa, rồi đối chiếu với câu trong truyện.",
+          "tipEn": "Tap a word to see its meaning, then check the story line.",
+          "example": "爷爷说：“你小时候，每年夏天都来这里。”",
+          "exampleVi": "Ông nói: “Hồi nhỏ, mùa hè năm nào em cũng đến đây.”",
+          "exampleEn": "He said, “When you were little, you came here every summer.”",
+          "lines": [
+            {
+              "zh": "爷爷说：“你小时候，每年夏天都来这里。”",
+              "vi": "Ông nói: “Hồi nhỏ, mùa hè năm nào em cũng đến đây.”",
+              "en": "He said, “When you were little, you came here every summer.”"
+            },
+            {
+              "zh": "“你喜欢唱歌，可是怕别人听见。”",
+              "vi": "“Em thích hát, nhưng sợ người khác nghe thấy.”",
+              "en": "“You liked to sing, but you were afraid others would hear.”"
+            },
+            {
+              "zh": "“所以你就唱给小树听。”",
+              "vi": "“Thế nên em hát cho cây nhỏ nghe.”",
+              "en": "“So you sang to the little tree.”"
+            },
+            {
+              "zh": "爷爷一唱，我就想起来了。",
+              "vi": "Ông vừa hát, mình liền nhớ ra.",
+              "en": "As soon as he sang, I remembered."
+            },
+            {
+              "zh": "那封信是我写给自己的！",
+              "vi": "Lá thư đó là mình viết cho chính mình!",
+              "en": "That letter was written by me, to myself!"
+            }
+          ],
+          "questions": [
+            {
+              "vi": "Câu nào đúng với đoạn: “Ông nói: “Hồi nhỏ, mùa hè năm nào em cũng đến đây.””?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "爷爷说：“你小时候，每年夏天都来这里。”|“你喜欢唱歌，可是怕别人听见。”|“所以你就唱给小树听。”",
+              "answer": 0,
+              "evidence": 0,
+              "whyVi": "Câu dẫn chứng: 爷爷说：“你小时候，每年夏天都来这里。”",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: He said, “When you were little, you came here every summer.”",
+              "optionsEn": "He said, “When you were little, you came here every summer.”|“You liked to sing, but you were afraid others would hear.”|“So you sang to the little tree.”"
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: ““Em thích hát, nhưng sợ người khác nghe thấy.””?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "“所以你就唱给小树听。”|爷爷一唱，我就想起来了。|“你喜欢唱歌，可是怕别人听见。”",
+              "answer": 2,
+              "evidence": 1,
+              "whyVi": "Câu dẫn chứng: “你喜欢唱歌，可是怕别人听见。”",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: “You liked to sing, but you were afraid others would hear.”",
+              "optionsEn": "“So you sang to the little tree.”|As soon as he sang, I remembered.|“You liked to sing, but you were afraid others would hear.”"
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: ““Thế nên em hát cho cây nhỏ nghe.””?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "那封信是我写给自己的！|“所以你就唱给小树听。”|爷爷一唱，我就想起来了。",
+              "answer": 1,
+              "evidence": 2,
+              "whyVi": "Câu dẫn chứng: “所以你就唱给小树听。”",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: “So you sang to the little tree.”",
+              "optionsEn": "That letter was written by me, to myself!|“So you sang to the little tree.”|As soon as he sang, I remembered."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Lá thư đó là mình viết cho chính mình!”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "那封信是我写给自己的！|爷爷一唱，我就想起来了。|爷爷说：“你小时候，每年夏天都来这里。”",
+              "answer": 0,
+              "evidence": 4,
+              "whyVi": "Câu dẫn chứng: 那封信是我写给自己的！",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: That letter was written by me, to myself!",
+              "optionsEn": "That letter was written by me, to myself!|As soon as he sang, I remembered.|He said, “When you were little, you came here every summer.”"
+            }
+          ]
+        },
+        {
+          "title": "大声唱",
+          "py": "Dàshēng chàng",
+          "name": "Hát thật to",
+          "enName": "Sing out loud",
+          "theme": "Hát thật to",
+          "enTheme": "Sing out loud",
+          "focus": [],
+          "pattern": "是…的",
+          "tip": "Chạm vào từ để xem nghĩa, rồi đối chiếu với câu trong truyện.",
+          "tipEn": "Tap a word to see its meaning, then check the story line.",
+          "example": "姐姐问：“你要怎么回信？”",
+          "exampleVi": "Chị hỏi: “Em định trả lời thư thế nào?”",
+          "exampleEn": "My sister asked, “How will you answer the letter?”",
+          "lines": [
+            {
+              "zh": "姐姐问：“你要怎么回信？”",
+              "vi": "Chị hỏi: “Em định trả lời thư thế nào?”",
+              "en": "My sister asked, “How will you answer the letter?”"
+            },
+            {
+              "zh": "我没有拿笔。我站在两棵树中间。",
+              "vi": "Mình không cầm bút. Mình đứng giữa hai cái cây.",
+              "en": "I didn’t pick up a pen. I stood between the two trees."
+            },
+            {
+              "zh": "这次，我大声唱了那首歌。",
+              "vi": "Lần này, mình hát to bài hát đó.",
+              "en": "This time, I sang that song out loud."
+            },
+            {
+              "zh": "姐姐和爷爷也一起唱了起来。",
+              "vi": "Chị và ông cũng cùng hát theo.",
+              "en": "My sister and the old man started singing too."
+            },
+            {
+              "zh": "晚上，我把信放回瓶子里，带回了家。",
+              "vi": "Buổi tối, mình bỏ lá thư lại vào chai và mang về nhà.",
+              "en": "In the evening, I put the letter back in the bottle and took it home."
+            }
+          ],
+          "questions": [
+            {
+              "vi": "Câu nào đúng với đoạn: “Chị hỏi: “Em định trả lời thư thế nào?””?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "姐姐问：“你要怎么回信？”|我没有拿笔。我站在两棵树中间。|这次，我大声唱了那首歌。",
+              "answer": 0,
+              "evidence": 0,
+              "whyVi": "Câu dẫn chứng: 姐姐问：“你要怎么回信？”",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: My sister asked, “How will you answer the letter?”",
+              "optionsEn": "My sister asked, “How will you answer the letter?”|I didn’t pick up a pen. I stood between the two trees.|This time, I sang that song out loud."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Mình không cầm bút. Mình đứng giữa hai cái cây.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "这次，我大声唱了那首歌。|姐姐和爷爷也一起唱了起来。|我没有拿笔。我站在两棵树中间。",
+              "answer": 2,
+              "evidence": 1,
+              "whyVi": "Câu dẫn chứng: 我没有拿笔。我站在两棵树中间。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: I didn’t pick up a pen. I stood between the two trees.",
+              "optionsEn": "This time, I sang that song out loud.|My sister and the old man started singing too.|I didn’t pick up a pen. I stood between the two trees."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Lần này, mình hát to bài hát đó.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "晚上，我把信放回瓶子里，带回了家。|这次，我大声唱了那首歌。|姐姐和爷爷也一起唱了起来。",
+              "answer": 1,
+              "evidence": 2,
+              "whyVi": "Câu dẫn chứng: 这次，我大声唱了那首歌。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: This time, I sang that song out loud.",
+              "optionsEn": "In the evening, I put the letter back in the bottle and took it home.|This time, I sang that song out loud.|My sister and the old man started singing too."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Buổi tối, mình bỏ lá thư lại vào chai và mang về nhà.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "晚上，我把信放回瓶子里，带回了家。|姐姐和爷爷也一起唱了起来。|姐姐问：“你要怎么回信？”",
+              "answer": 0,
+              "evidence": 4,
+              "whyVi": "Câu dẫn chứng: 晚上，我把信放回瓶子里，带回了家。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: In the evening, I put the letter back in the bottle and took it home.",
+              "optionsEn": "In the evening, I put the letter back in the bottle and took it home.|My sister and the old man started singing too.|My sister asked, “How will you answer the letter?”"
+            }
+          ]
+        }
+      ]
+    },
+    "time": {
+      "chapters": [
+        {
+          "title": "加班",
+          "py": "Jiābān",
+          "name": "Tăng ca",
+          "enName": "Overtime",
+          "theme": "Tăng ca",
+          "enTheme": "Overtime",
+          "focus": [],
+          "pattern": "不但…还…",
+          "tip": "Chạm vào từ để xem nghĩa, rồi đối chiếu với câu trong truyện.",
+          "tipEn": "Tap a word to see its meaning, then check the story line.",
+          "example": "那天晚上，我又在公司加班。",
+          "exampleVi": "Tối hôm đó, mình lại tăng ca ở công ty.",
+          "exampleEn": "That evening, I was working overtime at the company again.",
+          "lines": [
+            {
+              "zh": "那天晚上，我又在公司加班。",
+              "vi": "Tối hôm đó, mình lại tăng ca ở công ty.",
+              "en": "That evening, I was working overtime at the company again."
+            },
+            {
+              "zh": "还有一个小时，就是姐姐的生日了。",
+              "vi": "Còn một tiếng nữa là đến sinh nhật chị.",
+              "en": "In one hour, it would be my sister’s birthday."
+            },
+            {
+              "zh": "回家的路上，我发现了一家卖时间的商店。",
+              "vi": "Trên đường về, mình phát hiện một cửa hàng bán thời gian.",
+              "en": "On the way home, I found a shop that sold time."
+            },
+            {
+              "zh": "老板说：“我们不收钱。”",
+              "vi": "Ông chủ nói: “Chúng tôi không lấy tiền.”",
+              "en": "The owner said, “We don’t take money.”"
+            },
+            {
+              "zh": "“如果你愿意忘记一件事，就能多一个小时。”",
+              "vi": "“Nếu bạn bằng lòng quên một chuyện, bạn sẽ có thêm một tiếng.”",
+              "en": "“If you are willing to forget one thing, you can have one more hour.”"
+            }
+          ],
+          "questions": [
+            {
+              "vi": "Câu nào đúng với đoạn: “Tối hôm đó, mình lại tăng ca ở công ty.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "那天晚上，我又在公司加班。|还有一个小时，就是姐姐的生日了。|回家的路上，我发现了一家卖时间的商店。",
+              "answer": 0,
+              "evidence": 0,
+              "whyVi": "Câu dẫn chứng: 那天晚上，我又在公司加班。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: That evening, I was working overtime at the company again.",
+              "optionsEn": "That evening, I was working overtime at the company again.|In one hour, it would be my sister’s birthday.|On the way home, I found a shop that sold time."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Còn một tiếng nữa là đến sinh nhật chị.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "回家的路上，我发现了一家卖时间的商店。|老板说：“我们不收钱。”|还有一个小时，就是姐姐的生日了。",
+              "answer": 2,
+              "evidence": 1,
+              "whyVi": "Câu dẫn chứng: 还有一个小时，就是姐姐的生日了。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: In one hour, it would be my sister’s birthday.",
+              "optionsEn": "On the way home, I found a shop that sold time.|The owner said, “We don’t take money.”|In one hour, it would be my sister’s birthday."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Trên đường về, mình phát hiện một cửa hàng bán thời gian.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "“如果你愿意忘记一件事，就能多一个小时。”|回家的路上，我发现了一家卖时间的商店。|老板说：“我们不收钱。”",
+              "answer": 1,
+              "evidence": 2,
+              "whyVi": "Câu dẫn chứng: 回家的路上，我发现了一家卖时间的商店。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: On the way home, I found a shop that sold time.",
+              "optionsEn": "“If you are willing to forget one thing, you can have one more hour.”|On the way home, I found a shop that sold time.|The owner said, “We don’t take money.”"
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: ““Nếu bạn bằng lòng quên một chuyện, bạn sẽ có thêm một tiếng.””?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "“如果你愿意忘记一件事，就能多一个小时。”|老板说：“我们不收钱。”|那天晚上，我又在公司加班。",
+              "answer": 0,
+              "evidence": 4,
+              "whyVi": "Câu dẫn chứng: “如果你愿意忘记一件事，就能多一个小时。”",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: “If you are willing to forget one thing, you can have one more hour.”",
+              "optionsEn": "“If you are willing to forget one thing, you can have one more hour.”|The owner said, “We don’t take money.”|That evening, I was working overtime at the company again."
+            }
+          ]
+        },
+        {
+          "title": "一个小时",
+          "py": "Yí ge xiǎoshí",
+          "name": "Một tiếng",
+          "enName": "One hour",
+          "theme": "Một tiếng",
+          "enTheme": "One hour",
+          "focus": [],
+          "pattern": "不但…还…",
+          "tip": "Chạm vào từ để xem nghĩa, rồi đối chiếu với câu trong truyện.",
+          "tipEn": "Tap a word to see its meaning, then check the story line.",
+          "example": "我想起了第一次考试没考好的那天。",
+          "exampleVi": "Mình nhớ lại ngày đầu tiên thi không tốt.",
+          "exampleEn": "I remembered the first day I did badly on an exam.",
+          "lines": [
+            {
+              "zh": "我想起了第一次考试没考好的那天。",
+              "vi": "Mình nhớ lại ngày đầu tiên thi không tốt.",
+              "en": "I remembered the first day I did badly on an exam."
+            },
+            {
+              "zh": "我把那天的记忆给了老板。",
+              "vi": "Mình đưa ký ức ngày đó cho ông chủ.",
+              "en": "I gave the memory of that day to the owner."
+            },
+            {
+              "zh": "他把墙上的钟往回拨了一个小时。",
+              "vi": "Ông ấy vặn chiếc đồng hồ trên tường lùi lại một tiếng.",
+              "en": "He turned the clock on the wall back by one hour."
+            },
+            {
+              "zh": "我马上跑去买了一个蛋糕。",
+              "vi": "Mình lập tức chạy đi mua một chiếc bánh.",
+              "en": "I immediately ran to buy a cake."
+            },
+            {
+              "zh": "回到家，姐姐正好打开门。",
+              "vi": "Về đến nhà, chị vừa hay mở cửa.",
+              "en": "When I got home, my sister happened to open the door."
+            }
+          ],
+          "questions": [
+            {
+              "vi": "Câu nào đúng với đoạn: “Mình nhớ lại ngày đầu tiên thi không tốt.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "我想起了第一次考试没考好的那天。|我把那天的记忆给了老板。|他把墙上的钟往回拨了一个小时。",
+              "answer": 0,
+              "evidence": 0,
+              "whyVi": "Câu dẫn chứng: 我想起了第一次考试没考好的那天。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: I remembered the first day I did badly on an exam.",
+              "optionsEn": "I remembered the first day I did badly on an exam.|I gave the memory of that day to the owner.|He turned the clock on the wall back by one hour."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Mình đưa ký ức ngày đó cho ông chủ.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "他把墙上的钟往回拨了一个小时。|我马上跑去买了一个蛋糕。|我把那天的记忆给了老板。",
+              "answer": 2,
+              "evidence": 1,
+              "whyVi": "Câu dẫn chứng: 我把那天的记忆给了老板。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: I gave the memory of that day to the owner.",
+              "optionsEn": "He turned the clock on the wall back by one hour.|I immediately ran to buy a cake.|I gave the memory of that day to the owner."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Ông ấy vặn chiếc đồng hồ trên tường lùi lại một tiếng.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "回到家，姐姐正好打开门。|他把墙上的钟往回拨了一个小时。|我马上跑去买了一个蛋糕。",
+              "answer": 1,
+              "evidence": 2,
+              "whyVi": "Câu dẫn chứng: 他把墙上的钟往回拨了一个小时。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: He turned the clock on the wall back by one hour.",
+              "optionsEn": "When I got home, my sister happened to open the door.|He turned the clock on the wall back by one hour.|I immediately ran to buy a cake."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Về đến nhà, chị vừa hay mở cửa.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "回到家，姐姐正好打开门。|我马上跑去买了一个蛋糕。|我想起了第一次考试没考好的那天。",
+              "answer": 0,
+              "evidence": 4,
+              "whyVi": "Câu dẫn chứng: 回到家，姐姐正好打开门。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: When I got home, my sister happened to open the door.",
+              "optionsEn": "When I got home, my sister happened to open the door.|I immediately ran to buy a cake.|I remembered the first day I did badly on an exam."
+            }
+          ]
+        },
+        {
+          "title": "那次考试",
+          "py": "Nà cì kǎoshì",
+          "name": "Lần thi đó",
+          "enName": "That exam",
+          "theme": "Lần thi đó",
+          "enTheme": "That exam",
+          "focus": [],
+          "pattern": "不但…还…",
+          "tip": "Chạm vào từ để xem nghĩa, rồi đối chiếu với câu trong truyện.",
+          "tipEn": "Tap a word to see its meaning, then check the story line.",
+          "example": "吃蛋糕的时候，姐姐问：“你还记得那次考试吗？”",
+          "exampleVi": "Lúc ăn bánh, chị hỏi: “Em còn nhớ lần thi đó không?”",
+          "exampleEn": "While we ate the cake, my sister asked, “Do you still remember that exam?”",
+          "lines": [
+            {
+              "zh": "吃蛋糕的时候，姐姐问：“你还记得那次考试吗？”",
+              "vi": "Lúc ăn bánh, chị hỏi: “Em còn nhớ lần thi đó không?”",
+              "en": "While we ate the cake, my sister asked, “Do you still remember that exam?”"
+            },
+            {
+              "zh": "“你哭了很久，我陪你走了两个小时。”",
+              "vi": "“Em đã khóc rất lâu, chị đi cùng em suốt hai tiếng.”",
+              "en": "“You cried for a long time, and I walked with you for two hours.”"
+            },
+            {
+              "zh": "我笑着问：“你说的是谁呀？”",
+              "vi": "Mình cười hỏi: “Chị đang nói ai vậy?”",
+              "en": "I smiled and asked, “Who are you talking about?”"
+            },
+            {
+              "zh": "姐姐没有笑。",
+              "vi": "Chị không cười.",
+              "en": "My sister did not smile."
+            },
+            {
+              "zh": "后来，每次工作太忙，我都去那家店。",
+              "vi": "Sau đó, mỗi lần việc quá nhiều, mình đều đến cửa hàng đó.",
+              "en": "After that, whenever work was too busy, I went to that shop."
+            }
+          ],
+          "questions": [
+            {
+              "vi": "Câu nào đúng với đoạn: “Lúc ăn bánh, chị hỏi: “Em còn nhớ lần thi đó không?””?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "吃蛋糕的时候，姐姐问：“你还记得那次考试吗？”|“你哭了很久，我陪你走了两个小时。”|我笑着问：“你说的是谁呀？”",
+              "answer": 0,
+              "evidence": 0,
+              "whyVi": "Câu dẫn chứng: 吃蛋糕的时候，姐姐问：“你还记得那次考试吗？”",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: While we ate the cake, my sister asked, “Do you still remember that exam?”",
+              "optionsEn": "While we ate the cake, my sister asked, “Do you still remember that exam?”|“You cried for a long time, and I walked with you for two hours.”|I smiled and asked, “Who are you talking about?”"
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: ““Em đã khóc rất lâu, chị đi cùng em suốt hai tiếng.””?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "我笑着问：“你说的是谁呀？”|姐姐没有笑。|“你哭了很久，我陪你走了两个小时。”",
+              "answer": 2,
+              "evidence": 1,
+              "whyVi": "Câu dẫn chứng: “你哭了很久，我陪你走了两个小时。”",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: “You cried for a long time, and I walked with you for two hours.”",
+              "optionsEn": "I smiled and asked, “Who are you talking about?”|My sister did not smile.|“You cried for a long time, and I walked with you for two hours.”"
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Mình cười hỏi: “Chị đang nói ai vậy?””?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "后来，每次工作太忙，我都去那家店。|我笑着问：“你说的是谁呀？”|姐姐没有笑。",
+              "answer": 1,
+              "evidence": 2,
+              "whyVi": "Câu dẫn chứng: 我笑着问：“你说的是谁呀？”",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: I smiled and asked, “Who are you talking about?”",
+              "optionsEn": "After that, whenever work was too busy, I went to that shop.|I smiled and asked, “Who are you talking about?”|My sister did not smile."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Sau đó, mỗi lần việc quá nhiều, mình đều đến cửa hàng đó.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "后来，每次工作太忙，我都去那家店。|姐姐没有笑。|吃蛋糕的时候，姐姐问：“你还记得那次考试吗？”",
+              "answer": 0,
+              "evidence": 4,
+              "whyVi": "Câu dẫn chứng: 后来，每次工作太忙，我都去那家店。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: After that, whenever work was too busy, I went to that shop.",
+              "optionsEn": "After that, whenever work was too busy, I went to that shop.|My sister did not smile.|While we ate the cake, my sister asked, “Do you still remember that exam?”"
+            }
+          ]
+        },
+        {
+          "title": "旧照片",
+          "py": "Jiù zhàopiàn",
+          "name": "Tấm ảnh cũ",
+          "enName": "The old photo",
+          "theme": "Tấm ảnh cũ",
+          "enTheme": "The old photo",
+          "focus": [],
+          "pattern": "不但…还…",
+          "tip": "Chạm vào từ để xem nghĩa, rồi đối chiếu với câu trong truyện.",
+          "tipEn": "Tap a word to see its meaning, then check the story line.",
+          "example": "一个月后，我在家里看到一张旧照片。",
+          "exampleVi": "Một tháng sau, mình thấy một tấm ảnh cũ ở nhà.",
+          "exampleEn": "A month later, I found an old photo at home.",
+          "lines": [
+            {
+              "zh": "一个月后，我在家里看到一张旧照片。",
+              "vi": "Một tháng sau, mình thấy một tấm ảnh cũ ở nhà.",
+              "en": "A month later, I found an old photo at home."
+            },
+            {
+              "zh": "照片里，一个女人背着我走在雨里。",
+              "vi": "Trong ảnh, một người phụ nữ đang cõng mình đi trong mưa.",
+              "en": "In the photo, a woman was carrying me through the rain."
+            },
+            {
+              "zh": "我认识那把红伞，却想不起她的名字。",
+              "vi": "Mình nhận ra chiếc ô đỏ đó, nhưng không nhớ nổi tên cô ấy.",
+              "en": "I recognized that red umbrella, but I could not recall her name."
+            },
+            {
+              "zh": "我拿着照片跑回商店。",
+              "vi": "Mình cầm tấm ảnh chạy về cửa hàng.",
+              "en": "I took the photo and ran back to the shop."
+            },
+            {
+              "zh": "老板说：“你不但忘了难过的事，还忘了那时候陪你的人。”",
+              "vi": "Ông chủ nói: “Bạn không chỉ quên chuyện buồn, mà còn quên người đã ở bên bạn lúc đó.”",
+              "en": "The owner said, “You forgot not only the sad thing, but also the person who stayed with you then.”"
+            }
+          ],
+          "questions": [
+            {
+              "vi": "Câu nào đúng với đoạn: “Một tháng sau, mình thấy một tấm ảnh cũ ở nhà.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "一个月后，我在家里看到一张旧照片。|照片里，一个女人背着我走在雨里。|我认识那把红伞，却想不起她的名字。",
+              "answer": 0,
+              "evidence": 0,
+              "whyVi": "Câu dẫn chứng: 一个月后，我在家里看到一张旧照片。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: A month later, I found an old photo at home.",
+              "optionsEn": "A month later, I found an old photo at home.|In the photo, a woman was carrying me through the rain.|I recognized that red umbrella, but I could not recall her name."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Trong ảnh, một người phụ nữ đang cõng mình đi trong mưa.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "我认识那把红伞，却想不起她的名字。|我拿着照片跑回商店。|照片里，一个女人背着我走在雨里。",
+              "answer": 2,
+              "evidence": 1,
+              "whyVi": "Câu dẫn chứng: 照片里，一个女人背着我走在雨里。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: In the photo, a woman was carrying me through the rain.",
+              "optionsEn": "I recognized that red umbrella, but I could not recall her name.|I took the photo and ran back to the shop.|In the photo, a woman was carrying me through the rain."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Mình nhận ra chiếc ô đỏ đó, nhưng không nhớ nổi tên cô ấy.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "老板说：“你不但忘了难过的事，还忘了那时候陪你的人。”|我认识那把红伞，却想不起她的名字。|我拿着照片跑回商店。",
+              "answer": 1,
+              "evidence": 2,
+              "whyVi": "Câu dẫn chứng: 我认识那把红伞，却想不起她的名字。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: I recognized that red umbrella, but I could not recall her name.",
+              "optionsEn": "The owner said, “You forgot not only the sad thing, but also the person who stayed with you then.”|I recognized that red umbrella, but I could not recall her name.|I took the photo and ran back to the shop."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Ông chủ nói: “Bạn không chỉ quên chuyện buồn, mà còn quên người đã ở bên bạn lúc đó.””?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "老板说：“你不但忘了难过的事，还忘了那时候陪你的人。”|我拿着照片跑回商店。|一个月后，我在家里看到一张旧照片。",
+              "answer": 0,
+              "evidence": 4,
+              "whyVi": "Câu dẫn chứng: 老板说：“你不但忘了难过的事，还忘了那时候陪你的人。”",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: The owner said, “You forgot not only the sad thing, but also the person who stayed with you then.”",
+              "optionsEn": "The owner said, “You forgot not only the sad thing, but also the person who stayed with you then.”|I took the photo and ran back to the shop.|A month later, I found an old photo at home."
+            }
+          ]
+        },
+        {
+          "title": "今天我有时间",
+          "py": "Jīntiān wǒ yǒu shíjiān",
+          "name": "Hôm nay mình có thời gian",
+          "enName": "Today I have time",
+          "theme": "Hôm nay mình có thời gian",
+          "enTheme": "Today I have time",
+          "focus": [],
+          "pattern": "不但…还…",
+          "tip": "Chạm vào từ để xem nghĩa, rồi đối chiếu với câu trong truyện.",
+          "tipEn": "Tap a word to see its meaning, then check the story line.",
+          "example": "“能把记忆还给我吗？”老板摇了摇头。",
+          "exampleVi": "“Có thể trả lại ký ức cho tôi không?” Ông chủ lắc đầu.",
+          "exampleEn": "“Can you give the memory back to me?” The owner shook his head.",
+          "lines": [
+            {
+              "zh": "“能把记忆还给我吗？”老板摇了摇头。",
+              "vi": "“Có thể trả lại ký ức cho tôi không?” Ông chủ lắc đầu.",
+              "en": "“Can you give the memory back to me?” The owner shook his head."
+            },
+            {
+              "zh": "我先给家里打电话，再慢慢走到桥边。",
+              "vi": "Mình gọi điện về nhà trước, rồi từ từ đi tới bên cầu.",
+              "en": "I called home first, then slowly walked to the bridge."
+            },
+            {
+              "zh": "照片里的女人拿着红伞，在那里等我。",
+              "vi": "Người phụ nữ trong ảnh cầm ô đỏ, đang đợi mình ở đó.",
+              "en": "The woman from the photo was waiting there, holding the red umbrella."
+            },
+            {
+              "zh": "她说：“我是你姐姐。小时候，你最怕下雨。”",
+              "vi": "Cô ấy nói: “Chị là chị của em. Hồi nhỏ, em sợ mưa nhất.”",
+              "en": "She said, “I’m your sister. When you were little, you were most afraid of rain.”"
+            },
+            {
+              "zh": "我拉着她的手：“慢慢告诉我吧。今天我有时间。”",
+              "vi": "Mình nắm tay chị: “Chị kể từ từ cho em nghe nhé. Hôm nay em có thời gian.”",
+              "en": "I took her hand. “Tell me slowly. Today I have time.”"
+            }
+          ],
+          "questions": [
+            {
+              "vi": "Câu nào đúng với đoạn: ““Có thể trả lại ký ức cho tôi không?” Ông chủ lắc đầu.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "“能把记忆还给我吗？”老板摇了摇头。|我先给家里打电话，再慢慢走到桥边。|照片里的女人拿着红伞，在那里等我。",
+              "answer": 0,
+              "evidence": 0,
+              "whyVi": "Câu dẫn chứng: “能把记忆还给我吗？”老板摇了摇头。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: “Can you give the memory back to me?” The owner shook his head.",
+              "optionsEn": "“Can you give the memory back to me?” The owner shook his head.|I called home first, then slowly walked to the bridge.|The woman from the photo was waiting there, holding the red umbrella."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Mình gọi điện về nhà trước, rồi từ từ đi tới bên cầu.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "照片里的女人拿着红伞，在那里等我。|她说：“我是你姐姐。小时候，你最怕下雨。”|我先给家里打电话，再慢慢走到桥边。",
+              "answer": 2,
+              "evidence": 1,
+              "whyVi": "Câu dẫn chứng: 我先给家里打电话，再慢慢走到桥边。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: I called home first, then slowly walked to the bridge.",
+              "optionsEn": "The woman from the photo was waiting there, holding the red umbrella.|She said, “I’m your sister. When you were little, you were most afraid of rain.”|I called home first, then slowly walked to the bridge."
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Người phụ nữ trong ảnh cầm ô đỏ, đang đợi mình ở đó.”?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "我拉着她的手：“慢慢告诉我吧。今天我有时间。”|照片里的女人拿着红伞，在那里等我。|她说：“我是你姐姐。小时候，你最怕下雨。”",
+              "answer": 1,
+              "evidence": 2,
+              "whyVi": "Câu dẫn chứng: 照片里的女人拿着红伞，在那里等我。",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: The woman from the photo was waiting there, holding the red umbrella.",
+              "optionsEn": "I took her hand. “Tell me slowly. Today I have time.”|The woman from the photo was waiting there, holding the red umbrella.|She said, “I’m your sister. When you were little, you were most afraid of rain.”"
+            },
+            {
+              "vi": "Câu nào đúng với đoạn: “Mình nắm tay chị: “Chị kể từ từ cho em nghe nhé. Hôm nay em có thời gian.””?",
+              "zh": "哪一句和这一段的意思一样？",
+              "options": "我拉着她的手：“慢慢告诉我吧。今天我有时间。”|她说：“我是你姐姐。小时候，你最怕下雨。”|“能把记忆还给我吗？”老板摇了摇头。",
+              "answer": 0,
+              "evidence": 4,
+              "whyVi": "Câu dẫn chứng: 我拉着她的手：“慢慢告诉我吧。今天我有时间。”",
+              "en": "Which line matches this part of the story?",
+              "whyEn": "The supporting line is: I took her hand. “Tell me slowly. Today I have time.”",
+              "optionsEn": "I took her hand. “Tell me slowly. Today I have time.”|She said, “I’m your sister. When you were little, you were most afraid of rain.”|“Can you give the memory back to me?” The owner shook his head."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

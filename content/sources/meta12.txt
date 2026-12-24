@@ -1,0 +1,11 @@
+bash -lc /bin/bash -lc "cat > /tmp/meta12 <<'EOF'
+一百块钱|Yìbǎi kuài qián|Một trăm tệ|A hundred yuan|Tiền sinh nhật|Birthday money|生日 一百 块 钱 多少 东西|多少钱？|Dùng 多少钱 để hỏi giá.|Use 多少钱 to ask the price.|这个多少钱？|Cái này bao nhiêu tiền?|How much is this?
+红的还是白的？|Hóng de háishi bái de?|Đỏ hay trắng?|Red or white?|Hỏi giá quần áo|Clothes shopping|商店 衣服 件 请问 杯子|…的|Sau tính từ, 的 thay cho danh từ đã rõ.|After an adjective, 的 can stand in for an understood noun.|我喜欢红的。|Mình thích cái màu đỏ.|I like the red one.
+两个杯子|Liǎng ge bēizi|Hai chiếc cốc|Two cups|Mời bạn ăn|Treating a friend|六 饭店 碗 面|请 + người + 吃饭|请 ở đây có nghĩa là mời và trả tiền.|Here 请 means to treat someone to a meal.|我请你吃饭。|Mình mời bạn ăn.|Lunch is on me.
+还有十块|Hái yǒu shí kuài|Vẫn còn mười tệ|Ten yuan left|Đồ uống và lời mời|Drinks and invitations|茶 杯 过生日 想了想|又…又…|Dùng 又 hai lần để kể hai điều cùng đúng.|Repeat 又 to link two things that are both true.|我又有杯子，又有茶。|Mình có cả cốc lẫn trà.|I have both a cup and tea.
+桥的那边|Qiáo de nàbian|Bên kia cầu|Across the bridge|Trên đường về|On the way home|下班 工作 每天 洗 路上 桥 奇怪 穿 古代|动词 + 着|着 sau 穿 diễn tả trạng thái đang mặc.|着 after 穿 describes what someone has on.|他穿着红衣服。|Ông ấy mặc đồ đỏ.|He’s wearing red.
+怎么回家？|Zěnme huí jiā?|Về nhà bằng cách nào?|How do I get home?|Hỏi đường|Asking for directions|镜子 真的 姓 前面 卖 大家 分钟 零 分|去…怎么走？|Điền địa điểm sau 去 để hỏi đường.|Put your destination after 去 to ask for directions.|去车站怎么走？|Đi đến ga thế nào?|How do I get to the station?
+第一杯奶茶|Dì yī bēi nǎichá|Cốc trà sữa đầu tiên|The first milk tea|Pha trà và hỏi ý kiến|Making tea and asking opinions|茶店 准备 热 牛奶 放进 觉得 怎么样 再|再 + động từ|再 diễn tả việc muốn làm thêm một lần.|再 asks for a repeat or one more.|再给我一杯吧。|Cho tôi thêm một cốc nhé.|One more cup, please.
+便宜一点儿|Piányi yìdiǎnr|Bớt một chút đi|A little cheaper|Mặc cả|Bargaining|开始 奶茶 第一 客人 文 太 贵 便宜|太…了|Đặt tính từ giữa 太 và 了 để nhấn mạnh.|Put an adjective between 太 and 了 for emphasis.|太贵了！|Đắt quá"'!|That’s too expensive!
+九点以前|Jiǔ diǎn yǐqián|Trước chín giờ|Before nine|Giờ giấc và công việc|Time and work|河边 过去 上班 面前 这次 时间|有时间 + động từ|Dùng 有时间 để nói có thời gian làm gì.|Use 有时间 to say you have time to do something.|你有时间洗杯子吗？|Bạn có thời gian rửa cốc không?|Do you have time to wash the cups?
+EOF'
