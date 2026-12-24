@@ -23,7 +23,7 @@ import type { LexEntry } from "../types";
 import { mediaUrl } from "../lib/media";
 import { playUrl, playWordAudio, stopAudio, unlockAudio } from "../lib/speech";
 import { pinyin } from "pinyin-pro";
-import { displayPinyin, groupWordUnits } from "../lib/text";
+import { displayPinyin, groupWordUnits, isHan } from "../lib/text";
 import { useStore } from "../state";
 import type { CatalogStory, Chapter, StoryPack } from "../types";
 
@@ -207,7 +207,7 @@ export default function ReaderPage() {
       <div className="readtitle">
         <button onClick={() => setSwitcher(true)}>
           <b>{store.lang === "en" ? `Chapter ${String(chapterNumber).padStart(2, "0")}` : `Chương ${String(chapterNumber).padStart(2, "0")}`}</b>
-          <span className="han">{chapter.title}</span>
+          <span className="han notranslate" translate="no">{chapter.title}</span>
           <ChevronDownIcon />
         </button>
         <button className={`icon-btn ${blind ? "on" : ""}`} onClick={() => setBlind((value) => !value)} aria-label={copy.blindOn}>
@@ -236,9 +236,9 @@ export default function ReaderPage() {
             ))}
             <div className="note-card">
               <b>{copy.patterns} · {store.lang === "en" ? `Chapter ${String(chapterNumber).padStart(2, "0")}` : `Chương ${String(chapterNumber).padStart(2, "0")}`}</b>
-              <p className="han">{chapter.pattern}</p>
+              <p className="han notranslate" translate="no">{chapter.pattern}</p>
               <p>{store.lang === "en" ? chapter.tipEn || chapter.tip : chapter.tip}</p>
-              <p className="han">{chapter.example}</p>
+              <p className="han notranslate" translate="no">{chapter.example}</p>
             </div>
             <button className="primary wide" onClick={() => {
               const next = chapter.focus?.[0] || chapter.newWords?.[0] || null;
@@ -270,23 +270,33 @@ export default function ReaderPage() {
               </button>
               <div>
                 {!blind ? (
-                  <p className="han sentence" style={{ fontSize: store.fontSize }}>
+                  <p className="han sentence notranslate" translate="no" style={{ fontSize: store.fontSize }}>
                     {groupWordUnits(item.words, lex).map((group, groupIndex) => (
                       <span className="unit" key={groupIndex}>
                         {group.map((tokenIndex) => {
                           const token = item.words[tokenIndex];
                           const clickable = Boolean(lex[token]);
+                          const hanToken = isHan(token);
+                          const reading = displayPinyin(token, tokenIndex, item.words, lex) || lex[token]?.py || (hanToken ? pinyin(token, { toneType: "symbol" }) : "");
                           const openWord = () => {
                             playWordAudio(token, lex[token]);
                             setIndex(lineIndex);
                             setWord(token);
                           };
-                          if (!clickable) {
+                          if (!clickable && !hanToken) {
                             return <span className="cn punctuation" key={tokenIndex}>{token}</span>;
                           }
+                          if (!clickable && hanToken) {
+                            return (
+                              <span className="ruby notranslate" translate="no" key={tokenIndex}>
+                                {store.showPy && reading ? <small className="notranslate" translate="no">{reading}</small> : null}
+                                <span className="cn notranslate" translate="no">{token}</span>
+                              </span>
+                            );
+                          }
                           return (
-                            <span className="ruby" key={tokenIndex}>
-                              {store.showPy ? <small>{displayPinyin(item.words, tokenIndex, lex) || lex[token]?.py || pinyin(token, { toneType: "symbol" })}</small> : null}
+                            <span className="ruby notranslate" translate="no" key={tokenIndex}>
+                              {store.showPy ? <small className="notranslate" translate="no">{reading}</small> : null}
                               <button className={`token ${word === token ? "highlight" : ""}`} onClick={openWord}>{token}</button>
                             </span>
                           );

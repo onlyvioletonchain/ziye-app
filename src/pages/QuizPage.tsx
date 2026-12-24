@@ -140,8 +140,8 @@ export default function QuizPage() {
         <div className="quiz-meta">
           <span>{copy.question} {cursor + 1} / {queue.length}</span>
         </div>
-        {showPy ? <p className="py">{question.py}</p> : null}
-        <h1 className="han">
+        {showPy ? <p className="py notranslate" translate="no">{question.py}</p> : null}
+        <h1 className="han notranslate" translate="no">
           {tokensFor(question, lex).map((token, index) => {
             const entry = chapter.quizVocab?.[token] || lex[token];
             return isHan(token) && entry ? (
@@ -173,8 +173,8 @@ export default function QuizPage() {
             >
               <b>{String.fromCharCode(65 + index)}</b>
               <span className="option-copy">
-                <span className="han">{option}</span>
-                {showPy && question.optionPy[index] ? <small className="py">{question.optionPy[index]}</small> : null}
+                <span className="han notranslate" translate="no">{option}</span>
+                {showPy && question.optionPy[index] ? <small className="py notranslate" translate="no">{question.optionPy[index]}</small> : null}
                 {showTr ? <small>{store.lang === "en" ? question.optionsEn[index] : question.optionsVi[index]}</small> : null}
               </span>
             </div>
@@ -187,7 +187,7 @@ export default function QuizPage() {
             {evidence ? (
               <button className="evidence" onClick={() => { if (evidence.audio) { unlockAudio(); playUrl(mediaUrl(evidence.audio), store.speed).catch(() => undefined); } }}>
                 <span>{copy.evidence}</span>
-                <span className="han">{evidence.zh}</span>
+                <span className="han notranslate" translate="no">{evidence.zh}</span>
               </button>
             ) : null}
             <button className="primary" onClick={advance}>{copy.next}</button>

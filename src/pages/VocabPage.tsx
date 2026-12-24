@@ -110,8 +110,8 @@ export default function VocabPage() {
         {words.map((word) => (
           <li key={word}>
             <button className="word-row" onClick={() => { playWordAudio(word, lex[word]); setOpen(word); }}>
-              <b className="han">{word}</b>
-              <span className="py">{lex[word]?.py}</span>
+              <b className="han notranslate" translate="no">{word}</b>
+              <span className="py notranslate" translate="no">{lex[word]?.py}</span>
               <span>{store.lang === "en" ? lex[word]?.en : lex[word]?.vi}</span>
             </button>
             <button className="icon-btn" onClick={() => playWordAudio(word, lex[word])} aria-label={copy.hearWord}><VolumeIcon size={18} /></button>
