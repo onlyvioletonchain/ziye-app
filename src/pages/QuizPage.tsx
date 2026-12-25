@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import CheerCard from "../components/CheerCard";
+import OfflineStoryGate, { storyBlockedOffline } from "../components/OfflineStoryGate";
 import WordPanel from "../components/WordPanel";
 import { ChevronLeftIcon } from "../components/Icons";
 import { t } from "../i18n";
@@ -149,6 +150,7 @@ export default function QuizPage() {
     };
   }, [storyId, chapterId]);
 
+  if (storyBlockedOffline(storyId, store.offline)) return <OfflineStoryGate storyId={storyId} />;
   if (!chapter) return <main className="page"><p>{copy.loading}</p></main>;
   const questionIndex = queue[cursor];
   const question = chapter.questions[questionIndex];

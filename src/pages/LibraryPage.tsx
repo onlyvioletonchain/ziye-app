@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { HeartIcon, SearchIcon, SlidersIcon } from "../components/Icons";
 import { t } from "../i18n";
 import { loadCatalog, loadSearch } from "../lib/library";
+import { isStorySavedOffline } from "../lib/offlineAuth";
 import { mediaUrl } from "../lib/media";
 import {
   LIBRARY_HSK_KEY,
@@ -37,6 +38,7 @@ export default function LibraryPage() {
   const [hsk, setHsk] = useState(() => readSessionValue(LIBRARY_HSK_KEY, "all") || "all");
   const [status, setStatus] = useState<Status>("all");
   const [visible, setVisible] = useState(30);
+  const [offlineHint, setOfflineHint] = useState("");
 
   useEffect(() => {
     loadCatalog().then((catalog) => setStories(catalog.stories));
@@ -108,6 +110,7 @@ export default function LibraryPage() {
           <button key={level} className={hsk === level ? "chip on" : "chip"} onClick={() => setHsk(level)}>{level}</button>
         ))}
       </div>
+      {offlineHint ? <p className="offline-note" role="status">{offlineHint}</p> : null}
       {filterOpen ? (
         <div className="chips pills statuses">
           {([
@@ -127,7 +130,16 @@ export default function LibraryPage() {
           const fav = store.values[`fav:${story.id}`] === "1";
           return (
             <article key={story.id} className="story-card">
-              <Link to={`/story/${story.id}`} className="openBook">
+              <Link
+                to={`/story/${story.id}`}
+                className="openBook"
+                onClick={(event) => {
+                  if (store.offline && !isStorySavedOffline(story.id)) {
+                    event.preventDefault();
+                    setOfflineHint(copy.offlineMissing);
+                  }
+                }}
+              >
                 <img src={mediaUrl(story.cover)} alt={store.lang === "en" ? story.altEn : story.alt} loading="lazy" />
                 <h2>{store.lang === "en" ? story.titleEn : story.title}</h2>
                 <p>{story.level} · {done}/{story.chapterCount} {copy.chapters}</p>
