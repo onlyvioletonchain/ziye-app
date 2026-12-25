@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import OfflineStoryGate, { storyBlockedOffline } from "../components/OfflineStoryGate";
 import WordPanel from "../components/WordPanel";
 import {
   BookOpenIcon,
@@ -146,6 +147,7 @@ export default function ReaderPage() {
   const chapterOptions = useMemo(() => story?.chapters || [], [story]);
   const chapterNumber = chapterOptions.findIndex((item) => item.id === chapter?.id) + 1;
 
+  if (storyBlockedOffline(storyId, store.offline)) return <OfflineStoryGate storyId={storyId} />;
   if (!meta || !story || !chapter || !line) return <main className="page"><p>{copy.loading}</p></main>;
 
   const startRecord = async () => {

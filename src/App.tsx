@@ -42,6 +42,7 @@ export default function App() {
             <NavLink to="/review">{copy.review}</NavLink>
           </nav>
           <div className="top-actions">
+            {store.offline ? <span className="offline-badge" role="status">{copy.offlineBadge}</span> : null}
             <button className="lang-switch" onClick={() => store.setValue("lang", store.lang === "vi" ? "en" : "vi")}>
               {store.lang === "vi" ? "English" : "Tiếng Việt"}
             </button>
@@ -64,6 +65,7 @@ export default function App() {
         <Route path="/review/tones" element={<TonesPage />} />
         <Route path="/results" element={<ResultsPage />} />
       </Routes>
+      {immersive && store.offline ? <span className="offline-badge floating" role="status">{copy.offlineBadge}</span> : null}
       {profile ? <ProfileModal onClose={() => setProfile(false)} /> : null}
     </div>
   );

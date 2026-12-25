@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { BookOpenIcon, ChevronLeftIcon, DownloadIcon, HeadphonesIcon } from "../components/Icons";
 import { t } from "../i18n";
+import OfflineStoryGate, { storyBlockedOffline } from "../components/OfflineStoryGate";
 import { downloadStoryOffline, loadCatalog, loadStory } from "../lib/library";
+import { isStorySavedOffline } from "../lib/offlineAuth";
 import { mediaUrl } from "../lib/media";
 import { unlockAudio } from "../lib/speech";
 import { scoreOf, useStore } from "../state";
@@ -15,14 +17,23 @@ export default function StoryPage() {
   const navigate = useNavigate();
   const [meta, setMeta] = useState<CatalogStory | null>(null);
   const [story, setStory] = useState<StoryPack | null>(null);
-  const [offline, setOffline] = useState(localStorage.getItem(`ziye.offline.${storyId}`) === "1");
+  const [offline, setOffline] = useState(isStorySavedOffline(storyId));
   const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState("");
+  const [missing, setMissing] = useState(false);
 
   useEffect(() => {
-    loadCatalog().then((catalog) => setMeta(catalog.stories.find((item) => item.id === storyId) || null));
-    loadStory(storyId).then(setStory);
-  }, [storyId]);
+    setOffline(isStorySavedOffline(storyId));
+    setMissing(false);
+    if (storyBlockedOffline(storyId, store.offline)) {
+      setMissing(true);
+      return;
+    }
+    loadCatalog().then((catalog) => setMeta(catalog.stories.find((item) => item.id === storyId) || null)).catch(() => setMissing(true));
+    loadStory(storyId).then(setStory).catch(() => setMissing(true));
+  }, [storyId, store.offline]);
 
+  if (storyBlockedOffline(storyId, store.offline) || (missing && store.offline)) return <OfflineStoryGate storyId={storyId} />;
   if (!meta || !story) return <main className="page"><p>{copy.loading}</p></main>;
 
   const done = story.chapters.filter((chapter) => store.values[`done:${chapter.id}`] === "1").length;
@@ -62,15 +73,19 @@ export default function StoryPage() {
           </div>
           <button
             className="text-btn"
-            disabled={busy}
+            disabled={busy || store.offline}
             onClick={async () => {
               setBusy(true);
-              await downloadStoryOffline(storyId);
-              setOffline(true);
+              setProgress("");
+              const ready = await downloadStoryOffline(storyId, (done, total) => {
+                setProgress(`${done}/${total}`);
+              });
+              setOffline(ready);
               setBusy(false);
+              setProgress("");
             }}
           >
-            <DownloadIcon size={16} /> {busy ? copy.offlineBusy : offline ? copy.offlineReady : copy.offline}
+            <DownloadIcon size={16} /> {busy ? `${copy.offlineBusy}${progress ? ` ${progress}` : ""}` : offline ? copy.offlineReady : copy.offline}
           </button>
         </div>
       </section>

@@ -1,4 +1,13 @@
 import { mediaUrl } from "./media";
+import {
+  collectRuntimeShellUrls,
+  collectStoryOfflineUrls,
+  DOWNLOAD_CONCURRENCY,
+  mapPool,
+  requiredDownloadSucceeded,
+} from "./offlineDownload";
+import { wordClipUrl } from "./speech";
+import { markStorySavedOffline, OFFLINE_CACHE } from "./offlineAuth";
 import type { Catalog, LexEntry, StoryPack, VocabIndex } from "../types";
 
 let catalogPromise: Promise<Catalog> | null = null;
@@ -38,23 +47,51 @@ export function loadStory(id: string) {
   return stories.get(id)!;
 }
 
-export async function downloadStoryOffline(storyId: string) {
-  const cache = await caches.open("ziye-offline-v1");
+async function cacheUrl(cache: Cache, url: string): Promise<string> {
+  const response = await fetch(url, { credentials: "same-origin" });
+  if (!response.ok) throw new Error(`Missing ${url}`);
+  await cache.put(url, response.clone());
+  return url;
+}
+
+export async function downloadStoryOffline(
+  storyId: string,
+  onProgress?: (done: number, total: number) => void,
+) {
+  const cache = await caches.open(OFFLINE_CACHE);
   const story = await loadStory(storyId);
   const catalog = await loadCatalog();
-  const meta = catalog.stories.find((item) => item.id === storyId);
-  const urls = [
-    mediaUrl("catalog.json"),
-    mediaUrl("lex.json"),
-    mediaUrl("vocab-index.json"),
-    mediaUrl(`stories/${storyId}.json`),
-    meta ? mediaUrl(meta.cover) : "",
-    meta ? mediaUrl(meta.thumb) : "",
-    ...story.chapters.flatMap((chapter) => chapter.lines.map((line) => mediaUrl(line.audio))),
-  ].filter(Boolean);
-  await Promise.all(urls.map(async (url) => {
-    const response = await fetch(url);
-    if (response.ok) await cache.put(url, response);
-  }));
-  localStorage.setItem(`ziye.offline.${storyId}`, "1");
+  const lex = await loadLex();
+  const shell = await collectRuntimeShellUrls();
+  const plan = collectStoryOfflineUrls({
+    storyId,
+    story,
+    catalog,
+    lex,
+    shellUrls: shell,
+    toMedia: mediaUrl,
+    clipUrl: wordClipUrl,
+  });
+  const urls = [...new Set([
+    plan.storyJson,
+    ...plan.sentenceAudio,
+    ...plan.wordAudio,
+    ...plan.extras,
+    ...plan.shell,
+  ])];
+  const succeeded = new Set<string>();
+  let done = 0;
+  onProgress?.(0, urls.length);
+  await mapPool(urls, DOWNLOAD_CONCURRENCY, async (url) => {
+    try {
+      await cacheUrl(cache, url);
+      succeeded.add(url);
+    } finally {
+      done += 1;
+      onProgress?.(done, urls.length);
+    }
+  });
+  const ready = requiredDownloadSucceeded(plan, succeeded);
+  if (ready) markStorySavedOffline(storyId);
+  return ready;
 }
