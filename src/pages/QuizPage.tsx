@@ -6,6 +6,7 @@ import WordPanel from "../components/WordPanel";
 import { ChevronLeftIcon } from "../components/Icons";
 import { t } from "../i18n";
 import { loadLex, loadStory } from "../lib/library";
+import { nextChapterAfter, quizFinishPath } from "../lib/nextChapter";
 import { clearQuizProgress, loadQuizProgress, saveQuizProgress } from "../lib/quizProgress";
 import { mediaUrl } from "../lib/media";
 import { playUrl, playWordAudio, unlockAudio } from "../lib/speech";
@@ -49,6 +50,7 @@ export default function QuizPage() {
   const [done, setDone] = useState(false);
   const [word, setWord] = useState<string | null>(null);
   const [storyTitle, setStoryTitle] = useState("");
+  const [chapters, setChapters] = useState<Chapter[]>([]);
   const restoredPick = useRef<{ cursor: number; picked: number | null } | null>(null);
   const progressRef = useRef({
     chapter: null as Chapter | null,
@@ -72,8 +74,10 @@ export default function QuizPage() {
     setCorrect(0);
     setRetryMode(false);
     setDone(false);
+    setChapters([]);
     loadStory(storyId).then((story) => {
       const found = story.chapters.find((item) => String(item.id) === chapterId) || null;
+      setChapters(story.chapters);
       setChapter(found);
       setStoryTitle(found?.name || "");
       const fresh = found ? found.questions.map((_, index) => index) : [];
@@ -174,6 +178,8 @@ export default function QuizPage() {
   if (done) {
     const shown = retryMode ? store.values[`retry:${chapter.id}`] || `${correct}/${queue.length}` : `${correct}/${chapter.questions.length}`;
     const [got, all] = shown.split("/").map(Number);
+    const nextChapter = nextChapterAfter(chapters, chapter.id);
+    const finishTo = quizFinishPath(storyId, chapters, chapter.id);
     return (
       <main className="page quiz-page">
         <Link to={`/story/${storyId}`} className="back-link"><ChevronLeftIcon /> {storyTitle}</Link>
@@ -181,21 +187,26 @@ export default function QuizPage() {
           <h1>{retryMode ? copy.retryScore : copy.score}</h1>
           <p className="score-big">{shown}</p>
           <CheerCard correct={got || 0} total={all || 0} lang={store.lang} />
-          {wrong.length ? (
-            <button
-              className="primary"
-              onClick={() => {
-                setRetryMode(true);
-                setQueue(wrong);
-                setCursor(0);
-                setCorrect(0);
-                setWrong([]);
-                setDone(false);
-              }}
-            >
-              {copy.retryWrong}
-            </button>
-          ) : null}
+          <div className="quiz-result-actions">
+            {wrong.length ? (
+              <button
+                className="primary"
+                onClick={() => {
+                  setRetryMode(true);
+                  setQueue(wrong);
+                  setCursor(0);
+                  setCorrect(0);
+                  setWrong([]);
+                  setDone(false);
+                }}
+              >
+                {copy.retryWrong}
+              </button>
+            ) : null}
+            <Link className="primary" to={finishTo}>
+              {nextChapter ? copy.nextChapter : copy.backToStory}
+            </Link>
+          </div>
         </section>
       </main>
     );
