@@ -12,7 +12,7 @@ let sentences = 0;
 let withAudio = 0;
 const covers = [];
 
-if (catalog.stories.length !== 23) problems.push(`expected 23 stories, got ${catalog.stories.length}`);
+if (catalog.stories.length !== 28) problems.push(`expected 28 stories, got ${catalog.stories.length}`);
 
 for (const story of catalog.stories) {
   const cover = path.join(library, story.cover);
