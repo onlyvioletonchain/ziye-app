@@ -6,6 +6,14 @@ import { t } from "../i18n";
 import { playWordAudio } from "../lib/speech";
 import { loadCatalog, loadLex, loadStory } from "../lib/library";
 import { mediaUrl } from "../lib/media";
+import {
+  REVIEW_HSK_KEY,
+  REVIEW_STORY_KEY,
+  readSessionValue,
+  resolveHskFilter,
+  resolveStoryId,
+  writeSessionValue,
+} from "../lib/sessionUi";
 import { hskNumber } from "../lib/text";
 import { knownWords, savedWords, scoreOf, useStore } from "../state";
 import type { CatalogStory, LexEntry, StoryPack } from "../types";
@@ -14,8 +22,8 @@ export default function ReviewPage() {
   const store = useStore();
   const copy = t(store.lang);
   const [stories, setStories] = useState<CatalogStory[]>([]);
-  const [hsk, setHsk] = useState("all");
-  const [storyId, setStoryId] = useState("");
+  const [hsk, setHsk] = useState(() => readSessionValue(REVIEW_HSK_KEY, "all") || "all");
+  const [storyId, setStoryId] = useState(() => readSessionValue(REVIEW_STORY_KEY));
   const [pack, setPack] = useState<StoryPack | null>(null);
   const [lex, setLex] = useState<Record<string, LexEntry>>({});
   const [session, setSession] = useState<string[] | null>(null);
@@ -25,10 +33,18 @@ export default function ReviewPage() {
   useEffect(() => {
     loadCatalog().then((catalog) => {
       setStories(catalog.stories);
-      setStoryId(catalog.stories[0]?.id || "");
+      setStoryId((current) => resolveStoryId(current || readSessionValue(REVIEW_STORY_KEY), catalog.stories.map((story) => story.id)));
     });
     loadLex().then(setLex);
   }, []);
+
+  useEffect(() => {
+    writeSessionValue(REVIEW_HSK_KEY, hsk);
+  }, [hsk]);
+
+  useEffect(() => {
+    if (storyId) writeSessionValue(REVIEW_STORY_KEY, storyId);
+  }, [storyId]);
 
   useEffect(() => {
     if (storyId) loadStory(storyId).then(setPack);
@@ -37,6 +53,12 @@ export default function ReviewPage() {
   const due = savedWords(store.values).filter((word) => !knownWords(store.values).has(word));
   const levels = [...new Set(stories.map((story) => story.level))].sort((a, b) => hskNumber(a) - hskNumber(b));
   const visibleStories = stories.filter((story) => hsk === "all" || story.level === hsk);
+
+  useEffect(() => {
+    if (!levels.length) return;
+    const next = resolveHskFilter(hsk, levels);
+    if (next !== hsk) setHsk(next);
+  }, [hsk, levels]);
   const current = session?.[cursor];
 
   const finishIfLast = (known: boolean) => {

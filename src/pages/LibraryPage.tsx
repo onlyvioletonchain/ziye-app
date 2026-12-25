@@ -4,6 +4,13 @@ import { HeartIcon, SearchIcon, SlidersIcon } from "../components/Icons";
 import { t } from "../i18n";
 import { loadCatalog, loadSearch } from "../lib/library";
 import { mediaUrl } from "../lib/media";
+import {
+  LIBRARY_HSK_KEY,
+  LIBRARY_QUERY_KEY,
+  readSessionValue,
+  resolveHskFilter,
+  writeSessionValue,
+} from "../lib/sessionUi";
 import { hskNumber, matchesQuery } from "../lib/text";
 import { useStore } from "../state";
 import type { CatalogStory } from "../types";
@@ -22,11 +29,12 @@ export default function LibraryPage() {
   const copy = t(store.lang);
   const [stories, setStories] = useState<CatalogStory[]>([]);
   const [searchIndex, setSearchIndex] = useState<Record<string, string>>({});
-  const [query, setQuery] = useState("");
-  const [debounced, setDebounced] = useState("");
-  const [searchOpen, setSearchOpen] = useState(false);
+  const savedQuery = readSessionValue(LIBRARY_QUERY_KEY);
+  const [query, setQuery] = useState(savedQuery);
+  const [debounced, setDebounced] = useState(savedQuery);
+  const [searchOpen, setSearchOpen] = useState(Boolean(savedQuery));
   const [filterOpen, setFilterOpen] = useState(false);
-  const [hsk, setHsk] = useState("all");
+  const [hsk, setHsk] = useState(() => readSessionValue(LIBRARY_HSK_KEY, "all") || "all");
   const [status, setStatus] = useState<Status>("all");
   const [visible, setVisible] = useState(30);
 
@@ -44,6 +52,20 @@ export default function LibraryPage() {
     () => [...new Set(stories.map((story) => story.level))].sort((a, b) => hskNumber(a) - hskNumber(b)),
     [stories],
   );
+
+  useEffect(() => {
+    writeSessionValue(LIBRARY_HSK_KEY, hsk);
+  }, [hsk]);
+
+  useEffect(() => {
+    writeSessionValue(LIBRARY_QUERY_KEY, query);
+  }, [query]);
+
+  useEffect(() => {
+    if (!levels.length) return;
+    const next = resolveHskFilter(hsk, levels);
+    if (next !== hsk) setHsk(next);
+  }, [hsk, levels]);
 
   const filtered = stories.filter((story) => {
     if (hsk !== "all" && story.level !== hsk) return false;
