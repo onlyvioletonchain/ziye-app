@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import CheerCard from "../components/CheerCard";
 import WordPanel from "../components/WordPanel";
 import { ChevronLeftIcon } from "../components/Icons";
 import { t } from "../i18n";
 import { loadLex, loadStory } from "../lib/library";
+import { clearQuizProgress, loadQuizProgress, saveQuizProgress } from "../lib/quizProgress";
 import { mediaUrl } from "../lib/media";
 import { playUrl, playWordAudio, unlockAudio } from "../lib/speech";
 import { isHan } from "../lib/text";
@@ -47,13 +48,50 @@ export default function QuizPage() {
   const [done, setDone] = useState(false);
   const [word, setWord] = useState<string | null>(null);
   const [storyTitle, setStoryTitle] = useState("");
+  const restoredPick = useRef<{ cursor: number; picked: number | null } | null>(null);
+  const progressRef = useRef({
+    chapter: null as Chapter | null,
+    chapterId,
+    retryMode,
+    done,
+    queue,
+    cursor,
+    correct,
+    wrong,
+    picked,
+  });
+  progressRef.current = { chapter, chapterId, retryMode, done, queue, cursor, correct, wrong, picked };
 
   useEffect(() => {
+    setChapter(null);
+    setQueue([]);
+    setCursor(0);
+    setPicked(null);
+    setWrong([]);
+    setCorrect(0);
+    setRetryMode(false);
+    setDone(false);
     loadStory(storyId).then((story) => {
       const found = story.chapters.find((item) => String(item.id) === chapterId) || null;
       setChapter(found);
-      setQueue(found ? found.questions.map((_, index) => index) : []);
       setStoryTitle(found?.name || "");
+      const fresh = found ? found.questions.map((_, index) => index) : [];
+      const saved = found ? loadQuizProgress(chapterId, found.questions.length) : null;
+      if (saved) {
+        restoredPick.current = { cursor: saved.cursor, picked: saved.picked };
+        setQueue(saved.queue);
+        setCursor(saved.cursor);
+        setCorrect(saved.correct);
+        setWrong(saved.wrong);
+        setPicked(saved.picked);
+      } else {
+        restoredPick.current = null;
+        setQueue(fresh);
+        setCursor(0);
+        setCorrect(0);
+        setWrong([]);
+        setPicked(null);
+      }
     });
     loadLex().then(setLex);
   }, [storyId, chapterId]);
@@ -61,8 +99,55 @@ export default function QuizPage() {
   useEffect(() => {
     setShowPy(false);
     setShowTr(false);
+    if (restoredPick.current && restoredPick.current.cursor === cursor && !retryMode) {
+      setPicked(restoredPick.current.picked);
+      return;
+    }
+    restoredPick.current = null;
     setPicked(null);
   }, [cursor, retryMode]);
+
+  useEffect(() => {
+    if (!chapter || retryMode || done || !queue.length) return;
+    const answered = correct + wrong.length;
+    if (cursor === 0 && picked === null && answered === 0) {
+      clearQuizProgress(chapterId);
+      return;
+    }
+    saveQuizProgress(chapterId, {
+      cursor,
+      correct,
+      wrong,
+      queue,
+      picked,
+      questionCount: chapter.questions.length,
+    });
+  }, [chapter, chapterId, retryMode, done, queue, cursor, correct, wrong, picked]);
+
+  useEffect(() => {
+    const persist = () => {
+      const current = progressRef.current;
+      if (!current.chapter || current.retryMode || current.done || !current.queue.length) return;
+      const answered = current.correct + current.wrong.length;
+      if (current.cursor === 0 && current.picked === null && answered === 0) {
+        clearQuizProgress(current.chapterId);
+        return;
+      }
+      saveQuizProgress(current.chapterId, {
+        cursor: current.cursor,
+        correct: current.correct,
+        wrong: current.wrong,
+        queue: current.queue,
+        picked: current.picked,
+        questionCount: current.chapter.questions.length,
+      });
+    };
+    window.addEventListener("pagehide", persist);
+    return () => {
+      window.removeEventListener("pagehide", persist);
+      persist();
+    };
+  }, [storyId, chapterId]);
 
   if (!chapter) return <main className="page"><p>{copy.loading}</p></main>;
   const questionIndex = queue[cursor];
@@ -79,6 +164,7 @@ export default function QuizPage() {
       store.setValue(`retry:${chapter.id}`, `${finalCorrect}/${queue.length}`);
     }
     store.checkIn();
+    clearQuizProgress(chapter.id);
     setDone(true);
     setWrong(missed);
   };
