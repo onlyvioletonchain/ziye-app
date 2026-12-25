@@ -87,9 +87,9 @@ test("polyphone rules match real library sentences", () => {
   assert.equal(displayPinyin("长", 0, ["长", "大"], { 长: { py: "cháng" }, 大: { py: "dà" } }), "zhǎng");
 });
 
-test("no py field in any of the 144 chapters contains Hanzi", () => {
+test("no py field in any of the 185 chapters contains Hanzi", () => {
   const chapters = allChapters();
-  assert.equal(chapters.length, 144);
+  assert.equal(chapters.length, 185);
   for (const { storyId, chapter } of chapters) {
     assert.equal(HANZI_IN_PY.test(chapter.py || ""), false, `${storyId} ch${chapter.id} title py`);
     for (const line of chapter.lines) {
@@ -104,7 +104,7 @@ test("no py field in any of the 144 chapters contains Hanzi", () => {
   }
 });
 
-test("every CJK token in all 144 chapters exists in lex.json", () => {
+test("every CJK token in all 185 chapters exists in lex.json", () => {
   const missing = [];
   for (const { storyId, chapter } of allChapters()) {
     for (const line of chapter.lines) {
@@ -117,7 +117,7 @@ test("every CJK token in all 144 chapters exists in lex.json", () => {
   assert.equal(lex["然"]?.py, "rán");
 });
 
-test("every quiz question in all 144 chapters has complete optionsVi", () => {
+test("every quiz question in all 185 chapters has complete optionsVi", () => {
   let questions = 0;
   for (const { storyId, chapter } of allChapters()) {
     for (const question of chapter.questions) {
@@ -129,7 +129,7 @@ test("every quiz question in all 144 chapters has complete optionsVi", () => {
       }
     }
   }
-  assert.equal(questions, 720);
+  assert.equal(questions, 925);
 });
 
 test("gallery chapter 55 pinyin is fully romanized", () => {
