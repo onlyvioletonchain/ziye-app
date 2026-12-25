@@ -380,6 +380,21 @@ p { line-height: 1.55; }
 .explain { margin-top: 16px; display: grid; gap: 8px; }
 .evidence { text-align: left; border: 0; background: var(--paper); border-radius: 12px; padding: 10px; cursor: pointer; }
 .score-big { font-family: var(--display); font-size: 3rem; }
+.quiz-result-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  width: 100%;
+  min-width: 0;
+}
+.quiz-result-actions .primary {
+  display: inline-flex;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  text-align: center;
+}
 .cheer-card {
   --cheer-a: #c9a227;
   --cheer-b: var(--rose);
